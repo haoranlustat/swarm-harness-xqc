@@ -11,6 +11,8 @@ Agent output in the terminals is illustrative.
 | `principles.html` | `../principles.png` | The ten rules as one stream panel, each with what he said |
 | `failure-to-rule.html` | `../failure-to-rule.png` | Four clips from the streams and the rule each became |
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
+| `slop-wide.html` | `../slop-wide.jpg` | His line `My job is to write slop prompts.` [XQC-0041] next to a frame from his stream |
+| `slop-tall.html` | `../slop-tall.jpg` | The same card at 3:4, for social posts |
 
 Shared code: `stream.css` (colours, type, panes, captions) and `stream.js`
 (terminal panes and captions).
@@ -20,7 +22,11 @@ Rules for the pages:
 - One idea per image.
 - Only canon lines are shown as his words, with their ids. The rules and
   everything else are ours.
-- English only, no likeness of any real person, no platform logos.
+- English only, no platform logos.
+- No likeness of any real person, with one exception: a frame of him from
+  a public clip of his stream, credited. `slop-photo.jpg` is a frame from
+  the "AND SWARM IT" clip (https://x.com/drahirt/status/2131113498423828853),
+  cropped above the platform logo.
 
 Earlier editions are in the history: the printed score at commit `ea0f3fa`,
 and a busier stream edition with a chat column at `06355af`.
@@ -32,7 +38,7 @@ cd assets/src
 npm install
 npx playwright install chromium   # if no Chromium is installed yet
 node render.cjs                   # writes ../*.png at 2x
-python3 quantize.py ../*.png      # needs Pillow
+python3 quantize.py ../*.png      # needs Pillow; the .jpg cards need no quantizing
 ```
 
 `node render.cjs --scale 1 --out preview hero` renders one page at 1x for a

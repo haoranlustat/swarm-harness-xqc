@@ -11,6 +11,11 @@ swarm of parallel agents.
 It's an agent skill for Claude Code, Codex, Antigravity and Grok Build,
 built from the words xQc used while running agent swarms live on stream.
 
+<p align="center">
+  <img src="assets/slop-wide.jpg" alt="xQc on stream, pointing a thumb at himself, next to his line: You need to execute the code. That's your job. My job is to write slop prompts. Do your job. I'll do my job (XQC-0041)." width="100%">
+</p>
+<p align="center"><sub>Frame from a <a href="https://x.com/drahirt/status/2131113498423828853">clip of his stream</a>; the line is verbatim, <code>XQC-0041</code>.</sub></p>
+
 ## Install
 
 ```bash

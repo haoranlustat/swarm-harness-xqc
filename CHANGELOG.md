@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14 - The slop-prompts card
+
+- The README now opens with his line `My job is to write slop prompts.`
+  [XQC-0041] next to a frame from his stream, and a 3:4 version for social
+  posts (`assets/slop-wide.jpg`, `assets/slop-tall.jpg`).
+- The image rules allow one exception to "no likeness of a real person": a
+  credited frame of him from a public clip of his stream.
+
 ## 2026-12-14 - Promoted: "My job is to write slop prompts"
 
 - Promoted U-0008 to XQC-0041, the full line: `You need to execute the code. That's your job. My job is to write slop prompts. Do your job. I'll do my job` [XQC-0041]

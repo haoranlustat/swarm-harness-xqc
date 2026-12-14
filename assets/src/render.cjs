@@ -1,11 +1,13 @@
 // Render each page to PNG, by default into assets/ at 2x.
 // Usage: node render.cjs [--scale 2] [--out dir] [page ...]
 // Then: python3 quantize.py ../*.png   (shrinks the files about 3x)
+// Pages with a photo are saved as JPEG instead and need no quantizing.
 const path = require("path");
 const fs = require("fs");
 const { chromium } = require("playwright");
 
-const PAGES = ["hero", "principles", "failure-to-rule", "cover"];
+const PAGES = ["hero", "principles", "failure-to-rule", "cover", "slop-wide", "slop-tall"];
+const PHOTO_PAGES = new Set(["slop-wide", "slop-tall"]);
 
 (async () => {
   const args = process.argv.slice(2);
@@ -30,7 +32,8 @@ const PAGES = ["hero", "principles", "failure-to-rule", "cover"];
     if (status !== "ok") console.log(`[${name}] render: ${status}`);
     await page.evaluate(() => document.fonts.ready);
     const el = await page.$(".canvas");
-    await el.screenshot({ path: path.join(out, `${name}.png`), omitBackground: false });
+    if (PHOTO_PAGES.has(name)) await el.screenshot({ path: path.join(out, `${name}.jpg`), type: "jpeg", quality: 88 });
+    else await el.screenshot({ path: path.join(out, `${name}.png`), omitBackground: false });
     const box = await el.boundingBox();
     console.log(`${name}: ${Math.round(box.width)}x${Math.round(box.height)} @${scale}x`);
     await page.close();

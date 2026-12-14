@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - slop prompts (wide)</title>
+<link rel="stylesheet" href="stream.css">
+<style>
+  .canvas { position: relative; width: 1280px; height: 640px; background: var(--bg); overflow: hidden; }
+  .photo { position: absolute; left: 0; top: 0; width: 690px; height: 640px; object-fit: cover; object-position: 72% 0;
+           filter: saturate(0.86) contrast(1.06) brightness(0.97); }
+  .fade { position: absolute; left: 0; top: 0; width: 700px; height: 640px;
+          background: linear-gradient(to right, rgba(14,15,17,0) 74%, rgba(14,15,17,0.85) 93%, var(--bg) 100%),
+                      radial-gradient(120% 90% at 40% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%); }
+  .text { position: absolute; left: 706px; right: 48px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .who { display: flex; align-items: center; gap: 12px; font: 500 15px/1 var(--mono); color: var(--muted); letter-spacing: 0.02em; margin-bottom: 30px; }
+  .who .live { height: 24px; font-size: 13px; }
+  .subs { font: 650 36px/1.26 var(--ui); color: var(--text); letter-spacing: -0.012em; }
+  .subs .punch { font: 800 italic 92px/0.98 var(--cond); color: var(--amber); text-transform: uppercase; letter-spacing: 0.005em; margin: 4px 0 6px; }
+  .id { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--line); font: 500 14px/1 var(--mono); color: var(--dim); letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <img class="photo" src="slop-photo.jpg" alt="">
+  <div class="fade"></div>
+  <div class="text">
+    <div class="who"><span class="live">LIVE</span>xQc, on stream</div>
+    <div class="subs" data-id="XQC-0041">
+      <div>You need to execute the code.</div>
+      <div>That's your job.</div>
+      <div>My job is to write</div>
+      <div class="punch">slop prompts.</div>
+      <div>Do your job.</div>
+      <div>I'll do my job</div>
+    </div>
+    <div class="id">XQC-0041</div>
+  </div>
+</div>
+<script>window.renderDone = "ok";</script>
+</body>
+</html>
