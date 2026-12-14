@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 - Shorter README, simpler images
+
+- README cut down to what the skill does, how to install and use it, the
+  nine rules and the note on his words. The steps for adding a line moved to
+  `CONTRIBUTING.md`.
+- Images simplified to one idea each: the swarm with one caption, the nine
+  rules as a single stream panel, and four clips instead of six. The loop
+  image and the chat-command nicknames are gone. The busier edition is in
+  the history at commit `06355af`.
+
 ## 2026-12-14 - Stream-frame illustrations
 
 - All README images redrawn as frames from a live stream: the swarm as a

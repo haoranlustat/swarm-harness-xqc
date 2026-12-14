@@ -2,81 +2,50 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Swarm Harness - commands</title>
+<title>Swarm Harness - rules</title>
 <link rel="stylesheet" href="stream.css">
 <script src="stream.js"></script>
 <style>
-  .canvas { width: 1280px; height: 1180px; }
-  .head { left: 48px; top: 40px; }
-  .kicker { display: flex; align-items: center; gap: 10px; }
-  .title { margin-top: 18px; font: 800 italic 70px/0.92 var(--cond); text-transform: uppercase; color: #f3f1ec; letter-spacing: 0.005em; }
-  .subtitle { margin-top: 12px; font: 500 20px/1.3 var(--ui); color: var(--text-2); }
-  .bot { right: 48px; top: 52px; width: 430px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px 16px; }
-  .bot .row { font: 500 14px/1.5 var(--ui); color: var(--text-2); }
-  .bot .me { color: var(--muted); }
-  .bot .me b { color: var(--text); font-weight: 600; font-family: var(--mono); }
-  .bot .reply { margin-top: 8px; }
-  .bot .reply .n { color: #7dcfff; font-weight: 800; }
-  .bot .reply code { font: 600 13px/1.7 var(--mono); color: var(--amber); margin-right: 8px; white-space: nowrap; }
-  .grid9 { left: 48px; top: 250px; width: 1184px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
-  .card .band { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 18px 10px; background: var(--panel-2); border-bottom: 1px solid var(--line); }
-  .card .cmd { font: 700 22px/1 var(--mono); color: var(--amber); }
-  .card .no { font: 800 italic 26px/1 var(--cond); color: var(--dim); }
-  .card .body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-  .card .name { font: 750 23px/1.15 var(--ui); color: var(--text); letter-spacing: -0.01em; }
-  .card .mantra { margin-top: 8px; font: 450 15.5px/1.42 var(--ui); color: var(--muted); }
-  .card .q { margin-top: auto; padding-top: 16px; }
-  .card .q .cc { font-size: 16.5px; line-height: 1.35; text-align: left; padding: 7px 11px 8px; }
-  .card .q .cc .id { font-size: 10px; vertical-align: 1px; margin-left: 8px; }
-  .card .q .src { margin-top: 7px; font: 500 11px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
-  .foot { left: 48px; right: 48px; top: 1128px; display: flex; justify-content: space-between; }
+  .canvas { width: 1280px; height: 900px; }
+  .panel { left: 48px; top: 48px; width: 1184px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .panel .hd { display: grid; grid-template-columns: 576px 1fr; align-items: baseline; padding: 20px 30px 16px; background: var(--live); }
+  .panel .hd .t { font: 800 italic 56px/0.9 var(--cond); text-transform: uppercase; color: #fff; letter-spacing: 0.01em; }
+  .panel .hd .h { font: 650 16px/1 var(--ui); color: rgba(255, 255, 255, 0.88); }
+  .rows { padding: 4px 30px 8px; }
+  .row { display: grid; grid-template-columns: 56px 520px 1fr; align-items: baseline; padding: 18px 0 17px; border-top: 1px solid var(--line); }
+  .row:first-child { border-top: 0; }
+  .row .n { font: 800 italic 28px/1 var(--cond); color: var(--dim); }
+  .row .r { font: 700 24px/1.2 var(--ui); color: var(--text); letter-spacing: -0.01em; }
+  .row .q { font: 500 17px/1.35 var(--ui); color: var(--muted); }
+  .row .q .id { font-size: 10.5px; color: var(--dim); }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs head">
-    <div class="kicker"><span class="live">LIVE</span><span class="label">Stream panels &middot; Swarm Harness</span></div>
-    <div class="title">The Conductor's Method</div>
-    <div class="subtitle">Nine principles for a swarm of coding agents</div>
-  </div>
-  <div class="abs bot">
-    <div class="row me">you: <b>!commands</b></div>
-    <div class="row reply"><span class="n">swarmbot</span>: <span id="cmds"></span></div>
-  </div>
-  <div class="abs grid9" id="cards"></div>
-  <div class="abs foot">
-    <span class="label">Names, mantras and nicknames are ours</span>
-    <span class="label" style="color:var(--text-2)">White captions: his words, verbatim, with canon ids</span>
+  <div class="abs panel">
+    <div class="hd"><span class="t">Swarm rules</span><span class="h">What xQc said</span></div>
+    <div class="rows" id="rows"></div>
   </div>
 </div>
 <script>
-const P = [
-  ["!baton", "The Baton", "The conductor keeps the judging. The swarm does all the doing.", "like a conductor at the orchestra", "XQC-0001", "posted on X"],
-  ["!swarm", "Swarm in Departments", "Go wide, in fenced departments, each with a done test.", "start mass swarming", "XQC-0006", "said on stream"],
-  ["!cap", "The Civilian Computer", "A hard cap that the budget never lifts, and one stop word.", "I have like a civilian computer", "XQC-0009", "said on stream"],
-  ["!spells", "Spells and the Code", "Say it twice, name it once. Teach every newcomer.", "these guys are new. they don't know what kind of code words we use", "XQC-0011", "said on stream"],
-  ["!calls", "Answer the Calls", "Cook in the background, listen in the foreground.", "cook 20 models at the same time, and answer my calls", "XQC-0010", "said on stream"],
-  ["!proof", "Show Me the Work", "No artifact, not done. Answer doubt with receipts.", "just prove that you're not lying by showing what Astra has done so far", "XQC-0019", "said on stream"],
-  ["!verdict", "The Flat Verdict", "Judge blind, answer flat, and move only for evidence.", "give me a flat out yes or no answer", "XQC-0005", "said on stream"],
-  ["!ledger", "Patron's Purse, Producer's Ledger", "Spend boldly, count carefully.", "8K down and nothing really was finished", "XQC-0030", "said on stream"],
-  ["!handoff", "The Smooth Transition", "The repo is the memory. Hand over one department first.", "I need you to do a smooth transition", "XQC-0008", "said on stream"],
+// Rules are ours. The quotes are his, verbatim, with canon ids.
+const R = [
+  ["You decide. The swarm builds.", "like a conductor at the orchestra", "XQC-0001"],
+  ["Go wide, one agent per department.", "start mass swarming", "XQC-0006"],
+  ["Cap it to the machine.", "I have like a civilian computer", "XQC-0009"],
+  ["Name your spells, teach every agent.", "they don't know what kind of code words we use", "XQC-0011"],
+  ["Stay on call while it cooks.", "cook 20 models at the same time, and answer my calls", "XQC-0010"],
+  ["No proof, not done.", "just prove that you're not lying", "XQC-0019"],
+  ["Yes or no, with sources.", "give me a flat out yes or no answer", "XQC-0005"],
+  ["Spend big, finish something.", "8K down and nothing really was finished", "XQC-0030"],
+  ["Leave a handoff in the repo.", "I need you to do a smooth transition", "XQC-0008"],
 ];
-document.getElementById("cmds").innerHTML = P.map((p) => `<code>${p[0]}</code>`).join(" ");
-document.getElementById("cards").innerHTML = P.map((p, i) => `
-  <div class="card">
-    <div class="band"><span class="cmd">${p[0]}</span><span class="no">${String(i + 1).padStart(2, "0")}</span></div>
-    <div class="body">
-      <div class="name">${S.esc(p[1])}</div>
-      <div class="mantra">${S.esc(p[2])}</div>
-      <div class="q">${S.cc(p[3], p[4])}<div class="src">${p[5]}</div></div>
-    </div>
-  </div>`).join("");
+document.getElementById("rows").innerHTML = R.map((r, i) => `
+  <div class="row"><span class="n">${i + 1}</span><span class="r">${S.esc(r[0])}</span>
+  <span class="q">&ldquo;${S.esc(r[1])}&rdquo;<span class="id">${r[2]}</span></span></div>`).join("");
 window.renderDone = document.fonts.ready.then(() => {
-  const g = document.getElementById("cards").getBoundingClientRect();
-  const h = Math.ceil(g.bottom) + 70;
-  document.querySelector(".canvas").style.height = h + "px";
-  document.querySelector(".foot").style.top = (h - 44) + "px";
+  const p = document.querySelector(".panel").getBoundingClientRect();
+  document.querySelector(".canvas").style.height = Math.ceil(p.bottom) + 48 + "px";
   return "ok";
 });
 </script>

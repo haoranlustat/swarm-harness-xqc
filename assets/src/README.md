@@ -1,32 +1,29 @@
 # Image sources
 
-The README images are frames from a live stream, built in HTML and CSS: the
-swarm is a grid of agent terminals, the chat runs down the side, and his
-lines appear the way they were said. Lines he typed in chat show up in the
-chat column; lines he said out loud show up as live captions. Every one is
-verbatim and carries its canon id. Other viewers' messages are drawn as grey
-bars, never as invented text.
+The README images are built in HTML and CSS to look like a live stream: the
+swarm is a grid of agent terminals, and what he said out loud shows up as a
+live caption. Every line shown as his is verbatim and carries its canon id.
+Agent output in the terminals is illustrative.
 
 | Page | Output | What it shows |
 | --- | --- | --- |
-| `hero.html` | `../hero.png` | The stream: agent terminals, chat, the title bar |
-| `principles.html` | `../principles.png` | The nine principles as stream panels with chat-command nicknames |
-| `swarm-loop.html` | `../swarm-loop.png` | The seven steps as video chapters on loop, paused |
-| `failure-to-rule.html` | `../failure-to-rule.png` | Six clips from the streams and the rule each became |
+| `hero.html` | `../hero.png` | The swarm on stream, his caption, the title bar |
+| `principles.html` | `../principles.png` | The nine rules as one stream panel, each with what he said |
+| `failure-to-rule.html` | `../failure-to-rule.png` | Four clips from the streams and the rule each became |
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
 
-Shared code: `stream.css` (colours, type, panes, chat, captions) and
-`stream.js` (terminal panes, chat bars, captions). Agent output in the panes
-is illustrative.
+Shared code: `stream.css` (colours, type, panes, captions) and `stream.js`
+(terminal panes and captions).
 
 Rules for the pages:
 
-- Only canon lines are shown as his words, with their ids. Names, mantras and
-  command nicknames are ours.
+- One idea per image.
+- Only canon lines are shown as his words, with their ids. The rules and
+  everything else are ours.
 - English only, no likeness of any real person, no platform logos.
 
-An earlier edition drawn as a printed score is kept in the history at commit
-`ea0f3fa`.
+Earlier editions are in the history: the printed score at commit `ea0f3fa`,
+and a busier stream edition with a chat column at `06355af`.
 
 ## Render
 

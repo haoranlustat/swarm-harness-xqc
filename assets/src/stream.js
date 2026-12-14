@@ -1,6 +1,5 @@
-// Building blocks for the stream-frame images: terminal panes, chat, captions.
-// Only his canon lines are ever shown as his words; other chat is drawn as
-// grey bars, never as invented text.
+// Building blocks for the stream-frame images: terminal panes and captions.
+// Only his canon lines are ever shown as his words, with their canon ids.
 (function () {
   const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -109,19 +108,6 @@
     {g}●{/} Update({c}src/npc/Guard.luau{/})
       {d}⎿  Arms added to guard 42 of 75{/}
     {o}✻ Cooking…{/} {d}(3m 40s · ↑ 21k tokens){/}`),
-    build: T(`
-    {g}●{/} Bash({c}git worktree add ../wt-loot{/})
-      {d}⎿  Preparing worktree (new branch 'loot'){/}
-    {g}●{/} Bash({c}git merge --no-ff cars{/})
-      {d}⎿  Merge made by the 'ort' strategy.{/}
-    {g}●{/} Bash({c}rojo build -o game.rbxlx{/})
-      {d}⎿  Built game.rbxlx in 2.3s{/}
-    {o}✻ Merging…{/} {d}(31s · ↑ 3.0k tokens){/}`),
-    render: T(`
-    {g}●{/} Bash({c}blender -b island.blend -a{/})
-      {d}⎿  Fra:12 Mem:7.9G | Rendering 64/400 samples{/}
-      {d}⎿  Fra:13 Mem:8.1G | Rendering 12/400 samples{/}
-    {o}✻ Rendering…{/} {d}(6m 18s){/}`),
   };
 
   function pane({ who, dept, st = "run", stLabel, lines, cls = "", log }) {
@@ -132,30 +118,8 @@
       `<span class="st ${st}">${label}</span></div><div class="pane-b">${body}</div></div>`;
   }
 
-  // Chat: anonymous bars, with his own typed lines (canon) where asked.
-  // items: numbers = how many anonymous messages; {text, id} = his message.
-  const NAME_COLORS = ["#7aa2f7", "#9ece6a", "#e0af68", "#bb9af7", "#7dcfff", "#f7768e", "#73daca", "#ff9e64"];
-  function chat(items, seed = 7) {
-    const r = rng(seed);
-    const anon = () => {
-      const nameW = 34 + Math.round(r() * 46);
-      const c = NAME_COLORS[Math.floor(r() * NAME_COLORS.length)];
-      const lines = r() < 0.3 ? 2 : 1;
-      let html = `<div class="msg"><span class="nb" style="width:${nameW}px;background:${c}"></span>`;
-      for (let i = 0; i < lines; i++) {
-        const w = i === 0 ? 60 + Math.round(r() * (lines === 2 ? 130 : 150)) : 40 + Math.round(r() * 160);
-        html += `<span class="tb" style="width:${w}px"></span>`;
-      }
-      return html + "</div>";
-    };
-    return items.map((it) => {
-      if (typeof it === "number") return Array.from({ length: it }, anon).join("");
-      return `<div class="msg his"><span class="name">xQc</span>: ${esc(it.text)}<span class="id">${it.id}</span></div>`;
-    }).join("");
-  }
-
   // A live caption for something he said out loud (stream-voice lines).
   const cc = (text, id) => `<span class="cc">${esc(text)}<span class="id">${id}</span></span>`;
 
-  window.S = { esc, fmt, rng, LOG, pane, chat, cc };
+  window.S = { esc, fmt, rng, LOG, pane, cc };
 })();

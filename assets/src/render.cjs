@@ -5,7 +5,7 @@ const path = require("path");
 const fs = require("fs");
 const { chromium } = require("playwright");
 
-const PAGES = ["hero", "principles", "swarm-loop", "failure-to-rule", "cover"];
+const PAGES = ["hero", "principles", "failure-to-rule", "cover"];
 
 (async () => {
   const args = process.argv.slice(2);

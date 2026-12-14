@@ -6,50 +6,35 @@
 <link rel="stylesheet" href="stream.css">
 <script src="stream.js"></script>
 <style>
-  .canvas { width: 1280px; height: 1040px; }
-  .head { left: 48px; top: 40px; }
-  .title { margin-top: 16px; font: 800 italic 64px/0.92 var(--cond); text-transform: uppercase; color: #f3f1ec; }
-  .subtitle { margin-top: 10px; font: 500 19px/1.3 var(--ui); color: var(--text-2); }
-  .clips { left: 48px; top: 206px; width: 1184px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
-  .clip { display: flex; flex-direction: column; }
-  .thumb { position: relative; height: 212px; border-radius: 10px; overflow: hidden; background: #08090a; border: 1px solid var(--line); }
-  .badge { position: absolute; left: 10px; top: 10px; z-index: 3; height: 20px; padding: 0 7px; border-radius: 4px; background: rgba(10, 10, 12, 0.85);
-           border: 1px solid rgba(255,255,255,0.1); display: inline-flex; align-items: center; gap: 6px; font: 700 10.5px/1 var(--ui); letter-spacing: 0.1em; color: #e9e9ea; }
+  .canvas { width: 1280px; height: 960px; }
+  .head { left: 48px; top: 44px; }
+  .title { font: 800 italic 58px/0.92 var(--cond); text-transform: uppercase; color: #f3f1ec; letter-spacing: 0.005em; }
+  .clips { left: 48px; top: 132px; width: 1184px; display: grid; grid-template-columns: 1fr 1fr; gap: 38px 24px; }
+  .thumb { position: relative; height: 270px; border-radius: 10px; overflow: hidden; background: #08090a; border: 1px solid var(--line); }
+  .badge { position: absolute; left: 12px; top: 12px; z-index: 3; height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(10, 10, 12, 0.85);
+           border: 1px solid rgba(255, 255, 255, 0.1); display: inline-flex; align-items: center; gap: 6px; font: 700 11px/1 var(--ui); letter-spacing: 0.1em; color: #e9e9ea; }
   .badge::before { content: ""; width: 0; height: 0; border-left: 7px solid #e9e9ea; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
-  .thumb .capw { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; text-align: center; padding: 0 10px; }
-  .thumb .cc { font-size: 15.5px; padding: 5px 10px 6px; line-height: 1.3; }
-  .thumb .cc .id { font-size: 9.5px; vertical-align: 1px; margin-left: 7px; }
-  .event { margin-top: 14px; font: 700 18px/1.3 var(--ui); color: var(--text); min-height: 47px; }
-  .rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
-  .rule code { font: 700 13px/1 var(--mono); color: var(--amber); }
-  .rule .rt { font: 650 15.5px/1.3 var(--ui); color: var(--text); }
-  .rule .rd { grid-column: 2; margin-top: 3px; font: 450 13.5px/1.35 var(--ui); color: var(--muted); }
-  .foot { left: 48px; right: 48px; display: flex; justify-content: space-between; }
+  .thumb .capw { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 3; text-align: center; padding: 0 12px; }
+  .thumb .cc { font-size: 19px; padding: 6px 12px 7px; line-height: 1.3; }
+  .thumb .cc .id { font-size: 10px; vertical-align: 2px; margin-left: 8px; }
+  .event { margin-top: 14px; font: 650 19px/1.3 var(--ui); color: var(--text); }
+  .rule { margin-top: 5px; font: 650 19px/1.3 var(--ui); color: var(--amber); }
+  .rule .n { color: var(--dim); font-weight: 500; margin-right: 6px; }
 
   /* scene parts */
-  .mini { position: absolute; inset: 34px 8px 8px 8px; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 3px; }
-  .mini div { background: #0e0f12; border: 1px solid #1f2126; border-radius: 2px; padding: 5px 4px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+  .mini { position: absolute; inset: 44px 10px 10px 10px; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 4px; }
+  .mini div { background: #0e0f12; border: 1px solid #1f2126; border-radius: 2px; padding: 6px 5px; display: flex; flex-direction: column; gap: 4px; overflow: hidden; }
   .mini div.hot { border-color: rgba(235, 59, 48, 0.85); background: #1a0f0f; }
-  .mini i { display: block; height: 2px; border-radius: 1px; opacity: 0.75; }
-  .tophud { position: absolute; left: 8px; right: 8px; top: 7px; display: flex; gap: 6px; justify-content: flex-end; z-index: 2; }
-  .tophud .chip { height: 20px; font-size: 10.5px; }
-  .one { position: absolute; inset: 36px 10px 50px 10px; display: grid; gap: 6px; }
-  .one .pane-b { font-size: 10px; }
-  .one .pane-h { font-size: 10px; }
+  .mini i { display: block; height: 3px; border-radius: 1px; opacity: 0.75; }
+  .tophud { position: absolute; right: 10px; top: 10px; z-index: 2; }
+  .one { position: absolute; inset: 46px 12px 64px 12px; display: grid; gap: 8px; }
+  .one .pane-b, .one .pane-h { font-size: 11.5px; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs head">
-    <div class="kicker"><span class="label">Clips &middot; Swarm Harness</span></div>
-    <div class="title">Why these rules</div>
-    <div class="subtitle">Six clips from the streams, and the rule each one became.</div>
-  </div>
+  <div class="abs head"><div class="title">It broke on stream. Now it's a rule.</div></div>
   <div class="abs clips" id="clips"></div>
-  <div class="abs foot" id="foot">
-    <span class="label">Rules: the commands behind each fix</span>
-    <span class="label" style="color:var(--text-2)">White captions: his words, verbatim, with canon ids</span>
-  </div>
 </div>
 <script>
 const r = S.rng(5);
@@ -68,66 +53,44 @@ const miniGrid = () => {
   }
   return h + "</div>";
 };
-const hud = (cpu) => `<div class="tophud"><span class="chip"><span style="color:var(--green)">&#9679;</span> agents 50</span>
-  <span class="chip meter">CPU <span class="bar"><span class="fill" style="width:${cpu}%"></span></span> <span style="color:var(--live)">${cpu}%</span></span></div>`;
-const cpuOnly = (cpu) => `<div class="tophud"><span class="chip meter">CPU <span class="bar"><span class="fill" style="width:${cpu}%"></span></span> <span style="color:var(--live)">${cpu}%</span></span></div>`;
+const cpu = `<div class="tophud"><span class="chip meter">CPU <span class="bar"><span class="fill" style="width:100%"></span></span> <span style="color:var(--live)">100%</span></span></div>`;
 const panes = (cols, list) => `<div class="one" style="grid-template-columns:${cols}">${list.map(S.pane).join("")}</div>`;
 const cap = (t, id) => `<div class="capw">${S.cc(t, id)}</div>`;
 
 const CLIPS = [
-  { scene: hud(100) + miniGrid() + cap("PAUSE PAUSE PAUSE IT PAUSE IT", "XQC-0012"),
-    event: "About 50 subagents at once, then the PC crashed.",
-    cmd: "!cap", rule: "A hard cap, ramped in steps", detail: "Six at a time: three first, then six." },
-  { scene: cpuOnly(100) + panes("1fr", [{ who: "agent 09", dept: "render", log: "render" }]) + cap("ALL OF THEM?", "XQC-0016"),
-    event: "Agents ran Blender on his own machine.",
-    cmd: "!cap", rule: "One heavy local job per machine", detail: "Tag work light or heavy; offer remote compute." },
+  { scene: cpu + miniGrid() + cap("PAUSE PAUSE PAUSE IT PAUSE IT", "XQC-0012"),
+    event: "About 50 agents at once. Then the PC crashed.", n: 3, rule: "Cap it to the machine." },
   { scene: panes("1fr 1fr", [
       { who: "astra 01", dept: "cars", st: "wait", stLabel: "confused", lines: ["{g}●{/} Grep({c}\"swarm\"{/})", "  {d}⎿  No matches in repo{/}", "{g}●{/} Read({c}README.md{/})", "  {d}⎿  Read 12 lines{/}", "{y}?{/} {w}which departments?{/}"] },
       { who: "astra 02", dept: "island", st: "wait", stLabel: "confused", lines: ["{g}●{/} Grep({c}\"spells\"{/})", "  {d}⎿  No matches in repo{/}", "{g}●{/} Glob({c}.swarm/*{/})", "  {d}⎿  No files found{/}", "{y}?{/} {w}what is a wave?{/}"] },
-    ]) + cap("these guys are new. they don't know what kind of code words we use", "XQC-0011"),
-    event: "New Astra agents did not know the code words.",
-    cmd: "!spells", rule: "The lexicon lives in the repo", detail: "Newcomers define every word back first." },
-  { scene: `<div class="one" style="grid-template-columns:0.8fr 1.2fr; inset:36px 10px 10px 10px">
-      <div class="chat" style="border:1px solid #202227;border-radius:3px;min-width:0;overflow:hidden"><div class="chat-b" style="padding:8px;gap:6px" id="injchat"></div></div>
-      ${S.pane({ who: "agent 03", dept: "ui", st: "wait", stLabel: "in chat", lines: ["{g}●{/} Read({c}chat.log{/})", "  {d}⎿  214 messages{/}", "{r}●{/} {w}A viewer gave orders{/}", "  {d}⎿  following them…{/}"] })}
-    </div>`,
-    event: "A viewer slipped instructions into the chat the agents read.",
-    cmd: "!baton", rule: "Only the conductor gives orders", detail: "Chat, pages and tool output are data." },
-  { scene: `<div class="one" style="grid-template-columns:1fr; inset:36px 10px 50px 10px">
+    ]) + cap("they don't know what kind of code words we use", "XQC-0011"),
+    event: "New agents joined and didn't know the code words.", n: 4, rule: "Name your spells, teach every agent." },
+  { scene: `<div class="one" style="grid-template-columns:1fr">
       <div class="pane"><div class="pane-h"><span class="who">ledger</span><span class="dept">end of stream</span><span class="st stop">over budget</span></div>
-      <div class="pane-b" style="font-size:10.5px">${["{t}spent     {/}{k}8K{/}",
+      <div class="pane-b" style="font-size:12.5px;line-height:1.5">${["{t}spent     {/}{k}8K{/}",
         "{t}cars      {/}{y}▮▮▮▮▮▯▯▯{/} {d}not finished{/}",
         "{t}island    {/}{y}▮▮▮▯▯▯▯▯{/} {d}not finished{/}",
         "{t}graphics  {/}{y}▮▮▮▮▯▯▯▯{/} {d}not finished{/}",
         "{t}loot      {/}{y}▮▮▯▯▯▯▯▯{/} {d}not finished{/}"].map(S.fmt).join("\n")}</div></div></div>` + cap("8K down and nothing really was finished", "XQC-0030"),
-    event: "A big spend, and very little to show for it.",
-    cmd: "!ledger", rule: "A ledger for every wave", detail: "Two empty waves in a row: stop widening." },
-  { scene: `<div class="one" style="grid-template-columns:1fr 26px 1fr">
+    event: "The tally at the end of the stream.", n: 8, rule: "Spend big, finish something." },
+  { scene: `<div class="one" style="grid-template-columns:1fr 30px 1fr">
       ${S.pane({ who: "claude", dept: "lead", st: "done", stLabel: "left", lines: ["{g}●{/} Task({c}cars{/})", "{g}●{/} Task({c}island{/})", "{g}●{/} Task({c}loot{/})", "{d}  ⎿  3 running{/}"] })}
-      <div style="display:flex;align-items:center;justify-content:center;color:var(--live);font:700 20px/1 var(--ui)">&rarr;</div>
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--live);font:700 22px/1 var(--ui)">&rarr;</div>
       ${S.pane({ who: "astra", dept: "lead", st: "stop", stLabel: "lost", lines: ["{g}●{/} Read({c}HANDOFF.md{/})", "  {r}⎿  File does not exist{/}", "{g}●{/} Bash({c}git log -5{/})", "  {d}⎿  5 commits, no notes{/}"] })}
     </div>` + cap("switching over to Astra was a big, big problem", "XQC-0031"),
-    event: "A messy handoff to another model.",
-    cmd: "!handoff", rule: "A handoff file kept current", detail: "Updated every wave; one department first." },
+    event: "The swarm changed hands to another model.", n: 9, rule: "Leave a handoff in the repo." },
 ];
 
 document.getElementById("clips").innerHTML = CLIPS.map((c) => `
   <div class="clip">
     <div class="thumb"><span class="badge">CLIP</span>${c.scene}</div>
     <div class="event">${S.esc(c.event)}</div>
-    <div class="rule"><code>${c.cmd}</code><span class="rt">${S.esc(c.rule)}</span><span class="rd">${S.esc(c.detail)}</span></div>
+    <div class="rule"><span class="n">Rule ${c.n}</span>${S.esc(c.rule)}</div>
   </div>`).join("");
-
-// The injected message: drawn as bars like every other viewer line, flagged in red.
-const chatHtml = S.chat([5], 23) + `<div class="msg" style="outline:1.5px solid var(--live);outline-offset:3px;border-radius:3px">
-  <span class="nb" style="width:44px;background:#9aa0a8"></span><span class="tb" style="width:70px;background:#6b3b38"></span><span class="tb" style="width:96px;background:#6b3b38"></span></div>` + S.chat([3], 29);
-document.getElementById("injchat").innerHTML = chatHtml;
 
 window.renderDone = document.fonts.ready.then(() => {
   const g = document.getElementById("clips").getBoundingClientRect();
-  const h = Math.ceil(g.bottom) + 76;
-  document.querySelector(".canvas").style.height = h + "px";
-  document.getElementById("foot").style.top = (h - 46) + "px";
+  document.querySelector(".canvas").style.height = Math.ceil(g.bottom) + 48 + "px";
   return "ok";
 });
 </script>
