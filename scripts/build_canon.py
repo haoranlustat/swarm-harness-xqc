@@ -156,6 +156,26 @@ def validate_entries(entries, *, fields, tiers, id_re, label, errors):
             errors.append(f"{where}: tier S needs a source on @xQc or @xQcChatMessages")
 
 
+def fold(text: str) -> str:
+    """What normalization may change: letter case and apostrophes."""
+    return re.sub(r"['\u2019]", "", text).lower()
+
+
+def check_normalized(entries, errors):
+    """A normalized verse differs from one of its variants only in case and
+    apostrophes, and only spoken lines may be normalized."""
+    for e in entries:
+        if not e.get("normalized"):
+            continue
+        where = f"canon {e['id']}"
+        if e.get("medium") != "stream-voice":
+            errors.append(f"{where}: only spoken lines may be normalized")
+        if not any(fold(v.get("text", "")) == fold(e["text"])
+                   for v in e.get("variants", [])):
+            errors.append(f"{where}: normalized text must match a variant "
+                          "except for case and apostrophes")
+
+
 def check_inline_quotes(canon_by_id, errors):
     for path in text_files():
         if path.suffix != ".md":
@@ -308,6 +328,7 @@ def main() -> int:
     canon_entries = canon_doc.get("entries", [])
     validate_entries(canon_entries, fields=CANON_FIELDS, tiers=CANON_TIERS,
                      id_re=CANON_ID, label="canon", errors=errors)
+    check_normalized(canon_entries, errors)
     validate_entries(unverified_doc.get("entries", []), fields=UNVERIFIED_FIELDS,
                      tiers=UNVERIFIED_TIERS, id_re=UNVERIFIED_ID,
                      label="unverified", errors=errors)

@@ -2,13 +2,16 @@
 
 ## 2026-12-14 - Promoted: "My job is to write slop prompts"
 
-- Promoted U-0008 to XQC-0041: `My job is to write slop prompts.` [XQC-0041]
+- Promoted U-0008 to XQC-0041, the full line: `You need to execute the code. That's your job. My job is to write slop prompts. Do your job. I'll do my job` [XQC-0041]
   The post's caption names no speaker, but its clip shows his stream, the
   account name xQc in the app, and the line filling his prompt box as he
-  dictates it. The verse follows the prompt box; the caption's all-caps
-  version, which ends with one more sentence, is kept as a variant.
-- It joins principle 1, The Baton, and the skill answers to it: the swarm
-  writes, runs and tests the code; the conductor only prompts.
+  dictates it; the audio has all five sentences.
+- New rule (DOCTRINE, article 2): case and apostrophes cannot be heard, so a
+  spoken line set in all caps may be written in sentence case. The words
+  stay exactly as printed, the caps transcript is kept as a variant, and CI
+  checks that nothing else changed. His typed words are never touched.
+- The line joins principle 1, The Baton, and the skill answers to it: the
+  swarm writes, runs and tests the code; the conductor only prompts.
 
 ## 2026-12-14 - Every major coding agent, and a tenth principle
 

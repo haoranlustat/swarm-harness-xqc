@@ -12,7 +12,14 @@ them), and enforces the split in CI.
 1. **Only his words.** The canon holds lines xQc said or wrote. Nothing written
    by fans, journalists, Claude, Astra or chat goes in, however good it sounds.
 2. **Verbatim.** Character for character, as the source prints it: caps,
-   typos (`IM`, `CANT`), ellipses. Nobody fixes his grammar.
+   typos (`IM`, `CANT`), ellipses. Nobody fixes his grammar. One exception,
+   for spoken lines only: case and apostrophes cannot be heard, so a spoken
+   line that a transcript sets in all caps may be written in sentence case
+   with its apostrophes (`THATS` becomes `That's`). The words, their order
+   and all other punctuation stay exactly as printed, the transcript is kept
+   as a variant, and the verse is marked `normalized: true`. CI checks that
+   nothing but case and apostrophes changed. His own typed words (tier S)
+   are never normalized.
 3. **Clean.** No profanity anywhere in the repo. A line that contains
    profanity is left out. It is never censored with asterisks and never
    reworded. If an exact, contiguous part of the line is clean and carries the
