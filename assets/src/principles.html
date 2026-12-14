@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - programme</title>
+<link rel="stylesheet" href="style.css">
+<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
+<script src="engrave.js"></script>
+<script src="score-parts.js"></script>
+<script src="incipit.js"></script>
+<style>
+  .canvas { width: 1280px; height: 1460px; }
+  .title { left: 62px; top: 92px; font-size: 80px; line-height: 1; }
+  .sub { left: 66px; top: 190px; font-size: 27px; color: var(--ink-2); }
+  .key { right: 64px; top: 205px; text-align: right; line-height: 1.9; }
+  .part { left: 64px; right: 64px; display: flex; align-items: baseline; gap: 14px; }
+  .part .what { font-family: "EB Garamond", serif; font-style: italic; font-size: 19px; color: var(--muted); letter-spacing: 0; text-transform: none; }
+  .part .rule { flex: 1; border-top: 1px solid var(--hair); transform: translateY(-5px); }
+  .num { width: 92px; text-align: right; font-size: 44px; line-height: 1; letter-spacing: 0; font-variation-settings: "opsz" 18; font-weight: 600; }
+  .namerow { width: 598px; display: flex; align-items: baseline; }
+  .name { font-family: "EB Garamond", serif; font-weight: 600; font-size: 31px; line-height: 1; white-space: nowrap; }
+  .leader { flex: 1; margin: 0 14px 0 16px; border-bottom: 2px dotted rgba(28, 25, 21, 0.35); transform: translateY(-7px); }
+  .tempo { font-size: 22px; line-height: 1; white-space: nowrap; }
+  .tempo i { color: var(--ink); }
+  .tempo span { color: var(--muted); }
+  .vline { font-size: 15px; line-height: 1; white-space: nowrap; }
+  .mk { font-size: 17px; line-height: 1; color: var(--ink-2); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="abs label" style="left:64px; top:34px">Programme</div>
+  <div class="abs label" style="right:64px; top:34px">Swarm Harness &middot; Op. 1</div>
+  <div class="hairline" style="left:64px; right:64px; top:60px"></div>
+
+  <div class="abs display title">The Conductor's Method</div>
+  <div class="abs serif italic sub">Nine movements for a swarm of coding agents</div>
+  <div class="abs label key">Names, tempi and incipits are ours</div>
+
+  <div id="list"></div>
+
+  <div class="hairline" id="foot-rule" style="left:64px; right:64px"></div>
+  <div class="abs label" id="foot-l" style="left:64px">Swarm Harness inspired by xQc</div>
+  <div class="abs label red" id="foot-r" style="right:64px">In red: his words, verbatim</div>
+</div>
+
+<script>
+const M = [
+  { n: "I", name: "The Baton", tempo: "Maestoso", gloss: "one hand gives the orders",
+    verse: "like a conductor at the orchestra", id: "XQC-0001",
+    bars: [
+      { voices: ["c/4,e/4,c/5:q^ r:8 g/4:8 c/5:q. e/5:8"], groups: [[1, 4]] },
+      { voices: ["g/5:q. f/5:8 e/5:h"], groups: [[1, 4]] },
+    ] },
+  { n: "II", name: "Swarm in Departments", tempo: "Tutti, divisi", gloss: "everyone plays, each on one line",
+    verse: "start mass swarming", id: "XQC-0006",
+    bars: [
+      { voices: ["e/5:qu f/5:qu g/5:qu e/5:qu", "g/4:qd a/4:qd b/4:qd g/4:qd"] },
+      { voices: ["f/5:hu e/5:hu", "a/4:hd g/4:hd"] },
+    ],
+    marks: [["div.", 0, 0, -30]] },
+  { n: "III", name: "The Civilian Computer", tempo: "Allegro ma non troppo", gloss: "fast, but not too fast",
+    verse: "I have like a civilian computer", id: "XQC-0009",
+    bars: [
+      { voices: ["e/4:8 g/4:8 c/5:8 r:q e/4:8 g/4:8 c/5:8 e/5:8 c/5:8 g/4:8"], beam: false,
+        prepare: (vs, s) => {
+          const V = s.V, n = vs[0];
+          const t1 = new V.Tuplet(n.slice(0, 3), { numNotes: 3, notesOccupied: 2, bracketed: false, ratioed: false });
+          const t2 = new V.Tuplet(n.slice(4, 10), { numNotes: 6, notesOccupied: 4, bracketed: false, ratioed: false });
+          return [new V.Beam(n.slice(0, 3), true), new V.Beam(n.slice(4, 10), true), t1, t2];
+        } },
+      { voices: ["e/5:h r:h"] },
+    ] },
+  { n: "IV", name: "Spells and the Code", tempo: "Leitmotiv", gloss: "say it twice, name it once",
+    verse: "they don't know what kind of code words we use", id: "XQC-0011",
+    bars: [
+      { voices: ["g/4:8 c/5:8 e/5:q d/5:q. c/5:8"], groups: [[2, 8]], begin: "REPEAT_BEGIN", end: "REPEAT_END" },
+      { voices: ["c/5:w"] },
+    ] },
+  { n: "V", name: "Answer the Calls", tempo: "Ostinato", gloss: "the background keeps cooking",
+    verse: "cook 20 models at the same time, and answer my calls", id: "XQC-0010",
+    bars: [
+      { voices: ["r=e/5:q e/5:qu> r=e/5:q g/5:qu>", "e/4:8d a/4:8d e/4:8d a/4:8d e/4:8d a/4:8d e/4:8d a/4:8d"], groups: [[4, 8]] },
+      { voices: ["r=e/5:q a/5:qu> g/5:hu", "e/4:8d a/4:8d e/4:8d a/4:8d e/4:8d a/4:8d e/4:8d a/4:8d"], groups: [[4, 8]] },
+    ] },
+  { n: "VI", name: "Show Me the Work", tempo: "Marcato", gloss: "every claim marked with proof",
+    verse: "just prove that you're not lying", id: "XQC-0019",
+    bars: [
+      { voices: ["e/5:q^ e/5:q^ d/5:q^ e/5:q^"] },
+      { voices: ["g/5:h^ c/5:h^"] },
+    ] },
+  { n: "VII", name: "The Flat Verdict", tempo: "Senza vibrato", gloss: "a straight tone, no wobble",
+    verse: "give me a flat out yes or no answer", id: "XQC-0005",
+    bars: [
+      { voices: ["b/4:w_"] },
+      { voices: ["b/4:w"] },
+    ],
+    tie: true,
+    marks: [["senza vib.", 0, 0, -16]] },
+  { n: "VIII", name: "Patron's Purse, Producer's Ledger", tempo: "Rubato", gloss: "time you borrow, you pay back",
+    verse: "8K down and nothing really was finished", id: "XQC-0030",
+    bars: [
+      { voices: ["e/5:8 d/5:8 c/5:8 b/4:8 a/4:q g/4:q"], groups: [[4, 8]] },
+      { voices: ["c/5:q e/5:q g/5:h"] },
+    ],
+    marks: [["rit.", 0, 4, -16], ["a tempo", 1, 0, -16]] },
+  { n: "IX", name: "The Smooth Transition", tempo: "Legato", gloss: "no gap at the handover",
+    verse: "I need you to do a smooth transition", id: "XQC-0008",
+    bars: [
+      { voices: ["c/5:q d/5:q e/5:q f/5:q"] },
+      { voices: ["g/5:q f/5:q e/5:h"] },
+    ],
+    slur: true },
+];
+
+const PARTS = [
+  { label: "Overture", what: "the root", items: [0] },
+  { label: "Part one &middot; The orchestra", what: "the shape of the swarm", items: [1, 2, 3] },
+  { label: "Part two &middot; The performance", what: "the loop with the conductor", items: [4, 5, 6] },
+  { label: "Part three &middot; The season", what: "the studio over time", items: [7, 8] },
+];
+
+const el = (html, cls, left, top, style) => {
+  const d = document.createElement("div");
+  d.className = "abs " + cls;
+  d.innerHTML = html;
+  d.style.left = left + "px";
+  d.style.top = top + "px";
+  if (style) Object.assign(d.style, style);
+  document.getElementById("list").appendChild(d);
+  return d;
+};
+
+window.renderDone = (async () => {
+  const E = window.Engrave;
+  await E.init();
+  const V = window.VexFlow;
+
+  let y = 262;
+  const PART_H = 50, ROW_H = 112;
+  const INC = { left: 806, w: 410, h: 104, scale: 0.8 };
+
+  for (const [pi, part] of PARTS.entries()) {
+    if (pi > 0) y += 16;
+    const p = el(`<span>${part.label}</span><span class="what">${part.what}</span><span class="rule"></span>`, "label part", 64, y);
+    p.style.right = "64px";
+    y += PART_H;
+    for (const i of part.items) {
+      const m = M[i];
+      el(m.n, "display num", 64 - 6, y + 4);
+      const row = el(`<span class="name">${m.name}</span><span class="leader"></span>`, "namerow", 186, y + 8);
+      el(`<i>${m.tempo}</i><span> &ndash; ${m.gloss}</span>`, "serif tempo", 186, y + 50);
+      el(`"${m.verse}"<span class="id">${m.id}</span>`, "verse vline", 186, y + 84);
+
+      const host = el("", "score", INC.left, y - 2);
+      host.style.width = INC.w + "px";
+      host.style.height = INC.h + "px";
+      const bars = m.bars.map((b) => ({
+        ...b,
+        begin: b.begin ? V.Barline.type[b.begin] : undefined,
+        end: b.end ? V.Barline.type[b.end] : undefined,
+      }));
+      Incipit.draw(host, {
+        w: INC.w, h: INC.h, scale: INC.scale, top: 36, bars,
+        after: (c) => {
+          const first = (b) => c.drawn[b][0][0];
+          if (m.tie) {
+            new V.StaveTie({ firstNote: first(0), lastNote: first(1), firstIndexes: [0], lastIndexes: [0] })
+              .setContext(c.s.ctx).draw();
+          }
+          if (m.slur) {
+            const a = c.drawn[0][0][0], z = c.drawn[1][0][c.drawn[1][0].length - 1];
+            new V.Curve(a, z, { cps: [{ x: 0, y: 14 }, { x: 0, y: 14 }] }).setContext(c.s.ctx).draw();
+          }
+          for (const [txt, b, k, dy] of m.marks || []) {
+            const n = c.drawn[b][0][k];
+            Incipit.label(c, txt, "serif italic mk", n.getAbsoluteX() - 2, c.top + dy - 14);
+          }
+        },
+      });
+      y += ROW_H;
+    }
+    y += 6;
+  }
+
+  y += 10;
+  document.getElementById("foot-rule").style.top = y + "px";
+  document.getElementById("foot-l").style.top = y + 18 + "px";
+  document.getElementById("foot-r").style.top = y + 18 + "px";
+  document.querySelector(".canvas").style.height = y + 56 + "px";
+  return "ok";
+})().catch((e) => "ERR " + (e && e.stack || e));
+</script>
+</body>
+</html>

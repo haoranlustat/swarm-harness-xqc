@@ -1,0 +1,62 @@
+@import url("node_modules/@fontsource-variable/bodoni-moda/opsz.css");
+@import url("node_modules/@fontsource-variable/bodoni-moda/opsz-italic.css");
+@import url("node_modules/@fontsource/eb-garamond/400.css");
+@import url("node_modules/@fontsource/eb-garamond/400-italic.css");
+@import url("node_modules/@fontsource/eb-garamond/500.css");
+@import url("node_modules/@fontsource/eb-garamond/600.css");
+@import url("node_modules/@fontsource/eb-garamond/600-italic.css");
+@import url("node_modules/@fontsource/eb-garamond/700.css");
+@import url("node_modules/@fontsource/ibm-plex-mono/400.css");
+@import url("node_modules/@fontsource/ibm-plex-mono/500.css");
+
+:root {
+  --paper: #f4efe5;
+  --ink: #1c1915;
+  --ink-2: #3a352e;
+  --red: #c4362b;
+  --muted: #8b8274;
+  --hair: rgba(28, 25, 21, 0.22);
+  --hair-strong: rgba(28, 25, 21, 0.55);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--paper); }
+body { color: var(--ink); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+
+.canvas { position: relative; overflow: hidden; background: var(--paper); }
+
+.display {
+  font-family: "Bodoni Moda Variable", serif;
+  font-variation-settings: "opsz" 96;
+  font-weight: 500;
+  letter-spacing: -0.012em;
+}
+.serif { font-family: "EB Garamond", serif; }
+.italic { font-style: italic; }
+.mono { font-family: "IBM Plex Mono", monospace; }
+.red { color: var(--red); }
+.muted { color: var(--muted); }
+
+.label {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* His words, verbatim: set like a line typed into chat. */
+.verse {
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
+  color: var(--red);
+  letter-spacing: 0.01em;
+}
+.verse .id { color: var(--muted); font-weight: 400; margin-left: 0.6em; letter-spacing: 0.06em; }
+
+.hairline { position: absolute; height: 0; border-top: 1px solid var(--hair); }
+
+.abs { position: absolute; }
+.score svg { overflow: visible; display: block; }

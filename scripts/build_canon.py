@@ -34,7 +34,7 @@ OUT = ROOT / "canon" / "CANON.md"
 # The skill folder carries its own copy so it works when installed alone.
 SKILL_COPY = ROOT / "skills" / "swarm-harness" / "references" / "canon.md"
 OUTPUTS = (OUT, SKILL_COPY)
-TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".txt", ".svg"}
+TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".txt", ".svg", ".html", ".css", ".js", ".cjs", ".json"}
 
 CANON_TIERS = {"S", "A", "B"}
 UNVERIFIED_TIERS = {"C"}
@@ -101,7 +101,7 @@ def load(path: Path) -> dict:
 
 def text_files():
     for path in sorted(ROOT.rglob("*")):
-        if ".git" in path.parts or not path.is_file():
+        if ".git" in path.parts or "node_modules" in path.parts or not path.is_file():
             continue
         if path.suffix in TEXT_SUFFIXES or path.name in {"LICENSE"}:
             yield path

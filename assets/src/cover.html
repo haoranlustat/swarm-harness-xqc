@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - cover</title>
+<link rel="stylesheet" href="style.css">
+<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
+<script src="engrave.js"></script>
+<script src="score-parts.js"></script>
+<script src="hero-score.js"></script>
+<style>
+  .canvas { width: 1080px; height: 1440px; }
+  .label { font-size: 15px; }
+  .title { left: 64px; top: 128px; font-size: 196px; line-height: 0.88; }
+  .byline { left: 74px; top: 494px; font-size: 58px; }
+  .lede { left: 74px; top: 584px; width: 860px; font-size: 30px; line-height: 1.36; color: var(--ink-2); }
+  .partname { width: 120px; text-align: right; font-size: 25px; line-height: 1; transform: translateY(-50%); color: var(--ink-2); }
+  .tempo { font-size: 28px; font-weight: 700; }
+  .cue { font-size: 19px; letter-spacing: 0.04em; white-space: nowrap; transform: translateX(-2px); }
+  .verse-big { font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="abs label" style="left:72px; top:56px">Full score</div>
+  <div class="abs label" style="right:72px; top:56px">Op. 1 &middot; December 2026</div>
+  <div class="hairline" style="left:72px; right:72px; top:88px"></div>
+
+  <div class="abs display title">Swarm<br>Harness</div>
+  <div class="abs serif italic red byline">inspired by xQc</div>
+  <div class="abs serif lede">Nine principles for conducting a swarm of coding agents, drawn from his own words on stream, and from everything that broke.</div>
+
+  <div id="score" class="abs score" style="left:200px; top:690px"></div>
+  <div id="overlay"></div>
+
+  <div class="abs verse verse-big" style="left:74px; top:1296px">"like a conductor at the orchestra"<span class="id">XQC-0001</span></div>
+
+  <div class="hairline" style="left:72px; right:72px; top:1366px"></div>
+  <div class="abs label" style="left:72px; top:1390px">For Claude Code, Codex and any swarm of agents</div>
+  <div class="abs label red" style="right:72px; top:1390px">In red: his words, verbatim</div>
+</div>
+<script>
+window.renderDone = drawHeroScore(document.getElementById("score"), {
+  origin: { x: 200, y: 690 }, W: 808, H: 560, scale: 0.96,
+  bars: [250, 186, 262, 136], nameGap: 136,
+}).catch((e) => "ERR " + (e && e.stack || e));
+</script>
+</body>
+</html>

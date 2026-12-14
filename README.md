@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.svg" alt="A glowing baton at the center sends lines of light to rows of small agent nodes arranged like an orchestra. Title: Swarm Harness, inspired by xQc." width="100%">
+  <img src="assets/hero.png" alt="Title page set like a printed full score: Swarm Harness, inspired by xQc, beside six engraved staves named Cars, Island, Graphics, Gameplay, Loot and QA. The cue AND SWARM IT brings in the whole orchestra, and every part ends on a red fermata marked PAUSE." width="100%">
 </p>
 <p align="center"><sub>Repo is created by Claude Code's Swarm, aka, ultracode!</sub></p>
 
@@ -25,7 +25,7 @@ below keeps that split true while the swarm runs as wide as you want.
 ## The principles at a glance
 
 <p align="center">
-  <img src="assets/principles.svg" alt="The Conductor's Method drawn as a tree read from the bottom up: the root is principle 1, the trunk principles 2 to 4, the branches 5 to 7, the seasons 8 and 9." width="100%">
+  <img src="assets/principles.png" alt="A concert programme for The Conductor's Method: nine movements in four parts, from Overture to The season. Each has a tempo marking that sums it up, such as Allegro ma non troppo for the hard cap and Legato for the handoff, his key line in red, and a short engraved incipit." width="100%">
 </p>
 
 The phrases are the moves; the principles are why the moves work. Names and
@@ -49,7 +49,7 @@ Each principle's story, practice, anti-patterns and check question:
 ## How a swarm runs
 
 <p align="center">
-  <img src="assets/swarm-loop.svg" alt="A seven-step loop around the conductor: plan the wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff, then the next wave. PAUSE stops every step." width="100%">
+  <img src="assets/swarm-loop.png" alt="One line of score between repeat signs, with rehearsal marks A to G: plan the wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff, then back to the start for the next wave. A red fermata marked G.P. is PAUSE, which stops every step." width="100%">
 </p>
 
 1. **Plan the wave.** Take the order: plain intent is enough, spells
@@ -74,7 +74,7 @@ The full loop is in [`SKILL.md`](skills/swarm-harness/SKILL.md).
 ## Why these rules
 
 <p align="center">
-  <img src="assets/failure-to-rule.svg" alt="Two columns joined by arrows. On stream: about 50 subagents crash the PC, Blender runs on his machine, new agents do not know the code words, a viewer slips instructions into chat, 8K spent with nothing finished, a messy handoff. Each points to the principle that now prevents it." width="100%">
+  <img src="assets/failure-to-rule.png" alt="Rehearsal notes. Each row pairs a bar of notation with a failure on stream and the rule it became: about 50 subagents and a crash, Blender on his own machine, new agents who did not know the code words, instructions slipped into chat, 8K spent with nothing finished, and a messy handoff." width="100%">
 </p>
 
 The streams were a stress test of agent swarms, and every rule here was paid

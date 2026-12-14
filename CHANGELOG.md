@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 - Engraved illustrations
+
+- All README images redrawn as pages of a concert programme, with real
+  music engraving (VexFlow and the Bravura font): a full-score title page,
+  the nine principles as movements with tempo markings and incipits, the
+  swarm loop as rehearsal marks A to G inside a repeat, and the failures on
+  stream as rehearsal notes. A 3:4 cover for social posts is included.
+- Sources in `assets/src/`, rendered with Playwright; the build now also
+  scans them for profanity.
+
 ## 2026-12-14 - First release
 
 - Canon: 32 verses from the December 2026 streams, posted 2026-12-10 to

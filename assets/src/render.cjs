@@ -1,0 +1,39 @@
+// Render each page to PNG, by default into assets/ at 2x.
+// Usage: node render.cjs [--scale 2] [--out dir] [page ...]
+// Then: python3 quantize.py ../*.png   (shrinks the files about 4x)
+const path = require("path");
+const fs = require("fs");
+const { chromium } = require("playwright");
+
+const PAGES = ["hero", "principles", "swarm-loop", "failure-to-rule", "cover"];
+
+(async () => {
+  const args = process.argv.slice(2);
+  let scale = 2;
+  let out = path.join(__dirname, "..");
+  const names = [];
+  for (let i = 0; i < args.length; i++) {
+    if (args[i] === "--scale") scale = Number(args[++i]);
+    else if (args[i] === "--out") out = path.resolve(args[++i]);
+    else names.push(args[i]);
+  }
+  fs.mkdirSync(out, { recursive: true });
+  const browser = await chromium.launch();
+  for (const name of names.length ? names : PAGES) {
+    const file = path.join(__dirname, `${name}.html`);
+    if (!fs.existsSync(file)) continue;
+    const page = await browser.newPage({ viewport: { width: 1400, height: 2200 }, deviceScaleFactor: scale });
+    page.on("pageerror", (e) => console.log(`[${name}] pageerror: ${e.message}`));
+    page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") console.log(`[${name}] ${m.type()}: ${m.text()}`); });
+    await page.goto("file://" + file);
+    const status = await page.evaluate(() => window.renderDone);
+    if (status !== "ok") console.log(`[${name}] render: ${status}`);
+    await page.evaluate(() => document.fonts.ready);
+    const el = await page.$(".canvas");
+    await el.screenshot({ path: path.join(out, `${name}.png`), omitBackground: false });
+    const box = await el.boundingBox();
+    console.log(`${name}: ${Math.round(box.width)}x${Math.round(box.height)} @${scale}x`);
+    await page.close();
+  }
+  await browser.close();
+})();
