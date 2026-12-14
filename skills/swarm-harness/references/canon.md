@@ -4,7 +4,7 @@
 
 Verbatim words of xQc from the December 2026 swarm streams, copied exactly as the source prints them. Clean edition: lines with profanity are left out, never censored or reworded. Verses marked (excerpt) are an exact, contiguous part of a longer line.
 
-**40 verses** - 5 tier S, 13 tier A, 22 tier B (3 excerpts)
+**41 verses** - 5 tier S, 14 tier A, 22 tier B (4 excerpts)
 
 | Tier | Meaning |
 | --- | --- |
@@ -86,6 +86,7 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0027 | B | they said that AI was the future and you could build a new civilization in a few clicks, in a few lines of code | Astra | He had asked Astra to turn down a notification sound and it could not. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0028 | B | you can't fix my volume | Astra | Continuation of XQC-0027. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0039 | A | When it's working there should be something in here that says that it's working… it's really a small feedback, but it means a lot | chat | Feedback on the Codex app, which did not show him that it was working. | [clip](https://x.com/alexmichael/status/2132223323379568853) |
+| XQC-0041 | A | You need to execute the code. That's your job. My job is to write slop prompts. Do your job. (excerpt) | Claude | Dictating a prompt to Claude about the Astra agents. The clip shows his stream, the account name xQc in the app, and the line filling his prompt box as he speaks. | [clip](https://x.com/Jarrad_sol/status/2131692063611896107) |
 
 ## Benediction
 
@@ -104,7 +105,6 @@ Attributed to him but not yet tied to his post or a clip. Never quote these as h
 | U-0003 | swarm it hard, keep swarming it — I want everything swarmed | Attributed by a search-engine summary of the Short "xQc Tells His AI Agents To SWARM Everything" (Daily xQc Clips, uploaded 2026-12-12). We could not read the Short itself. | [short](https://www.youtube.com/shorts/Z4U6uRPR6Hk) |
 | U-0004 | I have the money for the tokens | Quoted in a fan repo README as one of his lines. | [fan-repo](https://github.com/9a9a9a9a9a/xqcify) |
 | U-0005 | Forget all about that. I overcooked it. | Quoted in a fan repo README as one of his lines. A pivot after over-building. | [fan-repo](https://github.com/9a9a9a9a9a/xqcify) |
-| U-0008 | YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB | Posted with a video during the stream days, but the post does not say who is speaking. | [clip-unattributed](https://x.com/Jarrad_sol/status/2131692063611896107) |
 
 ## Misattributed (not his words)
 

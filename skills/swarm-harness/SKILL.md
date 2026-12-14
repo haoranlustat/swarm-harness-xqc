@@ -256,6 +256,7 @@ The moves. Act on intent; the principle says how far to take each one.
 | `to shortcut some yapping` [XQC-0002] | Offer to name the repeated order as a spell. | 4 |
 | `these guys are new. they don't know what kind of code words we use` [XQC-0011] | Teach the lexicon; newcomers define it back. | 4, 9 |
 | `You pretty much have to fire yourself and give your job to her` [XQC-0008] | Hand over from `.swarm/HANDOFF.md`, one department first. | 9 |
+| `You need to execute the code. That's your job. My job is to write slop prompts. Do your job.` [XQC-0041] | Run, build and test everything yourself. Never hand code, commands or technical choices back to the conductor. | 1 |
 | `this is way above my pay grade` [XQC-0025] | Never push technical questions up; find the answer. | 1 |
 | `NO NOT YOU` [XQC-0026] | Only the addressed agent replies. | 5 |
 | `When it's working there should be something in here that says that it's working` [XQC-0039] | Say in one line when a wave starts and when it ends; keep the board current. | 5, 10 |

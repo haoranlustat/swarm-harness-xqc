@@ -541,3 +541,20 @@ entries:
     sources:
       - url: https://x.com/alexmichael/status/2132278902831648856
         kind: clip
+
+  - id: XQC-0041
+    tier: A
+    text: "You need to execute the code. That's your job. My job is to write slop prompts. Do your job."
+    excerpt: true
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T10:06:07Z"
+    context: Dictating a prompt to Claude about the Astra agents. The clip shows his stream, the account name xQc in the app, and the line filling his prompt box as he speaks.
+    tags: [division-of-labor, conductor]
+    sources:
+      - url: https://x.com/Jarrad_sol/status/2131692063611896107
+        kind: clip
+    variants:
+      - text: "YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB"
+        source: https://x.com/Jarrad_sol/status/2131692063611896107
+    notes: Promoted from U-0008. The post's caption names no speaker; the clip does. text follows his prompt box as the clip shows it. The caption, set in caps, ends with "ILL DO MY JOB", which the clip ends before the box shows. The prompt opens with lines phrased with profanity, which the clean edition leaves out.

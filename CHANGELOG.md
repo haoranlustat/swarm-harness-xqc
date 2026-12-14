@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14 - Promoted: "My job is to write slop prompts"
+
+- Promoted U-0008 to XQC-0041: `My job is to write slop prompts.` [XQC-0041]
+  The post's caption names no speaker, but its clip shows his stream, the
+  account name xQc in the app, and the line filling his prompt box as he
+  dictates it. The verse follows the prompt box; the caption's all-caps
+  version, which ends with one more sentence, is kept as a variant.
+- It joins principle 1, The Baton, and the skill answers to it: the swarm
+  writes, runs and tests the code; the conductor only prompts.
+
 ## 2026-12-14 - Every major coding agent, and a tenth principle
 
 - The skill now works in Claude Code, Codex, Antigravity and Grok Build,

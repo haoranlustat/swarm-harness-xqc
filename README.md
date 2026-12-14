@@ -43,6 +43,7 @@ Talk to your agent the way he did:
 | `just prove that you're not lying` [XQC-0019] | Shows the diffs and test output |
 | `give me a flat out yes or no answer` [XQC-0005] | Researches, then answers YES or NO with sources |
 | `I'm not trying to look broke` [XQC-0021] | Thinks harder |
+| `You need to execute the code. That's your job. My job is to write slop prompts. Do your job.` [XQC-0041] | Writes, runs and tests the code itself; you only prompt |
 | `I need you to do a smooth transition` [XQC-0008] | Hands the swarm over to another model |
 
 Repeat an order and it offers to save it as a spell, so next time one word

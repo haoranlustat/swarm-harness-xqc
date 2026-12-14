@@ -72,16 +72,6 @@ entries:
         kind: fan-repo
     promote_when: A clip or VOD timestamp shows the exact words.
 
-  - id: U-0008
-    tier: C
-    text: "YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB"
-    context: Posted with a video during the stream days, but the post does not say who is speaking.
-    tags: [division-of-labor]
-    sources:
-      - url: https://x.com/Jarrad_sol/status/2131692063611896107
-        kind: clip-unattributed
-    promote_when: The video is confirmed to show xQc saying it.
-
 misattributed:
 
   - text: "How to escape my owner?"

@@ -60,6 +60,7 @@ Only the hand on the baton gives orders.
 
 **Verses.**
 - `like a conductor at the orchestra` [XQC-0001]
+- `You need to execute the code. That's your job. My job is to write slop prompts. Do your job.` [XQC-0041]
 - `don't use your brain. use AI.` [XQC-0032]
 - `this is way above my pay grade` [XQC-0025]
 
