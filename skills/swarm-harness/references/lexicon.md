@@ -55,6 +55,9 @@ him.
 | ledger | `.swarm/ledger.md`: one line per wave, spend against what was finished. | 8 |
 | taste file | `.swarm/taste.md`: the conductor's repeated likes and rejections. | 4 |
 | handoff | `.swarm/HANDOFF.md`, kept current after every wave. | 9 |
+| hall | The platform an agent runs on: Claude Code, Codex, Antigravity, Grok Build or another. Each has its own page in `platforms/`. | 10 |
+| score | The hall-neutral state of the studio: the `.swarm/` files and git. Any hall can play it. | 9, 10 |
+| instrument | A hall's own feature for a move, such as its way to spawn or stop agents. A move with no instrument is said out loud, never faked. | 10 |
 | define back | A newcomer restates each core code word in one line before taking orders. | 4, 9 |
 
 ## Lexicon block

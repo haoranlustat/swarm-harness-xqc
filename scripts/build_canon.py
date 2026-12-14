@@ -14,6 +14,8 @@ Checks:
     exact substring of that canon entry (verbatim, enforced)
   - clean edition: no profanity anywhere in the repo's text files,
     censored forms included
+  - the skill loads on every supported platform: valid frontmatter within
+    the strictest platform's limits, and a page for every platform
 """
 
 from __future__ import annotations
@@ -34,7 +36,15 @@ OUT = ROOT / "canon" / "CANON.md"
 # The skill folder carries its own copy so it works when installed alone.
 SKILL_COPY = ROOT / "skills" / "swarm-harness" / "references" / "canon.md"
 OUTPUTS = (OUT, SKILL_COPY)
-TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".txt", ".svg", ".html", ".css", ".js", ".cjs", ".json"}
+TEXT_SUFFIXES = {".md", ".yaml", ".yml", ".py", ".txt", ".svg", ".html", ".css", ".js", ".cjs", ".json",
+                 ".sh", ".toml"}
+
+SKILL_DIR = ROOT / "skills" / "swarm-harness"
+PLATFORMS = ("claude-code", "codex", "antigravity", "grok-build", "other")
+SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+NAME_MAX = 64
+# Strictest description limit among the supported platforms.
+DESCRIPTION_MAX = 1024
 
 CANON_TIERS = {"S", "A", "B"}
 UNVERIFIED_TIERS = {"C"}
@@ -177,6 +187,34 @@ def check_clean(errors, extra_texts=()):
             errors.append(f"{label}: profanity is not allowed in the clean edition")
 
 
+def check_skill(errors):
+    """The skill must load unchanged on every supported platform."""
+    skill = SKILL_DIR / "SKILL.md"
+    text = skill.read_text(encoding="utf-8")
+    match = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not match:
+        errors.append("SKILL.md: missing YAML frontmatter")
+        return
+    try:
+        meta = yaml.safe_load(match.group(1)) or {}
+    except yaml.YAMLError as exc:
+        errors.append(f"SKILL.md: frontmatter is not valid YAML: {exc}")
+        return
+    name, desc = str(meta.get("name", "")), str(meta.get("description", ""))
+    if not SKILL_NAME.match(name) or len(name) > NAME_MAX or name != SKILL_DIR.name:
+        errors.append(f"SKILL.md: name {name!r} must be lowercase-hyphenated, at most "
+                      f"{NAME_MAX} characters, and match the folder name")
+    if not desc.strip() or len(desc) > DESCRIPTION_MAX:
+        errors.append(f"SKILL.md: description must be 1 to {DESCRIPTION_MAX} characters "
+                      f"(now {len(desc)})")
+    for platform in PLATFORMS:
+        page = SKILL_DIR / "references" / "platforms" / f"{platform}.md"
+        if not page.exists():
+            errors.append(f"missing platform page: {page.relative_to(ROOT)}")
+        elif f"{platform}.md" not in text:
+            errors.append(f"SKILL.md does not point to references/platforms/{platform}.md")
+
+
 def md_escape(text: str) -> str:
     return text.replace("|", "\\|")
 
@@ -280,6 +318,7 @@ def main() -> int:
 
     canon_by_id = {e["id"]: e for e in canon_entries if "id" in e}
     check_inline_quotes(canon_by_id, errors)
+    check_skill(errors)
 
     rendered = render(canon_entries, unverified_doc) if not errors else ""
     check_clean(errors, [("rendered canon", rendered)])

@@ -12,8 +12,9 @@ DEPARTMENT: <name>
 GOAL: <one line>
 SCOPE: you may change <paths/systems>. You may not touch <everything else>.
        (Research department example: may browse the web; may not edit files.)
-WORKTREE: an isolated git worktree is provided at spawn (Agent isolation:
-       worktree); work and commit only there. Otherwise: <branch>.
+WORKTREE: <path> on branch <branch>, made for this department; work and
+       commit only there. (How each hall makes it: references/platforms/.)
+HALL: <platform this disciple runs on, if not the lead's>
 WEIGHT: <light | heavy: name the heavy tool>
 EFFORT: <low | medium | high | max>
 TASTE: <relevant lines from .swarm/taste.md, or none>
@@ -34,23 +35,25 @@ QUEUED for later waves: <departments past the cap>
 The plan is a receipt, not a request for approval. Wait only for
 destructive or costly steps, or if the conductor asked to review first.
 
-## Board (`.swarm/board.md`, after each wave or on request) [3, 5, 6]
+## Board (`.swarm/board.md`, after each wave or on request) [3, 5, 6, 10]
 
 ```
 WAVE <n> · width <w>/<cap> · heavy <h>/<heavy cap> · effort <level> · spend so far: <estimate>
-DEPT        AGENT        STATUS     PROOF
-<name>      <agent id>   done       <artifact>
-<name>      <agent id>   running    -
-<name>      <agent id>   benched    <one-line reason>
-<name>      -            queued     -
+DEPT        HALL     AGENT        STATUS     PROOF
+<name>      <hall>   <agent id>   done       <artifact>
+<name>      <hall>   <agent id>   running    -
+<name>      <hall>   <agent id>   benched    <one-line reason>
+<name>      <hall>   -            queued     -
 ```
+
+The HALL column is needed only when disciples run on more than one platform.
 
 Statuses: `planned` (in this wave, not started), `queued` (past the cap,
 waiting for a later wave), `running`, `done`, `benched`, `paused`. An item
 with no artifact is never `done`. The board doubles as the registry of
 running disciples: the AGENT column holds each running disciple's agent or
-task id, and PAUSE stops every row marked `running` by that id (in Claude
-Code, TaskStop; elsewhere the agent's own cancel) and marks it `paused`. A
+task id (or process id), and PAUSE stops every row marked `running` by that
+id, the way its hall's platform page says, and marks it `paused`. A
 stopped agent cannot be resumed: on an explicit order to resume, re-spawn
 each `paused` department from its worktree with its original brief plus
 "continue from the current worktree state". After a halt or a crash the
@@ -85,6 +88,7 @@ Benched: <name: why>
 How to run: <commands>
 How to verify: <commands>
 Cap: <concurrency cap>, heavy cap: <n>, remote compute: <none | where>
+Halls: <platform of the lead and of each department; where each hall's meter is read>
 Lexicon: see .swarm/lexicon.md (newcomers do not know our code words)
 Spells: see .swarm/spells.md
 Taste: see .swarm/taste.md
