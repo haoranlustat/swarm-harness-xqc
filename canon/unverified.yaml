@@ -1,0 +1,145 @@
+# THE WAITING ROOM
+#
+# Lines attributed to xQc that we could not yet tie to his own post or to a
+# post carrying the clip. They are NOT canon. The skill may react to them as
+# phrasings, but must never quote them as his words.
+#
+# Tier C = reported by a secondary source (article, fan repo, search summary)
+#          without a clip or post we could open.
+#
+# The daily update tries to promote these: find the clip or his post, then
+# move the entry to canon.yaml with tier S, A or B and a new XQC- id.
+# Clean edition: lines with profanity are not recorded here either.
+#
+# `misattributed` lists lines that circulate as "xQc prompts" but are not
+# his words at all. They stay here so nobody adds them by mistake.
+
+entries:
+
+  - id: U-0001
+    tier: C
+    text: "get everybody back to work before I get really mad"
+    context: Widely echoed line, said to be what he told Claude when some agents stopped working. A recap with the clip paraphrases it without quotation marks.
+    tags: [restart]
+    sources:
+      - url: https://github.com/tonydelanuez/xqc-swarm
+        kind: fan-repo
+      - url: https://github.com/9a9a9a9a9a/xqcify
+        kind: fan-repo
+      - url: https://www.youtube.com/shorts/vfj6DBeYSRQ
+        kind: short-title
+      - url: https://x.com/0xAIlabs/status/2131821120638632287
+        kind: paraphrase
+    promote_when: A clip or VOD timestamp shows the exact words.
+
+  - id: U-0002
+    tier: C
+    text: "SWARM IT HARD"
+    context: Quoted in a fan repo README as one of his lines.
+    tags: [swarm, max-width]
+    sources:
+      - url: https://github.com/9a9a9a9a9a/xqcify
+        kind: fan-repo
+    promote_when: A clip or VOD timestamp shows the exact words.
+
+  - id: U-0003
+    tier: C
+    text: "swarm it hard, keep swarming it — I want everything swarmed"
+    context: Attributed by a search-engine summary of the Short "xQc Tells His AI Agents To SWARM Everything" (Daily xQc Clips, uploaded 2026-12-12). We could not read the Short itself.
+    tags: [swarm, max-width]
+    sources:
+      - url: https://www.youtube.com/shorts/Z4U6uRPR6Hk
+        kind: short
+    promote_when: Someone watches the Short and transcribes it exactly.
+
+  - id: U-0004
+    tier: C
+    text: "I have the money for the tokens"
+    context: Quoted in a fan repo README as one of his lines.
+    tags: [budget]
+    sources:
+      - url: https://github.com/9a9a9a9a9a/xqcify
+        kind: fan-repo
+    promote_when: A clip or VOD timestamp shows the exact words.
+
+  - id: U-0005
+    tier: C
+    text: "Forget all about that. I overcooked it."
+    context: Quoted in a fan repo README as one of his lines. A pivot after over-building.
+    tags: [pivot]
+    sources:
+      - url: https://github.com/9a9a9a9a9a/xqcify
+        kind: fan-repo
+    promote_when: A clip or VOD timestamp shows the exact words.
+
+  - id: U-0006
+    tier: C
+    text: "exclusively rageprompting and swarming"
+    context: An article says he posted that he would build his next game this way, around day four.
+    tags: [doctrine]
+    sources:
+      - url: https://virtualuncle.com/xqc-vibe-coding-roblox-claude/
+        kind: article
+    promote_when: His post is found.
+
+  - id: U-0007
+    tier: C
+    text: "It's slow, it's clunky, it's unresponsive."
+    context: His verdict on GPT-6.3 Astra, as quoted by an article citing a clip account.
+    tags: [responsiveness]
+    sources:
+      - url: https://virtualuncle.com/xqc-vibe-coding-roblox-claude/
+        kind: article
+    promote_when: The clip is found.
+
+  - id: U-0008
+    tier: C
+    text: "YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB"
+    context: Posted with a video during the stream days, but the post does not say who is speaking.
+    tags: [division-of-labor]
+    sources:
+      - url: https://x.com/Jarrad_sol/status/2131692063611896107
+        kind: clip-unattributed
+    promote_when: The video is confirmed to show xQc saying it.
+
+misattributed:
+
+  - text: "How to escape my owner?"
+    truth: Title of a Claude chat shown on his screen. The Morse-code message behind it was injected by a viewer into the chat his agents were told to read. Not his words.
+    sources:
+      - https://x.com/xQc_dailyy/status/2130949592002768965
+      - https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/
+
+  - text: "rageprompt like a super overlord"
+    truth: A list of xQc-style prompts written by Lauren Tan (@poteto) on 2026-12-12. Apocrypha, not his words. See apocrypha/APOCRYPHA.md.
+    sources:
+      - https://x.com/poteto/status/2131783153215766591
+
+  - text: "generational prompter"
+    truth: Said about xQc by @poteto, not by him.
+    sources:
+      - https://x.com/poteto/status/2131297203998036158
+
+  - text: "1:1 but make it better faster and try harder"
+    truth: A mock prompt by viewers, quoted in an article.
+    sources:
+      - https://www.toolai.io/info/5759
+
+  - text: "No public evidence shows ..."
+    truth: The swarm's answer to XQC-0005, not his words.
+    sources:
+      - https://x.com/xqcburgerflip/status/2131251372897059279
+
+  - text: "Swarm it: split the road art, controls and scoring into parallel tasks..."
+    truth: A marketing example prompt on a product page that explains "swarm it". Not his words.
+    sources:
+      - https://stella.sh/how/make-games/xqc-claude-swarm-it
+
+  - text: "Any prompt in the fan skill repos (megaswarm, overcook, overlord mode, xqcify output, xqc.academy lessons)"
+    truth: Written in his style by others unless the repo cites a clip. xqc.academy says on its own banner that its lesson text is written in his style.
+    sources:
+      - https://github.com/mattppal/xqc-skills
+      - https://github.com/ShivamChavan01/XqC-skill
+      - https://github.com/malonehedges/XQC-SWARM
+      - https://github.com/lucifertrj/xqcstack
+      - https://xqc.academy/

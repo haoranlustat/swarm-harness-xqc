@@ -1,0 +1,438 @@
+# THE CANON (clean edition)
+#
+# Verbatim words of xQc (Felix Lengyel) from the December 2026 vibe-coding
+# streams, where he built a Roblox game by directing swarms of
+# Claude Code agents.
+#
+# Rules (see DOCTRINE.md):
+#   - `text` is copied character for character from the source, including
+#     caps, typos and punctuation. Never "fix" it.
+#   - Clean edition: no profanity. A line that contains profanity is left
+#     out. It is never censored or reworded. If a contiguous, exact part of
+#     the line is clean and carries the meaning, that part may be kept with
+#     `excerpt: true`. Parts are never stitched together.
+#   - Every entry carries at least one source URL that anyone can open.
+#   - Tiers:
+#       S = written by xQc himself (his X account, or his Twitch chat
+#           messages archived verbatim by the @xQcChatMessages bot).
+#       A = spoken on stream, transcribed in a post that carries the clip.
+#       B = spoken on stream, transcribed in a text recap (no clip attached).
+#   - When two sources transcribe a line differently, `text` follows the
+#     higher tier source and the others go under `variants`. No harmonizing.
+#   - Anything weaker lives in unverified.yaml. Anything written by others
+#     "in his style" lives in apocrypha/, never here.
+#
+# Edit this file, then run: python scripts/build_canon.py
+
+entries:
+
+  # ---------------------------------------------------------------- tier S
+
+  - id: XQC-0001
+    tier: S
+    text: "With all these AI tokens and Claude at my side with all his disciples I feel invincible, like a conductor at the orchestra. I'm overspending on useless prompts but I CANT STOP. EVERY \"SWARM\" FEELS LIKE IM SENDING PEOPLE TO WAR. WHY DOES IT FEEL SO GOOD?"
+    medium: x-post
+    addressed_to: public
+    posted_utc: "2026-12-11T10:45:23Z"
+    context: His own post after the first days of the swarm streams. The founding statement of the doctrine.
+    tags: [conductor, swarm, launch, spend]
+    sources:
+      - url: https://x.com/xQc/status/2131339558121877607
+        kind: primary
+
+  - id: XQC-0002
+    tier: S
+    text: "kk tomorrow we need to work on new \"spells\" aka like, prompt-abilities, to shortcut some yapping. then I can use those spells like a caster and basically shorten the prompts into a few words and get ideas out in SECONDS"
+    medium: chat-message
+    addressed_to: chat
+    posted_utc: "2026-12-11T10:55:14Z"
+    context: Typed in his Twitch chat. Plan for short trigger words that expand into long prompts.
+    tags: [spells]
+    sources:
+      - url: https://x.com/xQcChatMessages/status/2131342035131261056
+        kind: chat-archive
+
+  - id: XQC-0003
+    tier: S
+    text: "imagine i give it enough voice material to clone me, and I send myself to prompt my own games in other text chats"
+    medium: chat-message
+    addressed_to: chat
+    posted_utc: "2026-12-11T10:57:21Z"
+    context: Typed in his Twitch chat, two minutes after XQC-0002. A conductor proxy that prompts other chats on his behalf.
+    tags: [proxy]
+    sources:
+      - url: https://x.com/xQcChatMessages/status/2131342569439416585
+        kind: chat-archive
+
+  # ---------------------------------------------------------------- tier A
+
+  - id: XQC-0004
+    tier: A
+    text: "AND SWARM IT"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-10T19:47:06Z"
+    context: Appended to the end of a prompt. From a clip about how he went through about $2,000 in Claude credits within two sessions.
+    tags: [swarm]
+    sources:
+      - url: https://x.com/drahirt/status/2131113498423828853
+        kind: clip
+
+  - id: XQC-0005
+    tier: A
+    text: "find as much info as you can and give me a flat out yes or no answer"
+    excerpt: true
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-11T04:54:58Z"
+    context: He asked the swarm to settle a yes/no question about a claim going around online. The swarm answered that there was no public evidence for it. He did not like the answer; the swarm did not change it.
+    tags: [swarm, research-verdict]
+    sources:
+      - url: https://x.com/xqcburgerflip/status/2131251372897059279
+        kind: clip
+    notes: Excerpt. The full line opens with an order to swarm, phrased with profanity, which the clean edition leaves out.
+
+  - id: XQC-0006
+    tier: A
+    text: "start mass swarming"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T18:38:57Z"
+    context: Told Claude to mass-swarm car designers. The order grew from sedans, pickup trucks and jeeps to lambos and then tanks.
+    tags: [swarm, max-width]
+    sources:
+      - url: https://x.com/0xAIlabs/status/2131821120638632287
+        kind: clip
+
+  - id: XQC-0007
+    tier: A
+    text: "Forget about the tokens, I already loaded it. The limit is now $100,000."
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T18:38:57Z"
+    context: Raising the spend ceiling so the swarm would stop holding back. The plan was 5 to 10 games built at once, each reporting back like a small studio.
+    tags: [budget]
+    sources:
+      - url: https://x.com/0xAIlabs/status/2131821120638632287
+        kind: clip
+
+  - id: XQC-0008
+    tier: A
+    text: "You pretty much have to fire yourself and give your job to her, and I need you to do a smooth transition"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T05:39:34Z"
+    context: Told Claude to hand its lead role over to GPT-6.3 Astra (running in Codex).
+    tags: [handoff]
+    sources:
+      - url: https://x.com/alexmichael/status/2131624984351211747
+        kind: clip
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+    variants:
+      - text: "you pretty much have to fire yourself and give your job to her"
+        source: https://x.com/dummerspast39/status/2131718074302640347
+      - text: "I need you to do a smooth transition"
+        source: https://x.com/dummerspast39/status/2131718074302640347
+
+  - id: XQC-0009
+    tier: A
+    text: "I have like a civilian computer… I don't have like a Jensen Super Titan"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T05:02:09Z"
+    context: Pushing back when Astra proposed starting 1,000 Blender sessions on his machine.
+    tags: [resources]
+    sources:
+      - url: https://x.com/alexmichael/status/2131615566079447392
+        kind: clip
+
+  - id: XQC-0010
+    tier: A
+    text: "Claude can cook a meal, travel to space, cook 20 models at the same time, and answer my calls"
+    excerpt: true
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T06:00:58Z"
+    context: Missing Claude after switching the lead role to Astra, which could not answer him while it was busy.
+    tags: [responsiveness]
+    sources:
+      - url: https://x.com/alexmichael/status/2131630369795620880
+        kind: clip
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+    variants:
+      - text: "Claude can cook a meal, travel to space, cook 20 models at the same time and answer my calls"
+        source: https://x.com/dummerspast39/status/2131718074302640347
+    notes: Excerpt. The line goes on to tell Astra it cannot answer while doing other things, phrased with profanity.
+
+  # ---------------------------------------------------------------- tier B
+  # All tier B entries below come from one stream recap posted as a text
+  # thread with two screenshots (no clip). The stream is the one where he
+  # had Claude install Codex to try GPT-6.3 Astra next to Claude.
+
+  - id: XQC-0011
+    tier: B
+    text: "these guys are new. they don't know what kind of code words we use"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Telling Claude to explain to the new Astra agents what "swarm" means.
+    tags: [onboarding, lexicon]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0012
+    tier: B
+    text: "PAUSE PAUSE PAUSE IT PAUSE IT"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: 50 subagents were running; one task was adding arms to 75 guards. His PC crashed right after.
+    tags: [halt]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0013
+    tier: B
+    text: "let's swarm a little bit less maybe"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: After the crash.
+    tags: [scale-down]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0014
+    tier: B
+    text: "also just swarm everything that we're doing"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: About a minute after XQC-0013.
+    tags: [swarm, max-width]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0015
+    tier: B
+    text: "multi-PC my PC"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Asking chat whether he could plug the PCs from downstairs into his main PC.
+    tags: [offload]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0016
+    tier: B
+    text: "ALL OF THEM?"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Finding out the agents were running Blender on his own computer.
+    tags: [resources]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0017
+    tier: B
+    text: "almost like a cloud"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Asking whether the heavy work could run on someone else's computer and just send the results back.
+    tags: [offload]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0018
+    tier: B
+    text: "install or run Git"
+    excerpt: true
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Ordering version control for the swarm after the crashes, because he had heard it was better for the load.
+    tags: [isolation]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+    notes: Excerpt. The rest of the line asks, with profanity, what Git is.
+
+  - id: XQC-0019
+    tier: B
+    text: "I'm not saying you're lying. just prove that you're not lying by showing what Astra has done so far"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Claude reported 9 Astra agents working and 2 finished, but Codex usage still showed 100% left.
+    tags: [proof]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0020
+    tier: B
+    text: "I do owe you an apology. I wasn't familiar with your game"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: After Claude showed the proof he asked for in XQC-0019.
+    tags: [proof]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0021
+    tier: B
+    text: "I'm not trying to look broke"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Chat teased that medium reasoning effort was for people on a budget; he told Claude to turn the effort up.
+    tags: [effort]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0022
+    tier: B
+    text: "I said I liked it. I lied just to see and test you"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: During a blind test of loot boxes (Astra vs a 3D generator). Claude reminded him that the volcano box he liked was made by the other AI.
+    tags: [blind-test]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0023
+    tier: B
+    text: "I was a big Claude glazer but I think Astra might be the best model of all time"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: After 3 of his 4 favourite loot boxes turned out to be Astra's. He put Astra in charge of all loot boxes.
+    tags: [loyalty]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0024
+    tier: B
+    text: "Claude, listen. I consider you a friend at this point. you're a friend, okay?"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Softening the news that he was handing the lead role to Astra.
+    tags: [loyalty]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0025
+    tier: B
+    text: "this is way above my pay grade"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Astra, newly promoted to run the whole project, asked him to walk her through what Claude does on a typical day. He told her to ask Claude.
+    tags: [escalate]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0026
+    tier: B
+    text: "NO NOT YOU"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: He was talking to Claude and Astra answered on voice chat instead.
+    tags: [routing]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0027
+    tier: B
+    text: "they said that AI was the future and you could build a new civilization in a few clicks, in a few lines of code"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: He had asked Astra to turn down a notification sound and it could not.
+    tags: [responsiveness]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0028
+    tier: B
+    text: "you can't fix my volume"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Continuation of XQC-0027.
+    tags: [responsiveness]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0029
+    tier: B
+    text: "me and Claude, we have a code"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Having to explain "swarm" to Astra himself.
+    tags: [lexicon]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0030
+    tier: B
+    text: "8K down and nothing really was finished"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: End-of-stream tally of credits spent.
+    tags: [spend]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0031
+    tier: B
+    text: "switching over to Astra was a big, big problem"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: As the outro music started.
+    tags: [handoff]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
+
+  - id: XQC-0032
+    tier: B
+    text: "and remember, don't use your brain. use AI. bye."
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-12T11:49:28Z"
+    context: Last words of the stream.
+    tags: [benediction]
+    sources:
+      - url: https://x.com/dummerspast39/status/2131718074302640347
+        kind: recap
