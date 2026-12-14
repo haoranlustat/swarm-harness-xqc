@@ -2,136 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Swarm Harness - order of rehearsal</title>
-<link rel="stylesheet" href="style.css">
-<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
-<script src="engrave.js"></script>
-<script src="score-parts.js"></script>
-<script src="incipit.js"></script>
+<title>Swarm Harness - chapters</title>
+<link rel="stylesheet" href="stream.css">
+<script src="stream.js"></script>
 <style>
-  .canvas { width: 1280px; height: 704px; }
-  .title { left: 62px; top: 88px; font-size: 68px; line-height: 1; }
-  .sub { left: 66px; top: 172px; font-size: 25px; color: var(--ink-2); }
-  .mark { width: 34px; height: 34px; border: 2px solid var(--ink); display: flex; align-items: center; justify-content: center;
-          font-family: "EB Garamond", serif; font-weight: 700; font-size: 23px; line-height: 1; background: var(--paper); }
-  .step { font-family: "EB Garamond", serif; font-weight: 600; font-size: 19.5px; line-height: 1.05; white-space: nowrap; }
-  .desc { font-family: "EB Garamond", serif; font-size: 16.5px; line-height: 1.28; color: var(--ink-2); }
-  .refs { font-family: "Bodoni Moda Variable", serif; font-variation-settings: "opsz" 18; font-weight: 600; font-size: 14px; letter-spacing: 0.04em; color: var(--muted); }
-  .mk { font-size: 18px; line-height: 1; color: var(--ink-2); white-space: nowrap; }
-  .legend { left: 64px; display: flex; align-items: center; gap: 14px; }
-  .fermata { font-family: Bravura; font-size: 40px; line-height: 1; color: var(--red); transform: translateY(6px); }
-  .gp { font-family: "EB Garamond", serif; font-weight: 700; font-size: 22px; }
-  .legend .serif { font-size: 19px; color: var(--ink-2); }
-  .vline { font-size: 16px; white-space: nowrap; }
+  .canvas { width: 1280px; height: 744px; }
+  .head { left: 48px; top: 40px; }
+  .kicker { display: flex; align-items: center; gap: 10px; }
+  .title { margin-top: 16px; font: 800 italic 64px/0.92 var(--cond); text-transform: uppercase; color: #f3f1ec; }
+  .subtitle { margin-top: 10px; font: 500 19px/1.3 var(--ui); color: var(--text-2); }
+  .player { left: 48px; top: 200px; width: 736px; height: 414px; background: #08090a; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .player .grid { position: absolute; inset: 0; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); }
+  .player .grid .pane-b { opacity: 0.55; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0) 55%, rgba(0,0,0,0.75) 100%); }
+  .bigpause { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: 92px; height: 92px; border-radius: 50%;
+              background: rgba(10, 10, 12, 0.78); border: 2px solid rgba(235, 59, 48, 0.9); display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .bigpause i { display: block; width: 13px; height: 38px; border-radius: 2px; background: var(--live); }
+  .cap { position: absolute; left: 50%; bottom: 66px; transform: translateX(-50%); white-space: nowrap; }
+  .cap .cc { font-size: 24px; }
+  .controls { position: absolute; left: 0; right: 0; bottom: 0; height: 52px; padding: 0 14px; display: flex; flex-direction: column; justify-content: center; }
+  .prog { display: flex; gap: 3px; height: 5px; margin-bottom: 9px; }
+  .prog span { flex: 1; background: rgba(255,255,255,0.28); border-radius: 1px; position: relative; }
+  .prog span.done { background: var(--live); }
+  .prog span.now { background: linear-gradient(to right, var(--live) 45%, rgba(255,255,255,0.28) 45%); }
+  .prog span.now::after { content: ""; position: absolute; left: 45%; top: 50%; width: 13px; height: 13px; border-radius: 50%; background: var(--live); transform: translate(-50%, -50%); }
+  .crow { display: flex; align-items: center; gap: 14px; font: 600 13px/1 var(--ui); color: #e9e9ea; }
+  .play { width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  .crow .sp { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+  .pill { height: 22px; padding: 0 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 6px; font: 700 11.5px/1 var(--ui); letter-spacing: 0.04em; }
+  .pill.on { background: rgba(255, 178, 36, 0.16); color: var(--amber); border: 1px solid rgba(255, 178, 36, 0.45); }
+  .pill.off { color: #c9cacd; border: 1px solid rgba(255,255,255,0.25); }
+  .list { left: 808px; top: 200px; width: 424px; }
+  .list .lh { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 12px; }
+  .ch { display: grid; grid-template-columns: 30px 1fr; column-gap: 12px; padding: 8px 10px; border-radius: 8px; }
+  .ch.now { background: var(--panel-2); outline: 1px solid var(--line-2); }
+  .ch .n { width: 26px; height: 26px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line-2); display: flex; align-items: center; justify-content: center;
+           font: 800 italic 17px/1 var(--cond); color: var(--text-2); margin-top: 1px; }
+  .ch.now .n { background: var(--live); border-color: var(--live); color: #fff; }
+  .ch .t { display: flex; align-items: baseline; gap: 8px; font: 700 15.5px/1.2 var(--ui); color: var(--text); white-space: nowrap; }
+  .ch .t code { font: 600 11px/1 var(--mono); color: var(--amber); opacity: 0.9; }
+  .ch .d { grid-column: 2; margin-top: 4px; font: 450 13.5px/1.3 var(--ui); color: var(--muted); white-space: nowrap; }
+  .foot { left: 48px; right: 48px; top: 704px; display: flex; justify-content: space-between; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs label" style="left:64px; top:34px">Order of rehearsal</div>
-  <div class="abs label" style="right:64px; top:34px">Swarm Harness &middot; Op. 1</div>
-  <div class="hairline" style="left:64px; right:64px; top:60px"></div>
-
-  <div class="abs display title">How a swarm runs</div>
-  <div class="abs serif italic sub">Seven rehearsal marks to a wave. The repeat sign is the loop.</div>
-
-  <div id="score" class="abs score"></div>
-
-  <div class="abs legend" id="legend">
-    <span class="fermata">&#xE4C0;</span>
-    <span class="gp">G.P.</span>
-    <span class="verse vline">"PAUSE PAUSE PAUSE IT PAUSE IT"<span class="id">XQC-0012</span></span>
-    <span class="serif italic">a general pause: one word stops every step at once.</span>
+  <div class="abs head">
+    <div class="kicker"><span class="label">VOD &middot; Swarm Harness</span></div>
+    <div class="title">How a swarm runs</div>
+    <div class="subtitle">Seven chapters to a wave, on loop. PAUSE stops every chapter.</div>
   </div>
 
-  <div class="hairline" style="left:64px; right:64px; top:644px"></div>
-  <div class="abs label" style="left:64px; top:662px">Swarm Harness inspired by xQc</div>
-  <div class="abs label red" style="right:64px; top:662px">In red: his words, verbatim</div>
+  <div class="abs player">
+    <div class="grid" id="grid"></div>
+    <div class="shade"></div>
+    <div class="bigpause"><i></i><i></i></div>
+    <div class="cap" id="cap"></div>
+    <div class="controls">
+      <div class="prog"><span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span><span></span><span></span><span></span></div>
+      <div class="crow"><span class="play"></span><span>Wave 3 &middot; chapter 4 of 7 &middot; Stay responsive</span>
+        <span class="sp"><span class="pill on">&#8635; LOOP</span><span class="pill on">CC</span></span></div>
+    </div>
+  </div>
+
+  <div class="abs list">
+    <div class="lh"><span class="label" style="color:var(--text-2)">Chapters</span><span class="label">every wave, then again</span></div>
+    <div id="chapters"></div>
+  </div>
+
+  <div class="abs foot">
+    <span class="label">Commands: the principles behind each chapter</span>
+    <span class="label" style="color:var(--text-2)">White captions: his words, verbatim, with canon ids</span>
+  </div>
 </div>
-
 <script>
-const STEPS = [
-  { k: "A", name: "Plan the wave", desc: "Intent in, departments out: each with a fence, a done test and a weight.", refs: "I II III IV VIII",
-    voices: ["c/4,e/4,g/4,c/5:w"] },
-  { k: "B", name: "Spawn disciples", desc: "The whole wave at once, in the background. One worktree each.", refs: "II IV V",
-    voices: ["e/4:q e/4,g/4:q e/4,g/4,c/5:q e/4,g/4,c/5,e/5:q"] },
-  { k: "C", name: "Hold the cap", desc: "Six at a time, ramped three, then six. One heavy job per machine.", refs: "III",
-    voices: ["e/4:8 g/4:8 b/4:8 d/5:8 b/4:8 g/4:8 d/5:h"], beam: false,
-    prepare: (vs, s) => {
-      const V = s.V, n = vs[0];
-      const t = new V.Tuplet(n.slice(0, 6), { numNotes: 6, notesOccupied: 4, bracketed: false, ratioed: false });
-      return [new V.Beam(n.slice(0, 6), true), t];
-    } },
-  { k: "D", name: "Stay responsive", desc: "Never block. The agent addressed answers, and only that one.", refs: "V",
-    voices: ["r:8 e/5:8> r:8 g/5:8> r:8 e/5:8> c/5:q"], groups: [[1, 4]] },
-  { k: "E", name: "Proof and merge", desc: "Done means an artifact you can see. Rivals are judged blind.", refs: "VI VII II",
-    voices: ["c/4,g/5:q e/4,e/5:q a/4,d/5:q c/5:q"] },
-  { k: "F", name: "Ledger", desc: "One line per wave: width, spend, and what was finished.", refs: "VIII",
-    voices: ["a/5:q c/6:q e/6:q c/6:q"] },
-  { k: "G", name: "Handoff", desc: "HANDOFF.md kept current, so any lead can be replaced.", refs: "IX IV",
-    voices: ["g/5:q f/5:q e/5:q d/5:q"] },
+const C = [
+  ["Plan the wave", "Intent in; departments out, each with a done test.", "!baton !swarm !cap !spells !ledger"],
+  ["Spawn disciples", "The whole wave at once, one worktree each.", "!swarm !spells !calls"],
+  ["Hold the cap", "Six at a time, ramped three, then six.", "!cap"],
+  ["Stay responsive", "Never block. Only the agent addressed answers.", "!calls"],
+  ["Proof and merge", "Done means an artifact. Rivals are judged blind.", "!proof !verdict !swarm"],
+  ["Ledger", "One line per wave: width, spend, what finished.", "!ledger"],
+  ["Handoff", "HANDOFF.md kept current; any lead is replaceable.", "!handoff !spells"],
 ];
-
-window.renderDone = (async () => {
-  const E = window.Engrave;
-  await E.init();
-  const V = window.VexFlow;
-
-  const LEFT = 64, TOP = 236, W = 1152, H = 200, SC = 0.9;
-  const host = document.getElementById("score");
-  Object.assign(host.style, { left: LEFT + "px", top: TOP + "px", width: W + "px", height: H + "px" });
-
-  const unitsW = W / SC - 2;
-  const FIRST = 92;                                   // clef, time and repeat sign
-  const per = (unitsW - FIRST) / STEPS.length;
-  const widths = STEPS.map((_, i) => per + (i === 0 ? FIRST : 0));
-  const STAFF_TOP = 74;
-
-  const ctx = Incipit.draw(host, {
-    w: W, h: H, scale: SC, top: STAFF_TOP, widths,
-    bars: STEPS.map((st, i) => ({
-      voices: st.voices, beam: st.beam, prepare: st.prepare, groups: st.groups,
-      begin: i === 0 ? V.Barline.type.REPEAT_BEGIN : undefined,
-      end: i === STEPS.length - 1 ? V.Barline.type.REPEAT_END : undefined,
-    })),
-    after: (c) => {
-      const s = c.s;
-      const bot = STAFF_TOP + 40;
-      // A: soft. B: crescendo into the wave.
-      const a0 = c.drawn[0][0][0];
-      E.glyph(s, E.G.p, a0.getAbsoluteX() - 2, bot + 30, 32);
-      const b = c.drawn[1][0];
-      E.hairpin(s, b[0].getAbsoluteX(), b[3].getAbsoluteX() + 14, bot + 22, "cresc", null, 12);
-      // G: legato, joined all the way into the repeat.
-      const g = c.drawn[6][0];
-      new V.Curve(g[0], g[g.length - 1], { cps: [{ x: 0, y: 14 }, { x: 0, y: 14 }] }).setContext(s.ctx).draw();
-    },
-  });
-
-  // Rehearsal marks above the bars, captions below.
-  const capTop = TOP + (STAFF_TOP + 40) * SC + 52;
-  ctx.staves.forEach((st, i) => {
-    const step = STEPS[i];
-    const noteStart = i === 0 ? st.getNoteStartX() - 6 : st.getX() + 10;
-    const xMark = i === 0 ? noteStart : st.getX();
-    Incipit.label(ctx, step.k, "mark", xMark - (i === 0 ? 0 : 17), STAFF_TOP - 74);
-    const left = LEFT + (i === 0 ? noteStart : st.getX() + 10) * SC;
-    const width = (i === 0 ? st.getX() + st.getWidth() - noteStart : st.getWidth()) * SC - 16;
-    const box = document.createElement("div");
-    box.className = "abs";
-    Object.assign(box.style, { left: left + "px", top: capTop + "px", width: width + "px" });
-    box.innerHTML = `<div class="step">${step.name}</div><div class="desc" style="margin-top:8px">${step.desc}</div>` +
-                    `<div class="refs" style="margin-top:10px">${step.refs.split(" ").join("&ensp;")}</div>`;
-    document.querySelector(".canvas").appendChild(box);
-  });
-
-  // "Next wave" over the repeat.
-  const last = ctx.staves[STEPS.length - 1];
-  Incipit.label(ctx, "to the next wave", "serif italic mk", last.getX() + last.getWidth() + 2, STAFF_TOP - 44, { transform: "translateX(-100%)" });
-
-  // Legend sits below the captions.
-  document.getElementById("legend").style.top = "578px";
-  return "ok";
-})().catch((e) => "ERR " + (e && e.stack || e));
+document.getElementById("chapters").innerHTML = C.map((c, i) => `
+  <div class="ch ${i === 3 ? "now" : ""}"><span class="n">${i + 1}</span>
+    <div class="t">${S.esc(c[0])}<code>${c[2]}</code></div>
+    <div class="d">${S.esc(c[1])}</div></div>`).join("");
+const panes = [
+  { who: "conductor", dept: "lead", log: "lead", st: "stop" },
+  { who: "agent 01", dept: "cars", st: "stop" }, { who: "agent 02", dept: "island", st: "stop" },
+  { who: "agent 04", dept: "gameplay", st: "stop" }, { who: "agent 05", dept: "loot", st: "stop" }, { who: "agent 06", dept: "qa", st: "stop" },
+];
+document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
+document.getElementById("cap").innerHTML = S.cc("PAUSE PAUSE PAUSE IT PAUSE IT", "XQC-0012");
+window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>
 </html>

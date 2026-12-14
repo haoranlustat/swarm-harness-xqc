@@ -3,44 +3,73 @@
 <head>
 <meta charset="utf-8">
 <title>Swarm Harness - hero</title>
-<link rel="stylesheet" href="style.css">
-<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
-<script src="engrave.js"></script>
-<script src="score-parts.js"></script>
-<script src="hero-score.js"></script>
+<link rel="stylesheet" href="stream.css">
+<script src="stream.js"></script>
 <style>
   .canvas { width: 1280px; height: 640px; }
-  .title { left: 64px; top: 112px; font-size: 118px; line-height: 0.9; }
-  .byline { left: 68px; top: 340px; font-size: 38px; }
-  .lede { left: 68px; top: 404px; width: 440px; font-size: 20px; line-height: 1.38; color: var(--ink-2); }
-  .partname { width: 92px; text-align: right; font-size: 16px; line-height: 1; transform: translateY(-50%); color: var(--ink-2); }
-  .tempo { font-size: 19px; font-weight: 700; }
-  .cue { font-size: 13px; letter-spacing: 0.04em; white-space: nowrap; transform: translateX(-2px); }
+  .video { left: 0; top: 0; width: 960px; height: 540px; background: #08090a; }
+  .video .grid { position: absolute; inset: 34px 0 20px 0; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .tmux { position: absolute; left: 0; right: 0; bottom: 0; height: 20px; background: #12301f; color: #9fe3b8; display: flex; align-items: center;
+          gap: 12px; padding: 0 8px; font: 500 10.5px/1 var(--mono); white-space: nowrap; }
+  .tmux b { color: #08130c; background: #7fd8a0; padding: 2px 4px; font-weight: 700; }
+  .tmux .r { margin-left: auto; color: #6fbf8f; }
+  .info { left: 0; top: 540px; width: 960px; height: 100px; background: var(--bg); border-top: 1px solid var(--line); padding: 16px 24px; }
+  .info .t { font: 700 18px/1.25 var(--ui); color: var(--text); white-space: nowrap; }
+  .info .tags { display: flex; gap: 8px; margin-top: 12px; }
+  .info .tags span { height: 24px; padding: 0 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line-2);
+                     display: inline-flex; align-items: center; font: 600 12px/1 var(--ui); color: var(--text-2); }
+  .chatbox { left: 960px; top: 0; width: 320px; height: 640px; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs label" style="left:64px; top:34px">Full score</div>
-  <div class="abs label" style="right:64px; top:34px">Op. 1 &middot; December 2026</div>
-  <div class="hairline" style="left:64px; right:64px; top:60px"></div>
+  <div class="abs video">
+    <div class="hud">
+      <span class="live">LIVE</span>
+      <span class="chip"><span style="color:var(--green)">&#9679;</span> agents 50</span>
+      <span class="chip meter">CPU <span class="bar"><span class="fill" style="width:100%"></span></span> <span style="color:var(--live)">100%</span></span>
+      <span class="r"><span class="chip">claude code &middot; swarm</span></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="tmux"><b>[swarm]</b><span>0:conductor*</span><span>1:cars</span><span>2:island</span><span>3:graphics</span><span>4:gameplay</span><span>5:loot</span><span>6:qa</span><span>7:ui</span><span>8:npc</span><span class="r">wave 3</span></div>
+  </div>
 
-  <div class="abs display title">Swarm<br>Harness</div>
-  <div class="abs serif italic red byline">inspired by xQc</div>
-  <div class="abs serif lede">Nine principles for conducting a swarm of coding agents, drawn from xQc's own words on stream, and from everything that broke.</div>
-  <div class="abs verse" style="left:68px; top:506px; font-size:14px">"like a conductor at the orchestra"<span class="id">XQC-0001</span></div>
+  <!-- overlays on the video -->
 
-  <div id="score" class="abs score" style="left:676px; top:104px"></div>
-  <div id="overlay"></div>
+  <div class="abs" style="left:480px; top:326px; transform:translateX(-50%); white-space:nowrap" id="cap"></div>
+  <div class="abs l3" style="left:24px; top:404px;">
+    <div class="top"><span class="big">Swarm Harness</span><span class="tag">inspired by xQc</span></div>
+    <div class="sub">The Conductor's Method &middot; nine principles for a swarm of coding agents</div>
+  </div>
 
-  <div class="hairline" style="left:64px; right:64px; top:580px"></div>
-  <div class="abs label" style="left:64px; top:598px">For Claude Code, Codex and any swarm of agents</div>
-  <div class="abs label red" style="right:64px; top:598px">In red: his words, verbatim</div>
+  <div class="abs info">
+    <div class="t">Built on his own words from the December 2026 streams, and on everything that broke</div>
+    <div class="tags"><span>Claude Code</span><span>Codex</span><span>Agent skill</span><span>Verbatim canon</span><span>Clean edition</span></div>
+  </div>
+
+  <div class="abs chat chatbox">
+    <div class="chat-h">Stream chat</div>
+    <div class="chat-b" id="chat"></div>
+    <div class="chat-in">Send a message</div>
+  </div>
 </div>
-
 <script>
-window.renderDone = drawHeroScore(document.getElementById("score"), {
-  origin: { x: 676, y: 104 }, W: 540, H: 470, scale: 0.74,
-}).catch((e) => "ERR " + (e && e.stack || e));
+  const panes = [
+    { who: "conductor", dept: "lead", log: "lead", cls: "" },
+    { who: "agent 01", dept: "cars" }, { who: "agent 02", dept: "island" },
+    { who: "agent 03", dept: "graphics" }, { who: "agent 04", dept: "gameplay" }, { who: "agent 05", dept: "loot" },
+    { who: "agent 06", dept: "qa" }, { who: "agent 07", dept: "ui" }, { who: "agent 08", dept: "npc" },
+  ];
+  document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
+  document.getElementById("cap").innerHTML = S.cc("AND SWARM IT", "XQC-0004");
+  document.getElementById("chat").innerHTML = S.chat([
+    9,
+    { text: 'kk tomorrow we need to work on new "spells" aka like, prompt-abilities, to shortcut some yapping. then I can use those spells like a caster and basically shorten the prompts into a few words and get ideas out in SECONDS', id: "XQC-0002" },
+    5,
+    { text: "imagine i give it enough voice material to clone me, and I send myself to prompt my own games in other text chats", id: "XQC-0003" },
+    4,
+  ], 11);
+  window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>
 </html>

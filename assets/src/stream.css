@@ -1,0 +1,96 @@
+@import url("node_modules/@fontsource-variable/inter/index.css");
+@import url("node_modules/@fontsource-variable/jetbrains-mono/index.css");
+@import url("node_modules/@fontsource/barlow-condensed/700.css");
+@import url("node_modules/@fontsource/barlow-condensed/700-italic.css");
+@import url("node_modules/@fontsource/barlow-condensed/800-italic.css");
+
+:root {
+  --bg: #0e0f11;
+  --panel: #17181b;
+  --panel-2: #1e2024;
+  --line: #2a2d33;
+  --line-2: #363940;
+  --text: #ecebe8;
+  --text-2: #c3c5ca;
+  --muted: #8b8f97;
+  --dim: #5d616a;
+  --live: #eb3b30;
+  --amber: #ffb224;
+  --coral: #e07a5f;
+  --green: #5fcf8a;
+  --cyan: #62c3d6;
+  --blue: #78a6ff;
+  --magenta: #c68af0;
+  --yellow: #e8c470;
+  --red: #ef6b6b;
+  --ui: "Inter Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --cond: "Barlow Condensed", "Inter Variable", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); }
+body { color: var(--text); font-family: var(--ui); -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+.canvas { position: relative; overflow: hidden; background: var(--bg); }
+.abs { position: absolute; }
+
+/* ---------- terminal panes ---------- */
+.grid { display: grid; gap: 4px; padding: 4px; background: #08090a; }
+.pane { background: #0c0d0f; border: 1px solid #202227; border-radius: 3px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.pane-h { display: flex; align-items: center; gap: 6px; padding: 4px 7px; background: #15161a; border-bottom: 1px solid #202227;
+          font: 500 9.5px/1 var(--mono); color: var(--muted); white-space: nowrap; }
+.pane-h .who { color: var(--text-2); font-weight: 600; }
+.pane-h .dept { color: var(--dim); }
+.pane-h .st { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.pane-h .st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.st.run { color: var(--green); } .st.wait { color: var(--amber); } .st.done { color: var(--dim); } .st.stop { color: var(--live); }
+.pane-b { padding: 6px 8px; font: 400 9.5px/1.45 var(--mono); color: var(--text-2); white-space: pre; overflow: hidden; flex: 1; }
+.pane.hot { border-color: rgba(235, 59, 48, 0.75); }
+.pane.dim .pane-b { opacity: 0.45; }
+
+.c-g { color: var(--green); } .c-c { color: var(--cyan); } .c-b { color: var(--blue); } .c-m { color: var(--magenta); }
+.c-y { color: var(--yellow); } .c-r { color: var(--red); } .c-o { color: var(--coral); } .c-a { color: var(--amber); }
+.c-d { color: var(--dim); } .c-t { color: var(--muted); } .c-w { color: var(--text); } .c-k { color: #fff; font-weight: 700; }
+
+/* ---------- chat ---------- */
+.chat { background: var(--panel); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.chat-h { height: 46px; flex: none; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--line);
+          font: 700 11px/1 var(--ui); letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); }
+.chat-b { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 8px 12px 10px; gap: 7px; }
+.msg { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.msg .nb { height: 9px; border-radius: 5px; opacity: 0.8; }
+.msg .tb { height: 9px; border-radius: 5px; background: #33363c; }
+.msg.his { display: block; padding: 7px 9px 8px; margin: 2px -6px; border-radius: 6px; background: rgba(255, 178, 36, 0.09);
+           border-left: 3px solid var(--amber); font: 500 13.5px/1.42 var(--ui); color: var(--text); }
+.msg.his .name { font-weight: 800; color: var(--amber); }
+.msg.his .id, .id { font: 500 10px/1 var(--mono); color: var(--muted); letter-spacing: 0.04em; margin-left: 6px; white-space: nowrap; }
+.chat-in { flex: none; margin: 0 12px 12px; height: 36px; border-radius: 6px; background: var(--panel-2); border: 1px solid var(--line-2);
+           display: flex; align-items: center; padding: 0 12px; font: 400 12.5px/1 var(--ui); color: var(--dim); }
+
+/* ---------- overlays ---------- */
+.live { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: 4px; background: var(--live);
+        font: 800 12px/1 var(--ui); letter-spacing: 0.06em; color: #fff; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 4px; background: rgba(12, 13, 15, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.08); font: 600 11.5px/1 var(--mono); color: var(--text-2); white-space: nowrap; }
+.cc { display: inline-block; padding: 8px 16px 9px; background: rgba(0, 0, 0, 0.82); border-radius: 4px;
+      font: 680 30px/1.2 var(--ui); color: #fff; letter-spacing: 0.005em; text-align: center; }
+.cc .id { font-size: 11px; color: #9aa0a8; margin-left: 10px; vertical-align: 3px; }
+
+/* broadcast lower third */
+.l3 { display: flex; flex-direction: column; align-items: flex-start; }
+.l3 .top { display: flex; align-items: stretch; }
+.l3 .big { background: #f3f1ec; color: #111; padding: 6px 18px 2px 16px; font: 800 italic 64px/0.95 var(--cond); letter-spacing: 0.005em; text-transform: uppercase; }
+.l3 .tag { background: var(--live); color: #fff; padding: 0 14px; display: flex; align-items: center; font: 700 italic 26px/1 var(--cond); letter-spacing: 0.02em; }
+.l3 .sub { background: rgba(12, 13, 15, 0.92); color: var(--text-2); padding: 8px 16px 9px; font: 600 14px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.meter { display: inline-flex; align-items: center; gap: 7px; }
+.meter .bar { display: inline-block; width: 70px; height: 7px; border-radius: 4px; background: #2b2e34; overflow: hidden; }
+.meter .fill { display: block; height: 100%; background: var(--live); }
+
+.label { font: 700 11px/1 var(--ui); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.hair { position: absolute; height: 0; border-top: 1px solid var(--line); }
+
+/* stream HUD band along the top of the video */
+.hud { position: absolute; left: 0; right: 0; top: 0; height: 34px; display: flex; align-items: center; gap: 8px; padding: 0 10px;
+       background: #0b0c0e; border-bottom: 1px solid #1d1f24; }
+.hud .r { margin-left: auto; display: flex; gap: 8px; }

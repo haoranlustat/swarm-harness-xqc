@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="Title page set like a printed full score: Swarm Harness, inspired by xQc, beside six engraved staves named Cars, Island, Graphics, Gameplay, Loot and QA. The cue AND SWARM IT brings in the whole orchestra, and every part ends on a red fermata marked PAUSE." width="100%">
+  <img src="assets/hero.png" alt="A frame from a live stream: a grid of agent terminals for departments such as cars, island and loot, a LIVE badge with 50 agents and the CPU at 100 percent, the live caption AND SWARM IT, and a broadcast title bar reading Swarm Harness, inspired by xQc. The chat on the right shows two of his own messages." width="100%">
 </p>
 <p align="center"><sub>Repo is created by Claude Code's Swarm, aka, ultracode!</sub></p>
 
@@ -25,11 +25,13 @@ below keeps that split true while the swarm runs as wide as you want.
 ## The principles at a glance
 
 <p align="center">
-  <img src="assets/principles.png" alt="A concert programme for The Conductor's Method: nine movements in four parts, from Overture to The season. Each has a tempo marking that sums it up, such as Allegro ma non troppo for the hard cap and Legato for the handoff, his key line in red, and a short engraved incipit." width="100%">
+  <img src="assets/principles.png" alt="Nine stream panels, one per principle. Each has a chat-command nickname such as !baton or !cap, a one-line mantra, and his key line as a white caption with its canon id." width="100%">
 </p>
 
 The phrases are the moves; the principles are why the moves work. Names and
-mantras are ours. The key verse under each is his, verbatim.
+mantras are ours. The key verse under each is his, verbatim. In the images
+each principle also wears a chat-command nickname, such as `!cap`; these are
+nicknames, not commands the skill responds to.
 
 | # | Principle | Mantra (ours) | Key verse (his) |
 | --- | --- | --- | --- |
@@ -49,7 +51,7 @@ Each principle's story, practice, anti-patterns and check question:
 ## How a swarm runs
 
 <p align="center">
-  <img src="assets/swarm-loop.png" alt="One line of score between repeat signs, with rehearsal marks A to G: plan the wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff, then back to the start for the next wave. A red fermata marked G.P. is PAUSE, which stops every step." width="100%">
+  <img src="assets/swarm-loop.png" alt="A paused video player over a grid of agent terminals, captioned PAUSE PAUSE PAUSE IT PAUSE IT, with seven chapters on loop: plan the wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff." width="100%">
 </p>
 
 1. **Plan the wave.** Take the order: plain intent is enough, spells
@@ -74,7 +76,7 @@ The full loop is in [`SKILL.md`](skills/swarm-harness/SKILL.md).
 ## Why these rules
 
 <p align="center">
-  <img src="assets/failure-to-rule.png" alt="Rehearsal notes. Each row pairs a bar of notation with a failure on stream and the rule it became: about 50 subagents and a crash, Blender on his own machine, new agents who did not know the code words, instructions slipped into chat, 8K spent with nothing finished, and a messy handoff." width="100%">
+  <img src="assets/failure-to-rule.png" alt="Six clips from the streams, each with the rule it became: about 50 subagents and a crash, Blender on his own machine, new agents who did not know the code words, orders slipped into chat, 8K spent with nothing finished, and a messy handoff." width="100%">
 </p>
 
 The streams were a stress test of agent swarms, and every rule here was paid

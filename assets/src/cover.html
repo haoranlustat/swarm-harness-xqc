@@ -3,47 +3,69 @@
 <head>
 <meta charset="utf-8">
 <title>Swarm Harness - cover</title>
-<link rel="stylesheet" href="style.css">
-<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
-<script src="engrave.js"></script>
-<script src="score-parts.js"></script>
-<script src="hero-score.js"></script>
+<link rel="stylesheet" href="stream.css">
+<script src="stream.js"></script>
 <style>
   .canvas { width: 1080px; height: 1440px; }
-  .label { font-size: 15px; }
-  .title { left: 64px; top: 128px; font-size: 196px; line-height: 0.88; }
-  .byline { left: 74px; top: 494px; font-size: 58px; }
-  .lede { left: 74px; top: 584px; width: 860px; font-size: 30px; line-height: 1.36; color: var(--ink-2); }
-  .partname { width: 120px; text-align: right; font-size: 25px; line-height: 1; transform: translateY(-50%); color: var(--ink-2); }
-  .tempo { font-size: 28px; font-weight: 700; }
-  .cue { font-size: 19px; letter-spacing: 0.04em; white-space: nowrap; transform: translateX(-2px); }
-  .verse-big { font-size: 22px; }
+  .head { left: 64px; top: 64px; right: 64px; }
+  .kicker { display: flex; align-items: center; gap: 12px; }
+  .kicker .live { height: 28px; font-size: 15px; padding: 0 10px; }
+  .kicker .label { font-size: 14px; }
+  .title { margin-top: 26px; font: 800 italic 172px/0.86 var(--cond); text-transform: uppercase; color: #f3f1ec; letter-spacing: 0.005em; }
+  .by { display: inline-block; margin-top: 22px; background: var(--live); color: #fff; padding: 6px 16px 8px; font: 700 italic 46px/1 var(--cond); }
+  .sub { margin-top: 22px; font: 500 27px/1.3 var(--ui); color: var(--text-2); }
+  .video { left: 0; top: 640px; width: 1080px; height: 608px; background: #08090a; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .video .grid { position: absolute; inset: 40px 0 0 0; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+  .video .hud { height: 40px; }
+  .video .hud .live { height: 24px; font-size: 13px; }
+  .video .hud .chip { height: 24px; font-size: 12.5px; }
+  .capw { position: absolute; left: 0; right: 0; top: 392px; text-align: center; }
+  .capw .cc { font-size: 46px; padding: 10px 22px 12px; }
+  .capw .cc .id { font-size: 15px; vertical-align: 6px; }
+  .foot { left: 64px; right: 64px; top: 1290px; }
+  .foot .msg.his { font-size: 22px; line-height: 1.4; padding: 12px 16px 14px; margin: 0; }
+  .foot .msg.his .id { font-size: 13px; }
+  .cmds { left: 64px; right: 64px; top: 1288px; text-align: center; font: 700 21px/1.6 var(--mono); color: var(--amber); word-spacing: 0.35em; }
+  .tags { position: absolute; left: 64px; right: 64px; bottom: 40px; display: flex; justify-content: space-between; }
+  .tags .label { font-size: 13.5px; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs label" style="left:72px; top:56px">Full score</div>
-  <div class="abs label" style="right:72px; top:56px">Op. 1 &middot; December 2026</div>
-  <div class="hairline" style="left:72px; right:72px; top:88px"></div>
+  <div class="abs head">
+    <div class="kicker"><span class="live">LIVE</span><span class="label">Agent skill for Claude Code and Codex</span></div>
+    <div class="title">Swarm<br>Harness</div>
+    <div class="by">inspired by xQc</div>
+    <div class="sub">The Conductor's Method: nine principles for running a swarm of coding agents, built on his own words from stream.</div>
+  </div>
 
-  <div class="abs display title">Swarm<br>Harness</div>
-  <div class="abs serif italic red byline">inspired by xQc</div>
-  <div class="abs serif lede">Nine principles for conducting a swarm of coding agents, drawn from his own words on stream, and from everything that broke.</div>
+  <div class="abs video">
+    <div class="hud">
+      <span class="live">LIVE</span>
+      <span class="chip"><span style="color:var(--green)">&#9679;</span> agents 50</span>
+      <span class="chip meter">CPU <span class="bar"><span class="fill" style="width:100%"></span></span> <span style="color:var(--live)">100%</span></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="capw" id="cap"></div>
+  </div>
 
-  <div id="score" class="abs score" style="left:200px; top:690px"></div>
-  <div id="overlay"></div>
+  <div class="abs cmds">!baton !swarm !cap !spells !calls !proof !verdict !ledger !handoff</div>
 
-  <div class="abs verse verse-big" style="left:74px; top:1296px">"like a conductor at the orchestra"<span class="id">XQC-0001</span></div>
-
-  <div class="hairline" style="left:72px; right:72px; top:1366px"></div>
-  <div class="abs label" style="left:72px; top:1390px">For Claude Code, Codex and any swarm of agents</div>
-  <div class="abs label red" style="right:72px; top:1390px">In red: his words, verbatim</div>
+  <div class="tags">
+    <span class="label">Verbatim canon &middot; clean edition</span>
+    <span class="label" style="color:var(--text-2)">White captions: his words, verbatim</span>
+  </div>
 </div>
 <script>
-window.renderDone = drawHeroScore(document.getElementById("score"), {
-  origin: { x: 200, y: 690 }, W: 808, H: 560, scale: 0.96,
-  bars: [250, 186, 262, 136], nameGap: 136,
-}).catch((e) => "ERR " + (e && e.stack || e));
+  const panes = [
+    { who: "conductor", dept: "lead", log: "lead" },
+    { who: "agent 01", dept: "cars" }, { who: "agent 02", dept: "island" },
+    { who: "agent 03", dept: "graphics" }, { who: "agent 04", dept: "gameplay" }, { who: "agent 05", dept: "loot" },
+    { who: "agent 06", dept: "qa" }, { who: "agent 07", dept: "ui" }, { who: "agent 08", dept: "npc" },
+  ];
+  document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
+  document.getElementById("cap").innerHTML = S.cc("AND SWARM IT", "XQC-0004");
+  window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>
 </html>

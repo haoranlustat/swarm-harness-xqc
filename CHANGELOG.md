@@ -1,14 +1,15 @@
 # Changelog
 
-## 2026-12-14 - Engraved illustrations
+## 2026-12-14 - Stream-frame illustrations
 
-- All README images redrawn as pages of a concert programme, with real
-  music engraving (VexFlow and the Bravura font): a full-score title page,
-  the nine principles as movements with tempo markings and incipits, the
-  swarm loop as rehearsal marks A to G inside a repeat, and the failures on
-  stream as rehearsal notes. A 3:4 cover for social posts is included.
+- All README images redrawn as frames from a live stream: the swarm as a
+  grid of agent terminals, his typed lines in the chat column, his spoken
+  lines as live captions, the principles as stream panels with chat-command
+  nicknames, the loop as video chapters, and the failures as clips. A 3:4
+  cover for social posts is included.
 - Sources in `assets/src/`, rendered with Playwright; the build now also
-  scans them for profanity.
+  scans them for profanity. An earlier same-day edition, drawn as a printed
+  score, is kept in the history at commit `ea0f3fa`.
 
 ## 2026-12-14 - First release
 

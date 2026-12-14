@@ -1,6 +1,6 @@
 // Render each page to PNG, by default into assets/ at 2x.
 // Usage: node render.cjs [--scale 2] [--out dir] [page ...]
-// Then: python3 quantize.py ../*.png   (shrinks the files about 4x)
+// Then: python3 quantize.py ../*.png   (shrinks the files about 3x)
 const path = require("path");
 const fs = require("fs");
 const { chromium } = require("playwright");

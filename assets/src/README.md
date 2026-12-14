@@ -1,31 +1,32 @@
 # Image sources
 
-The README images are typeset pages, not drawings: HTML and CSS for the
-text, and real music engraving for the notation, drawn with
-[VexFlow](https://www.vexflow.com/) and the Bravura font. The design is a
-concert programme. In it, the departments of a swarm are the parts of an
-orchestra, a whole-bar fermata is `PAUSE`, and the loop is a repeat sign.
+The README images are frames from a live stream, built in HTML and CSS: the
+swarm is a grid of agent terminals, the chat runs down the side, and his
+lines appear the way they were said. Lines he typed in chat show up in the
+chat column; lines he said out loud show up as live captions. Every one is
+verbatim and carries its canon id. Other viewers' messages are drawn as grey
+bars, never as invented text.
 
 | Page | Output | What it shows |
 | --- | --- | --- |
-| `hero.html` | `../hero.png` | Title page with a six-part full score |
-| `principles.html` | `../principles.png` | The nine principles as a programme with incipits |
-| `swarm-loop.html` | `../swarm-loop.png` | The seven steps as rehearsal marks A to G |
-| `failure-to-rule.html` | `../failure-to-rule.png` | What broke on stream and the rule it became |
+| `hero.html` | `../hero.png` | The stream: agent terminals, chat, the title bar |
+| `principles.html` | `../principles.png` | The nine principles as stream panels with chat-command nicknames |
+| `swarm-loop.html` | `../swarm-loop.png` | The seven steps as video chapters on loop, paused |
+| `failure-to-rule.html` | `../failure-to-rule.png` | Six clips from the streams and the rule each became |
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
 
-Shared code: `style.css` (paper, ink and one red; Bodoni Moda, EB Garamond,
-IBM Plex Mono), `engrave.js` (VexFlow helpers), `score-parts.js` (a short
-note syntax), `incipit.js` (one-stave fragments) and `hero-score.js` (the
-full score used by the hero and the cover).
+Shared code: `stream.css` (colours, type, panes, chat, captions) and
+`stream.js` (terminal panes, chat bars, captions). Agent output in the panes
+is illustrative.
 
 Rules for the pages:
 
-- Red is only for his words, verbatim. Lines carry their canon id; the two
-  short cues in the score are `AND SWARM IT` [XQC-0004] and
-  `PAUSE` [XQC-0012], which the red fermatas stand for. Names, tempo
-  markings and glosses are ours.
-- English only, no likeness of any real person, no logos.
+- Only canon lines are shown as his words, with their ids. Names, mantras and
+  command nicknames are ours.
+- English only, no likeness of any real person, no platform logos.
+
+An earlier edition drawn as a printed score is kept in the history at commit
+`ea0f3fa`.
 
 ## Render
 

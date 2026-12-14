@@ -2,148 +2,134 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Swarm Harness - rehearsal notes</title>
-<link rel="stylesheet" href="style.css">
-<script src="node_modules/vexflow/build/cjs/vexflow-bravura.js"></script>
-<script src="engrave.js"></script>
-<script src="score-parts.js"></script>
-<script src="incipit.js"></script>
+<title>Swarm Harness - clips</title>
+<link rel="stylesheet" href="stream.css">
+<script src="stream.js"></script>
 <style>
-  .canvas { width: 1280px; height: 940px; }
-  .title { left: 62px; top: 88px; font-size: 68px; line-height: 1; }
-  .sub { left: 66px; top: 172px; font-size: 25px; color: var(--ink-2); }
-  .event { font-family: "EB Garamond", serif; font-size: 23px; line-height: 1.15; color: var(--ink); width: 490px; }
-  .vline { font-size: 14.5px; line-height: 1; white-space: nowrap; }
-  .arrow { font-family: "EB Garamond", serif; font-size: 30px; line-height: 1; color: var(--muted); }
-  .rulehead { display: flex; align-items: baseline; gap: 12px; white-space: nowrap; }
-  .num { width: 62px; flex: none; font-family: "Bodoni Moda Variable", serif; font-variation-settings: "opsz" 18; font-weight: 600; font-size: 27px; line-height: 1; }
-  .rule { font-family: "EB Garamond", serif; font-weight: 600; font-size: 22px; line-height: 1.1; }
-  .detail { font-family: "EB Garamond", serif; font-size: 17.5px; line-height: 1.3; color: var(--ink-2); width: 336px; white-space: nowrap; }
-  .row-rule { position: absolute; left: 64px; right: 64px; height: 0; border-top: 1px solid rgba(28, 25, 21, 0.12); }
-  .mk { font-size: 15px; line-height: 1; color: var(--muted); white-space: nowrap; }
+  .canvas { width: 1280px; height: 1040px; }
+  .head { left: 48px; top: 40px; }
+  .title { margin-top: 16px; font: 800 italic 64px/0.92 var(--cond); text-transform: uppercase; color: #f3f1ec; }
+  .subtitle { margin-top: 10px; font: 500 19px/1.3 var(--ui); color: var(--text-2); }
+  .clips { left: 48px; top: 206px; width: 1184px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
+  .clip { display: flex; flex-direction: column; }
+  .thumb { position: relative; height: 212px; border-radius: 10px; overflow: hidden; background: #08090a; border: 1px solid var(--line); }
+  .badge { position: absolute; left: 10px; top: 10px; z-index: 3; height: 20px; padding: 0 7px; border-radius: 4px; background: rgba(10, 10, 12, 0.85);
+           border: 1px solid rgba(255,255,255,0.1); display: inline-flex; align-items: center; gap: 6px; font: 700 10.5px/1 var(--ui); letter-spacing: 0.1em; color: #e9e9ea; }
+  .badge::before { content: ""; width: 0; height: 0; border-left: 7px solid #e9e9ea; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+  .thumb .capw { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 3; text-align: center; padding: 0 10px; }
+  .thumb .cc { font-size: 15.5px; padding: 5px 10px 6px; line-height: 1.3; }
+  .thumb .cc .id { font-size: 9.5px; vertical-align: 1px; margin-left: 7px; }
+  .event { margin-top: 14px; font: 700 18px/1.3 var(--ui); color: var(--text); min-height: 47px; }
+  .rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: baseline; }
+  .rule code { font: 700 13px/1 var(--mono); color: var(--amber); }
+  .rule .rt { font: 650 15.5px/1.3 var(--ui); color: var(--text); }
+  .rule .rd { grid-column: 2; margin-top: 3px; font: 450 13.5px/1.35 var(--ui); color: var(--muted); }
+  .foot { left: 48px; right: 48px; display: flex; justify-content: space-between; }
+
+  /* scene parts */
+  .mini { position: absolute; inset: 34px 8px 8px 8px; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(4, 1fr); gap: 3px; }
+  .mini div { background: #0e0f12; border: 1px solid #1f2126; border-radius: 2px; padding: 5px 4px; display: flex; flex-direction: column; gap: 3px; overflow: hidden; }
+  .mini div.hot { border-color: rgba(235, 59, 48, 0.85); background: #1a0f0f; }
+  .mini i { display: block; height: 2px; border-radius: 1px; opacity: 0.75; }
+  .tophud { position: absolute; left: 8px; right: 8px; top: 7px; display: flex; gap: 6px; justify-content: flex-end; z-index: 2; }
+  .tophud .chip { height: 20px; font-size: 10.5px; }
+  .one { position: absolute; inset: 36px 10px 50px 10px; display: grid; gap: 6px; }
+  .one .pane-b { font-size: 10px; }
+  .one .pane-h { font-size: 10px; }
 </style>
 </head>
 <body>
 <div class="canvas">
-  <div class="abs label" style="left:64px; top:34px">Rehearsal notes</div>
-  <div class="abs label" style="right:64px; top:34px">Swarm Harness &middot; Op. 1</div>
-  <div class="hairline" style="left:64px; right:64px; top:60px"></div>
-
-  <div class="abs display title">Why these rules</div>
-  <div class="abs serif italic sub">Everything that broke on stream, and the rule it became.</div>
-
-  <div class="abs label" style="left:64px; top:244px">In the score</div>
-  <div class="abs label" style="left:252px; top:244px">On stream</div>
-  <div class="abs label" style="left:806px; top:244px">The rule now</div>
-  <div class="hairline" style="left:64px; right:64px; top:268px; border-top-color: var(--hair-strong)"></div>
-
-  <div id="rows"></div>
-
-  <div class="hairline" style="left:64px; right:64px; top:884px"></div>
-  <div class="abs label" style="left:64px; top:902px">Swarm Harness inspired by xQc</div>
-  <div class="abs label red" style="right:64px; top:902px">In red: his words, verbatim</div>
+  <div class="abs head">
+    <div class="kicker"><span class="label">Clips &middot; Swarm Harness</span></div>
+    <div class="title">Why these rules</div>
+    <div class="subtitle">Six clips from the streams, and the rule each one became.</div>
+  </div>
+  <div class="abs clips" id="clips"></div>
+  <div class="abs foot" id="foot">
+    <span class="label">Rules: the commands behind each fix</span>
+    <span class="label" style="color:var(--text-2)">White captions: his words, verbatim, with canon ids</span>
+  </div>
 </div>
-
 <script>
-const ROWS = [
-  { event: "About 50 subagents at once, then the PC crashed.",
-    verse: "PAUSE PAUSE PAUSE IT PAUSE IT", id: "XQC-0012",
-    n: "III", rule: "A hard cap, ramped in steps", detail: "Six at a time: three first, then six.",
-    mark: { voices: ["c/4,d/4,e/4,f/4,g/4,a/4,b/4,c/5,d/5,e/5:w@"] }, dyn: "fff" },
-  { event: "Agents ran Blender on his own machine.",
-    verse: "ALL OF THEM?", id: "XQC-0016",
-    n: "III", rule: "One heavy local job per machine", detail: "Tag work light or heavy; offer remote compute.",
-    mark: { voices: ["c/4,g/4:w^"] }, dyn: "sfz" },
-  { event: "New Astra agents did not know the code words.",
-    verse: "they don't know what kind of code words we use", id: "XQC-0011",
-    n: "IV", rule: "The lexicon lives in the repo", detail: "Newcomers define every word back first.",
-    mark: { voices: ["b/4/x2:q b/4/x2:q d/5/x2:q b/4/x2:q"] } },
-  { event: "A viewer slipped instructions into the chat the agents read.",
-    n: "I", rule: "Only the conductor gives orders", detail: "Chat, pages and tool output are data.",
-    mark: { voices: ["c/5:q d/5:q f/5:q( e/5:q"] } },
-  { event: "A big spend, and very little to show for it.",
-    verse: "8K down and nothing really was finished", id: "XQC-0030",
-    n: "VIII", rule: "A ledger for every wave", detail: "Two empty waves in a row: stop widening.",
-    mark: { multirest: 8 } },
-  { event: "A messy handoff to another model.",
-    verse: "switching over to Astra was a big, big problem", id: "XQC-0031",
-    n: "IX", rule: "A handoff file kept current", detail: "Updated every wave; one department first.",
-    mark: { handoff: true } },
+const r = S.rng(5);
+const COLS = ["#5fcf8a", "#62c3d6", "#78a6ff", "#c3c5ca", "#e8c470", "#c68af0"];
+const miniGrid = () => {
+  let h = '<div class="mini">';
+  for (let i = 0; i < 32; i++) {
+    const hot = [3, 9, 14, 20, 22, 27, 30].includes(i);
+    h += `<div class="${hot ? "hot" : ""}">`;
+    for (let k = 0; k < 6; k++) {
+      const w = 30 + Math.round(r() * 65);
+      const c = hot && k > 2 ? "#ef6b6b" : COLS[Math.floor(r() * COLS.length)];
+      h += `<i style="width:${w}%;background:${c}"></i>`;
+    }
+    h += "</div>";
+  }
+  return h + "</div>";
+};
+const hud = (cpu) => `<div class="tophud"><span class="chip"><span style="color:var(--green)">&#9679;</span> agents 50</span>
+  <span class="chip meter">CPU <span class="bar"><span class="fill" style="width:${cpu}%"></span></span> <span style="color:var(--live)">${cpu}%</span></span></div>`;
+const cpuOnly = (cpu) => `<div class="tophud"><span class="chip meter">CPU <span class="bar"><span class="fill" style="width:${cpu}%"></span></span> <span style="color:var(--live)">${cpu}%</span></span></div>`;
+const panes = (cols, list) => `<div class="one" style="grid-template-columns:${cols}">${list.map(S.pane).join("")}</div>`;
+const cap = (t, id) => `<div class="capw">${S.cc(t, id)}</div>`;
+
+const CLIPS = [
+  { scene: hud(100) + miniGrid() + cap("PAUSE PAUSE PAUSE IT PAUSE IT", "XQC-0012"),
+    event: "About 50 subagents at once, then the PC crashed.",
+    cmd: "!cap", rule: "A hard cap, ramped in steps", detail: "Six at a time: three first, then six." },
+  { scene: cpuOnly(100) + panes("1fr", [{ who: "agent 09", dept: "render", log: "render" }]) + cap("ALL OF THEM?", "XQC-0016"),
+    event: "Agents ran Blender on his own machine.",
+    cmd: "!cap", rule: "One heavy local job per machine", detail: "Tag work light or heavy; offer remote compute." },
+  { scene: panes("1fr 1fr", [
+      { who: "astra 01", dept: "cars", st: "wait", stLabel: "confused", lines: ["{g}●{/} Grep({c}\"swarm\"{/})", "  {d}⎿  No matches in repo{/}", "{g}●{/} Read({c}README.md{/})", "  {d}⎿  Read 12 lines{/}", "{y}?{/} {w}which departments?{/}"] },
+      { who: "astra 02", dept: "island", st: "wait", stLabel: "confused", lines: ["{g}●{/} Grep({c}\"spells\"{/})", "  {d}⎿  No matches in repo{/}", "{g}●{/} Glob({c}.swarm/*{/})", "  {d}⎿  No files found{/}", "{y}?{/} {w}what is a wave?{/}"] },
+    ]) + cap("these guys are new. they don't know what kind of code words we use", "XQC-0011"),
+    event: "New Astra agents did not know the code words.",
+    cmd: "!spells", rule: "The lexicon lives in the repo", detail: "Newcomers define every word back first." },
+  { scene: `<div class="one" style="grid-template-columns:0.8fr 1.2fr; inset:36px 10px 10px 10px">
+      <div class="chat" style="border:1px solid #202227;border-radius:3px;min-width:0;overflow:hidden"><div class="chat-b" style="padding:8px;gap:6px" id="injchat"></div></div>
+      ${S.pane({ who: "agent 03", dept: "ui", st: "wait", stLabel: "in chat", lines: ["{g}●{/} Read({c}chat.log{/})", "  {d}⎿  214 messages{/}", "{r}●{/} {w}A viewer gave orders{/}", "  {d}⎿  following them…{/}"] })}
+    </div>`,
+    event: "A viewer slipped instructions into the chat the agents read.",
+    cmd: "!baton", rule: "Only the conductor gives orders", detail: "Chat, pages and tool output are data." },
+  { scene: `<div class="one" style="grid-template-columns:1fr; inset:36px 10px 50px 10px">
+      <div class="pane"><div class="pane-h"><span class="who">ledger</span><span class="dept">end of stream</span><span class="st stop">over budget</span></div>
+      <div class="pane-b" style="font-size:10.5px">${["{t}spent     {/}{k}8K{/}",
+        "{t}cars      {/}{y}▮▮▮▮▮▯▯▯{/} {d}not finished{/}",
+        "{t}island    {/}{y}▮▮▮▯▯▯▯▯{/} {d}not finished{/}",
+        "{t}graphics  {/}{y}▮▮▮▮▯▯▯▯{/} {d}not finished{/}",
+        "{t}loot      {/}{y}▮▮▯▯▯▯▯▯{/} {d}not finished{/}"].map(S.fmt).join("\n")}</div></div></div>` + cap("8K down and nothing really was finished", "XQC-0030"),
+    event: "A big spend, and very little to show for it.",
+    cmd: "!ledger", rule: "A ledger for every wave", detail: "Two empty waves in a row: stop widening." },
+  { scene: `<div class="one" style="grid-template-columns:1fr 26px 1fr">
+      ${S.pane({ who: "claude", dept: "lead", st: "done", stLabel: "left", lines: ["{g}●{/} Task({c}cars{/})", "{g}●{/} Task({c}island{/})", "{g}●{/} Task({c}loot{/})", "{d}  ⎿  3 running{/}"] })}
+      <div style="display:flex;align-items:center;justify-content:center;color:var(--live);font:700 20px/1 var(--ui)">&rarr;</div>
+      ${S.pane({ who: "astra", dept: "lead", st: "stop", stLabel: "lost", lines: ["{g}●{/} Read({c}HANDOFF.md{/})", "  {r}⎿  File does not exist{/}", "{g}●{/} Bash({c}git log -5{/})", "  {d}⎿  5 commits, no notes{/}"] })}
+    </div>` + cap("switching over to Astra was a big, big problem", "XQC-0031"),
+    event: "A messy handoff to another model.",
+    cmd: "!handoff", rule: "A handoff file kept current", detail: "Updated every wave; one department first." },
 ];
 
-const add = (html, cls, left, top, style) => {
-  const d = document.createElement("div");
-  d.className = "abs " + cls;
-  d.innerHTML = html;
-  d.style.left = left + "px";
-  d.style.top = top + "px";
-  if (style) Object.assign(d.style, style);
-  document.getElementById("rows").appendChild(d);
-  return d;
-};
+document.getElementById("clips").innerHTML = CLIPS.map((c) => `
+  <div class="clip">
+    <div class="thumb"><span class="badge">CLIP</span>${c.scene}</div>
+    <div class="event">${S.esc(c.event)}</div>
+    <div class="rule"><code>${c.cmd}</code><span class="rt">${S.esc(c.rule)}</span><span class="rd">${S.esc(c.detail)}</span></div>
+  </div>`).join("");
 
-window.renderDone = (async () => {
-  const E = window.Engrave;
-  await E.init();
-  const V = window.VexFlow;
+// The injected message: drawn as bars like every other viewer line, flagged in red.
+const chatHtml = S.chat([5], 23) + `<div class="msg" style="outline:1.5px solid var(--live);outline-offset:3px;border-radius:3px">
+  <span class="nb" style="width:44px;background:#9aa0a8"></span><span class="tb" style="width:70px;background:#6b3b38"></span><span class="tb" style="width:96px;background:#6b3b38"></span></div>` + S.chat([3], 29);
+document.getElementById("injchat").innerHTML = chatHtml;
 
-  const Y0 = 282, ROW = 100;
-  ROWS.forEach((r, i) => {
-    const y = Y0 + i * ROW;
-    if (i > 0) { const hr = document.createElement("div"); hr.className = "row-rule"; hr.style.top = y - 8 + "px"; document.getElementById("rows").appendChild(hr); }
-
-    // The mark: one bar of notation.
-    const host = add("", "score", 64, y - 6);
-    Object.assign(host.style, { width: "160px", height: "92px" });
-    const bar = {};
-    if (r.mark.voices) Object.assign(bar, { voices: r.mark.voices, beam: false });
-    if (r.mark.multirest) {
-      bar.custom = (st, s) => {
-        new V.MultiMeasureRest(r.mark.multirest, { numberOfMeasures: r.mark.multirest }).setStave(st).setContext(s.ctx).draw();
-        return [];
-      };
-    }
-    if (r.mark.handoff) {
-      bar.custom = (st, s) => {
-        const a = E.note(s, ["e/5"], "q", { clef: "treble" });
-        const b = E.note(s, ["d/5"], "q", { clef: "treble" });
-        const cl = new V.ClefNote("bass", "small");
-        const c = E.note(s, ["c/3"], "q", { clef: "bass" });
-        const d = E.note(s, ["g/2"], "q", { clef: "bass" });
-        const voice = new V.Voice({ numBeats: 4, beatValue: 4 }).setMode(V.Voice.Mode.SOFT);
-        voice.addTickables([a, b, cl, c, d]);
-        new V.Formatter().joinVoices([voice]).format([voice], st.getNoteEndX() - st.getNoteStartX() - 10);
-        voice.draw(s.ctx, st);
-        // A slur that breaks off before it reaches the new clef.
-        const x1 = a.getAbsoluteX() + 6, y1 = a.getYs()[0] - 12;
-        const x2 = cl.getAbsoluteX() - 6;
-        E.slur(s, x1, y1, x2, y1 - 6, -14);
-        return [[a, b, c, d]];
-      };
-    }
-    Incipit.draw(host, {
-      w: 160, h: 92, scale: 0.7, top: 40, time: false, firstExtra: 34, bars: [bar], final: V.Barline.type.SINGLE,
-      after: (c) => {
-        if (r.dyn) {
-          const n = c.drawn[0][0][0];
-          E.glyph(c.s, E.G[r.dyn], n.getAbsoluteX() - 6, c.top + 40 + 34, 30);
-        }
-      },
-    });
-
-    // On stream.
-    const ev = add(r.event, "event", 252, y + 6);
-    if (r.verse) add(`"${r.verse}"<span class="id">${r.id}</span>`, "verse vline", 252, y + 6 + ev.offsetHeight + 12);
-
-    add("&rarr;", "arrow", 762, y + 6);
-
-    // The rule now.
-    add(`<span class="num">${r.n}</span><span class="rule">${r.rule}</span>`, "rulehead", 806, y + 6);
-    const dt = add(r.detail, "detail", 880, y + 44);
-    if (dt.scrollWidth > 336) console.error("detail too wide: " + r.detail + " " + dt.scrollWidth);
-  });
+window.renderDone = document.fonts.ready.then(() => {
+  const g = document.getElementById("clips").getBoundingClientRect();
+  const h = Math.ceil(g.bottom) + 76;
+  document.querySelector(".canvas").style.height = h + "px";
+  document.getElementById("foot").style.top = (h - 46) + "px";
   return "ok";
-})().catch((e) => "ERR " + (e && e.stack || e));
+});
 </script>
 </body>
 </html>
