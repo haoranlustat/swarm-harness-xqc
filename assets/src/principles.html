@@ -39,6 +39,7 @@ const R = [
   ["Yes or no, with sources.", "give me a flat out yes or no answer", "XQC-0005"],
   ["Spend big, finish something.", "8K down and nothing really was finished", "XQC-0030"],
   ["Leave a handoff in the repo.", "I need you to do a smooth transition", "XQC-0008"],
+  ["Use each platform's own tools.", "you can't fix my volume", "XQC-0028"],
 ];
 document.getElementById("rows").innerHTML = R.map((r, i) => `
   <div class="row"><span class="n">${i + 1}</span><span class="r">${S.esc(r[0])}</span>

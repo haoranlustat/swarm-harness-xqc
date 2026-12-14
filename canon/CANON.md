@@ -4,7 +4,7 @@
 
 Verbatim words of xQc from the December 2026 swarm streams, copied exactly as the source prints them. Clean edition: lines with profanity are left out, never censored or reworded. Verses marked (excerpt) are an exact, contiguous part of a longer line.
 
-**32 verses** - 3 tier S, 7 tier A, 22 tier B (3 excerpts)
+**40 verses** - 5 tier S, 13 tier A, 22 tier B (3 excerpts)
 
 | Tier | Meaning |
 | --- | --- |
@@ -24,6 +24,10 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0012 | B | PAUSE PAUSE PAUSE IT PAUSE IT | Claude | 50 subagents were running; one task was adding arms to 75 guards. His PC crashed right after. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0013 | B | let's swarm a little bit less maybe | Claude | After the crash. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0014 | B | also just swarm everything that we're doing | Claude | About a minute after XQC-0013. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0033 | S | Just got done evaporating the rest of my tokens, tomorrow we’re taking a leap forward. I’m putting everything I’ve learned so far (nothing) to the test and will try to make a traditional game using exclusively rageprompting and swarming. Zero knowledge, Zero lines of code | public | His own post after the stream where he handed the lead to Astra. The plan for his next game. | [primary](https://x.com/xQc/status/2131734152277905910) |
+| XQC-0034 | S | zerging, its swarming, but 10x value | chat | Typed in his Twitch chat at the start of the Codex stream. His new word for swarming harder. | [chat-archive](https://x.com/xQcChatMessages/status/2132186460518564348) |
+| XQC-0036 | A | I don't care who you have to work with. Swarm it. Zerg it. Mass distribute it | Astra | Ordering a swarm in the Codex app. | [clip](https://x.com/alexmichael/status/2132210331451785722) |
+| XQC-0038 | A | Now then, work on this project and ZERG IT, GO | Astra | The first order in the new code word, right after XQC-0037. | [clip](https://x.com/drahirt/status/2132225614715502898) |
 
 ## Proof, tests and verdicts
 
@@ -43,6 +47,9 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0026 | B | NO NOT YOU | Astra | He was talking to Claude and Astra answered on voice chat instead. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0029 | B | me and Claude, we have a code | Astra | Having to explain "swarm" to Astra himself. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0031 | B | switching over to Astra was a big, big problem | chat | As the outro music started. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0035 | A | It's slow, it's clunky, it's unresponsive… Claude, way better with multitasking | chat | Comparing Astra with Claude, about an hour after he made Astra the lead. | [clip](https://x.com/alexmichael/status/2131642903982416061) |
+| XQC-0037 | A | When I say ZERGING, you 10x the efforts, so that you know that I mean business on token smashing | Astra | Teaching the agent in the Codex app his new code word. | [clip](https://x.com/drahirt/status/2132225614715502898) |
+| XQC-0040 | A | It's like if somebody just taught me that in a game you can move forward and backwards, and all I was doing was walking forward the whole time… like you taught me that you can ADS in a game that has a gun | guests | After an hour-long call in which two guests coached his prompting. | [clip](https://x.com/alexmichael/status/2132278902831648856) |
 
 ## Machines and load
 
@@ -78,6 +85,7 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0024 | B | Claude, listen. I consider you a friend at this point. you're a friend, okay? | Claude | Softening the news that he was handing the lead role to Astra. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0027 | B | they said that AI was the future and you could build a new civilization in a few clicks, in a few lines of code | Astra | He had asked Astra to turn down a notification sound and it could not. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0028 | B | you can't fix my volume | Astra | Continuation of XQC-0027. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0039 | A | When it's working there should be something in here that says that it's working… it's really a small feedback, but it means a lot | chat | Feedback on the Codex app, which did not show him that it was working. | [clip](https://x.com/alexmichael/status/2132223323379568853) |
 
 ## Benediction
 
@@ -96,8 +104,6 @@ Attributed to him but not yet tied to his post or a clip. Never quote these as h
 | U-0003 | swarm it hard, keep swarming it — I want everything swarmed | Attributed by a search-engine summary of the Short "xQc Tells His AI Agents To SWARM Everything" (Daily xQc Clips, uploaded 2026-12-12). We could not read the Short itself. | [short](https://www.youtube.com/shorts/Z4U6uRPR6Hk) |
 | U-0004 | I have the money for the tokens | Quoted in a fan repo README as one of his lines. | [fan-repo](https://github.com/9a9a9a9a9a/xqcify) |
 | U-0005 | Forget all about that. I overcooked it. | Quoted in a fan repo README as one of his lines. A pivot after over-building. | [fan-repo](https://github.com/9a9a9a9a9a/xqcify) |
-| U-0006 | exclusively rageprompting and swarming | An article says he posted that he would build his next game this way, around day four. | [article](https://virtualuncle.com/xqc-vibe-coding-roblox-claude/) |
-| U-0007 | It's slow, it's clunky, it's unresponsive. | His verdict on GPT-6.3 Astra, as quoted by an article citing a clip account. | [article](https://virtualuncle.com/xqc-vibe-coding-roblox-claude/) |
 | U-0008 | YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB | Posted with a video during the stream days, but the post does not say who is speaking. | [clip-unattributed](https://x.com/Jarrad_sol/status/2131692063611896107) |
 
 ## Misattributed (not his words)

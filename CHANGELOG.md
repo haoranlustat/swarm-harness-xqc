@@ -1,5 +1,25 @@
 # Changelog
 
+## 2026-12-14 - Every major coding agent, and a tenth principle
+
+- The skill now works in Claude Code, Codex, Antigravity and Grok Build,
+  with a page for each in `skills/swarm-harness/references/platforms/` (and
+  `other.md` for Copilot, OpenCode, Gemini CLI and the rest). Each page maps
+  every move (spawn, cap, pause, effort, spells, proof, merge, ledger) onto
+  that agent's own features, and names its traps.
+- `scripts/install.sh` puts the skill where each agent looks for it.
+- Principle 10, One Score, Many Halls: keep the state of the swarm in plain
+  files any agent can read, play each move with the platform's own tools,
+  and check each platform's work against its own meter. Drawn from his
+  switch from Claude to Astra in Codex, and from the next stream.
+- Added XQC-0033 to XQC-0040, from the platform switch and the Codex stream
+  of Dec 13-14, including his new word for swarming harder: `ZERG IT`
+  [XQC-0038]. The skill answers to it.
+- Promoted U-0006 (now XQC-0033, his own post) and U-0007 (now XQC-0035,
+  from a post carrying the clip).
+- The build checks the skill's frontmatter and that every platform page
+  exists.
+
 ## 2026-12-14 - Shorter README, simpler images
 
 - README cut down to what the skill does, how to install and use it, the

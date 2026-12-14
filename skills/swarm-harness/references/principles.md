@@ -1,6 +1,6 @@
 # The Conductor's Method
 
-Nine principles for running a swarm like a studio: the inner method behind
+Ten principles for running a swarm like a studio: the inner method behind
 the swarm prompts, distilled from xQc's own words and from what broke on
 stream.
 
@@ -34,10 +34,11 @@ The set runs from root to branches.
   keeps the line open. (6) Show Me the Work brings claims back with proof.
   (7) The Flat Verdict keeps judgments from bending.
 - **Seasons: the studio over time.** (8) Patron's Purse, Producer's Ledger
-  is money over time. (9) The Smooth Transition is change of command.
+  is money over time. (9) The Smooth Transition is change of command. (10)
+  One Score, Many Halls is change of platform.
 
-The set ends on succession because a method only counts as a method if it
-outlives the agent running it. Each principle pairs one of his moves with
+The set ends on succession and on the change of hall, because a method only
+counts as a method if it outlives the agent, and the platform, running it. Each principle pairs one of his moves with
 what happened on stream: the failure that taught its limit, or the success
 kept as the standard. The reader keeps the power of the move without the
 breakage.
@@ -47,6 +48,7 @@ ROOT      1 The Baton
 TRUNK     2 Swarm in Departments · 3 The Civilian Computer · 4 Spells and the Code
 BRANCHES  5 Answer the Calls · 6 Show Me the Work · 7 The Flat Verdict
 SEASONS   8 Patron's Purse, Producer's Ledger · 9 The Smooth Transition
+          10 One Score, Many Halls
 ```
 
 ---
@@ -518,6 +520,94 @@ anything?
 
 ---
 
+## 10. One Score, Many Halls
+
+**Mantra.** One score in the repo, many halls to play it. Play each hall on
+its own instruments, give it only the part it can play, and read its own
+meter.
+
+**Verses.**
+- `I don't care who you have to work with. Swarm it.` [XQC-0036]
+- `me and Claude, we have a code` [XQC-0029]
+- `just prove that you're not lying by showing what Astra has done so far` [XQC-0019]
+- `you can't fix my volume` [XQC-0028]
+- `It's slow, it's clunky, it's unresponsive… Claude, way better with multitasking` [XQC-0035]
+- `When it's working there should be something in here that says that it's working` [XQC-0039]
+- `you taught me that you can ADS in a game that has a gun` [XQC-0040]
+
+**Meaning.** A platform is a hall. Claude Code, Codex, Antigravity and Grok
+Build give the same orchestra different instruments: different ways to start
+players in parallel, to stop them, to raise effort, to save a spell, to
+reach the machine and to show proof. The method is the same in every hall;
+how each move is played is not. Four things follow. The score lives in plain
+files every hall can read, never in one platform's memory or features. Each
+move is played on the hall's own instrument, and a move the hall cannot play
+is said out loud, never faked. A hall gets only the parts its instruments
+can play: the lead needs background players, a stop that stops everything,
+and a way to answer while the players cook. And when halls play together,
+each hall's work is checked against that hall's own meter and logs, never
+against what another hall says about it. The favourite model will change;
+the studio should not have to.
+
+**On stream.** He mixed halls before he switched them. Claude ran the studio
+from Claude Code and directed agents running GPT-6.3 Astra in Codex.
+Claude's report of 9 Astra agents working and 2 finished met a Codex meter
+that still showed 100% left, and only proof settled it. The Astra agents
+arrived without the code words, because the code lived with Claude. Astra
+won the blind loot-box test and took over the loot boxes. When Claude was
+told to hand it the whole lead, the new lead lacked instruments the old hall
+had played for him: it could not answer while it was busy, it answered when
+he spoke to Claude, and it could not turn down a sound on his PC. About an
+hour into the new lead, he called it slow and unresponsive next to Claude;
+as the outro started, he called the switch a big problem. On the next
+stream he built a game in the Codex app with Astra. The orders carried
+over, since a swarm order does not care which hall plays it, but the code
+did not: he coined a new word there, zerging, and taught it to the agent
+himself. He asked the app to show when it was working. After an hour-long
+call in which two guests coached his prompting, he compared it to learning
+that a shooter has aim-down-sights: the instruments had been there all
+along. The guests' advice, as the clip's chapter titles put it
+(https://x.com/alexmichael/status/2132289701050532012), is the score in
+other words: a game bible workspace that every session reads, every
+correction saved as a skill, and not swarming everything. Those are their
+words, not his.
+
+**Practice.**
+- Name the hall before wave one and read its page in
+  `references/platforms/`. Play every move on that hall's instrument: its
+  own way to spawn, stop, raise effort, save spells and show proof.
+- Keep the score hall-neutral. State lives in `.swarm/` and git, in plain
+  Markdown, never in a feature only one platform has.
+- Cast each hall for the part it can play. A hall that cannot run players in
+  the background, stop them all at once or answer while they cook can still
+  win a department; it does not get the baton.
+- In a mixed swarm, write each department's hall on the board, and check
+  each hall's work against that hall's own meter, logs and git history.
+- Learn the hall's instruments before the first wave. A hall that seems
+  weak is often one whose controls nobody has found yet.
+- Bring a new hall in one department at a time, after it has defined the
+  code words back (principles 4 and 9). A word the conductor coins in a new
+  hall goes into `.swarm/lexicon.md` the same turn, so every hall learns it.
+- If the hall does not show that the lead is working, the lead says so
+  itself: one line when it starts and when it finishes.
+- When a hall cannot play a move, say so in one line with the nearest
+  alternative.
+
+**Anti-patterns.**
+- Writing the method in one platform's terms, so the next hall cannot read
+  it.
+- Trusting one platform's report about another platform's agents.
+- Handing the whole studio to the new favourite because it won one
+  department.
+- Faking an instrument the hall does not have, such as a pause that only
+  stops the reporting.
+
+**Check.** If this hall closed tonight, could another one play the score from
+the repo tomorrow, and do I know which meter tells the truth about each
+hall's work?
+
+---
+
 ## The recital
 
 One page to carry in your head. The mantras are ours; the key verse under
@@ -553,8 +643,12 @@ each is his.
    The repo is the memory, and a handoff is not done until the successor can
    run without you.
    `I need you to do a smooth transition` [XQC-0008]
+10. **One Score, Many Halls.** One score in the repo, many halls to play it.
+    Play each hall on its own instruments, give it only the part it can
+    play, and read its own meter.
+    `you can't fix my volume` [XQC-0028]
 
-**The nine checks, before every wave.**
+**The ten checks, before every wave.**
 
 1. Am I about to ask the conductor something an agent could answer, or act
    on an order that did not come from the conductor?
@@ -571,3 +665,5 @@ each is his.
 8. For everything spent so far, what can I show as finished?
 9. If the current lead vanished, could the next one run the next wave from
    the repo alone?
+10. Am I playing this move on this hall's own instrument, and checking each
+    hall's work against its own meter?

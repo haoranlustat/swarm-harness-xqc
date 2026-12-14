@@ -43,6 +43,8 @@ newest first as of 2026-12-14.
 - [Dexerto, 2026-12-11](https://www.dexerto.com/twitch/xqc-is-building-a-roblox-game-with-claude-and-his-ai-workers-already-took-a-break-to-play-it-3436077/)
 - [virtualuncle, 2026-12-12](https://virtualuncle.com/xqc-vibe-coding-roblox-claude/)
 - [toolai.io](https://www.toolai.io/info/5759)
+- [The Dec 13 prompting call, chapter list](https://x.com/alexmichael/status/2132289701050532012):
+  the guests' advice, used in principle 10 as their words, not his.
 
 ## Open leads
 
@@ -57,3 +59,5 @@ newest first as of 2026-12-14.
 4. Tier B lines (XQC-0011 to XQC-0032): find VOD timestamps or clip posts to
    promote them to A.
 5. His Unreal Engine 5 stream (`sK_0avt6bOQ`): new prompts, not yet collected.
+6. The Codex stream of Dec 13-14: more clean lines in clips by @alexmichael
+   and @drahirt (the tokens, the prompting call), not yet collected.

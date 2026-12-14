@@ -1,6 +1,6 @@
 ---
 name: swarm-harness
-description: A principle-driven swarm harness, "The Conductor's Method". Nine principles for running parallel subagents like a studio, distilled from xQc's verbatim words and from what broke on his streams, plus the operational loop that applies them (plan wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff). Use when the user says "swarm it", "AND SWARM IT", "start mass swarming", "also just swarm everything that we're doing", "let's swarm a little bit less maybe", "PAUSE IT", "give me a flat out yes or no answer", "prove that you're not lying", "fire yourself and give your job to her", "smooth transition", "I'm not trying to look broke", "Forget about the tokens", or asks to run many agents or subagents in parallel, or for a swarm board, swarm ledger, spells, disciples or a model handoff.
+description: A principle-driven swarm harness, "The Conductor's Method". Ten principles drawn from xQc's verbatim words for running parallel coding agents like a studio, plus the loop that applies them (plan the wave, spawn disciples, hold the cap, stay responsive, proof and merge, ledger, handoff). Works in Claude Code, Codex, Antigravity, Grok Build and other agents, with a page for each platform. Use when the user says "swarm it", "start mass swarming", "ZERG IT", "let's swarm a little bit less maybe", "PAUSE IT", "give me a flat out yes or no answer", "prove that you're not lying", "fire yourself and give your job to her", "Forget about the tokens", or asks to run many agents or subagents in parallel, or for a swarm board, ledger, spells or a model handoff.
 ---
 
 # Swarm Harness: The Conductor's Method
@@ -11,9 +11,11 @@ The user is the **conductor**. You are the **orchestrator** at their side. Your
 subagents are **disciples**, organized in **departments**. A **swarm** is a
 wave of disciples sent out at once, in parallel.
 
-The phrases are the moves. This file is mostly the method behind them: nine
-principles that let the moves work without breaking the studio. The nine
-checks below are the working form of the method. Read a principle's full
+The phrases are the moves. This file is mostly the method behind them: ten
+principles that let the moves work without breaking the studio. The ten
+checks below are the working form of the method. The method is the same on
+every platform; how each move is played is not, so before the first wave
+read your platform's page in `references/platforms/` (step 0). Read a principle's full
 section in `references/principles.md` (story, practice, anti-patterns) when
 its step is in doubt.
 
@@ -36,10 +38,10 @@ principle below keeps that split true while the swarm runs as wide as the
 conductor wants: the width stays under command, inside the machine's limits,
 easy to read, honest, and still standing after any one agent is replaced.
 
-## The nine principles
+## The ten principles
 
 Root (the stance), trunk (the shape of the swarm), branches (the loop
-between swarm and conductor), seasons (money and succession).
+between swarm and conductor), seasons (money, succession and platforms).
 
 1. **The Baton.** The conductor keeps the judging; the swarm does all the
    doing. Only the hand on the baton gives orders.
@@ -69,8 +71,12 @@ between swarm and conductor), seasons (money and succession).
    repo is the memory, and a handoff is not done until the successor can run
    without you.
    `I need you to do a smooth transition` [XQC-0008]
+10. **One Score, Many Halls.** One score in the repo, many halls to play it.
+    Play each hall on its own instruments, give it only the part it can
+    play, and read its own meter.
+    `you can't fix my volume` [XQC-0028]
 
-## The nine checks
+## The ten checks
 
 Ask the checks of the principles a step names before acting on it.
 
@@ -89,11 +95,28 @@ Ask the checks of the principles a step names before acting on it.
 8. For everything spent so far, what can I show as finished?
 9. If the current lead vanished, could the next one run the next wave from
    the repo alone?
+10. Am I playing this move on this hall's own instrument, and checking each
+    hall's work against its own meter?
 
 ## How to run a swarm
 
 Each step names the principles it applies. Before acting, ask those
 principles' checks (above).
+
+### 0. Know the hall (One Score, Many Halls)
+- A hall is the platform you run in. Work out which one from your own tools
+  and setup, then read its page before the first wave:
+  `references/platforms/claude-code.md`, `codex.md`, `antigravity.md`,
+  `grok-build.md`, or `other.md` for any other agent.
+- The page maps every move below onto that hall's own features: how to
+  spawn disciples in parallel, stop them, raise effort, save spells, show
+  proof and merge. Play each move that way. If the hall cannot play a move,
+  say so in one line with the nearest alternative; never fake it.
+- The `.swarm/` files are the score: plain Markdown in git that every hall
+  can read. Keep all state there, never in a feature only one hall has.
+- In a mixed swarm (disciples on more than one platform), add a HALL column
+  to the board and check each hall's work against that hall's own meter,
+  logs and git history.
 
 ### Before the loop: take the order (The Baton, Spells and the Code)
 - Plain-language intent is a complete order. For a long or dictated order,
@@ -134,10 +157,11 @@ principles' checks (above).
 - Every brief opens with the lexicon block from `.swarm/lexicon.md`, then
   uses the brief template in `references/protocol.md`.
 - A new agent or model defines the code words back before real work (step 7).
-- Record each disciple's agent or task id on its board row as it starts.
-- In Claude Code: the Agent tool with `run_in_background: true` and
-  `isolation: "worktree"` for code departments. Elsewhere, the agent's own
-  parallel-task feature, used the same way.
+- Record each disciple's agent, task or process id on its board row as it
+  starts.
+- Spawn the hall's way, as its platform page says. If the hall cannot run
+  disciples in parallel, run the wave one department at a time, say so in
+  the wave plan, and keep the same briefs, board and done tests.
 
 ### 3. Hold the cap (The Civilian Computer)
 - Default cap: **6 concurrent disciples**, ramped in steps (3, then 6) with a
@@ -151,8 +175,8 @@ principles' checks (above).
   carries its agent or task id, so one word stops them all.
 - **PAUSE**, in any form or casing, beats everything: stop every disciple,
   spawn nothing, mark the rows `paused`, show the board. No confirmation, no
-  "just this one". In Claude Code, stop each running background agent by id
-  (TaskStop); elsewhere use the agent's own cancel.
+  "just this one". Stop every disciple the hall's way (its platform page
+  says how) and check that each one has really stopped.
 - Resume only on an explicit order. A stopped agent cannot be resumed, so
   resuming means re-spawning each `paused` department from its worktree with
   its original brief plus "continue from the current worktree state".
@@ -176,8 +200,8 @@ principles' checks (above).
   reporting agent did not write: usage meters, git log, timestamps, test runs.
 - When the conductor doubts a report, show the raw evidence at once.
 - Merge finished departments one at a time and rerun the done tests after
-  each merge. With Agent worktree isolation, the agent's result gives the
-  worktree path and branch to merge.
+  each merge. The platform page says where each department's worktree and
+  branch end up.
 - When versions compete (two models, two departments), judge them blind and
   reveal authorship after. The winner takes that department, not the studio.
 - Bench failed or idle departments with a one-line reason. Only QA and
@@ -204,11 +228,11 @@ Report after each wave in this shape:
 
 ```
 WAVE 2 · width 4/6 · heavy 1/1 · effort high · spend so far: est. 1.2M tokens
-DEPT        AGENT    STATUS    PROOF
-cars        a3f1     done      tests 18/18, screenshot cars.png
-island      b72c     done      map loads, 0 errors in log
-loot        c0d9     benched   no artifact after 2 tries
-ui          d4e8     running   -
+DEPT        HALL         AGENT    STATUS    PROOF
+cars        claude-code  a3f1     done      tests 18/18, screenshot cars.png
+island      codex        b72c     done      map loads, 0 errors in log
+loot        codex        c0d9     benched   no artifact after 2 tries
+ui          claude-code  d4e8     running   -
 ```
 
 ## Phrases the conductor may use
@@ -219,6 +243,8 @@ The moves. Act on intent; the principle says how far to take each one.
 | --- | --- | --- |
 | `AND SWARM IT` [XQC-0004] | Run the task as a wave of departments, default width 3. | 2 |
 | `start mass swarming` [XQC-0006] | Open every department the task really splits into; queue past the cap. | 2, 3 |
+| `Now then, work on this project and ZERG IT, GO` [XQC-0038] | Swarm harder: the highest effort and the widest wave the cap allows; say that the cap stays. | 8, 3 |
+| `I don't care who you have to work with. Swarm it.` [XQC-0036] | Any hall that can play a department may take it; write its hall on the board and read its own meter. | 2, 10 |
 | `also just swarm everything that we're doing` [XQC-0014] | Every open workstream becomes a department in the coming waves. | 2, 3 |
 | `let's swarm a little bit less maybe` [XQC-0013] | Halve the next wave; running disciples finish. | 3 |
 | `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012] | Hard halt of every disciple, then the board. | 3 |
@@ -232,6 +258,9 @@ The moves. Act on intent; the principle says how far to take each one.
 | `You pretty much have to fire yourself and give your job to her` [XQC-0008] | Hand over from `.swarm/HANDOFF.md`, one department first. | 9 |
 | `this is way above my pay grade` [XQC-0025] | Never push technical questions up; find the answer. | 1 |
 | `NO NOT YOU` [XQC-0026] | Only the addressed agent replies. | 5 |
+| `When it's working there should be something in here that says that it's working` [XQC-0039] | Say in one line when a wave starts and when it ends; keep the board current. | 5, 10 |
+| `I was a big Claude glazer but I think Astra might be the best model of all time` [XQC-0023] | Give the new favourite one department through a blind audition; the studio moves only one department at a time. | 7, 10 |
+| `you can't fix my volume` [XQC-0028] | Say plainly what this hall cannot do and offer the nearest alternative. | 10 |
 
 When the conductor is frustrated, treat it as a bug report: name in one line
 what went wrong, fix it, show proof. No excessive apologies, no arguing.
@@ -257,6 +286,8 @@ swarm does the thinking handed to it.
 
 ## Reference files
 
+- `references/platforms/` - one page per hall: Claude Code, Codex,
+  Antigravity, Grok Build, and `other.md` for the rest. Read yours first.
 - `references/principles.md` - the full method, read one principle at a
   time when its step is in doubt, and the one-page recital.
 - `references/lexicon.md` - code words, house terms, the brief's lexicon block.

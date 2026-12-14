@@ -2,7 +2,7 @@
 #
 # Verbatim words of xQc (Felix Lengyel) from the December 2026 vibe-coding
 # streams, where he built a Roblox game by directing swarms of
-# Claude Code agents.
+# Claude Code agents, then a game with GPT-6.3 Astra in Codex.
 #
 # Rules (see DOCTRINE.md):
 #   - `text` is copied character for character from the source, including
@@ -436,3 +436,108 @@ entries:
     sources:
       - url: https://x.com/dummerspast39/status/2131718074302640347
         kind: recap
+
+  # ---------------------------------------------------------------- added 2026-12-14
+  # The platform switch (Dec 12) and the Codex stream (Dec 13-14), where he
+  # built a game mostly with GPT-6.3 Astra in the Codex app.
+
+  - id: XQC-0033
+    tier: S
+    text: "Just got done evaporating the rest of my tokens, tomorrow we’re taking a leap forward. I’m putting everything I’ve learned so far (nothing) to the test and will try to make a traditional game using exclusively rageprompting and swarming. Zero knowledge, Zero lines of code"
+    medium: x-post
+    addressed_to: public
+    posted_utc: "2026-12-12T12:53:22Z"
+    context: His own post after the stream where he handed the lead to Astra. The plan for his next game.
+    tags: [doctrine, swarm]
+    sources:
+      - url: https://x.com/xQc/status/2131734152277905910
+        kind: primary
+    notes: Promoted from U-0006 (an article quoting "exclusively rageprompting and swarming").
+
+  - id: XQC-0034
+    tier: S
+    text: "zerging, its swarming, but 10x value"
+    medium: chat-message
+    addressed_to: chat
+    posted_utc: "2026-12-13T18:50:40Z"
+    context: Typed in his Twitch chat at the start of the Codex stream. His new word for swarming harder.
+    tags: [swarm, lexicon, platform]
+    sources:
+      - url: https://x.com/xQcChatMessages/status/2132186460518564348
+        kind: chat-archive
+
+  - id: XQC-0035
+    tier: A
+    text: "It's slow, it's clunky, it's unresponsive… Claude, way better with multitasking"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-12T06:50:46Z"
+    context: Comparing Astra with Claude, about an hour after he made Astra the lead.
+    tags: [responsiveness, handoff, platform]
+    sources:
+      - url: https://x.com/alexmichael/status/2131642903982416061
+        kind: clip
+    variants:
+      - text: "It's slow, it's clunky, it's unresponsive."
+        source: https://virtualuncle.com/xqc-vibe-coding-roblox-claude/
+    notes: Promoted from U-0007 when the clip was found.
+
+  - id: XQC-0036
+    tier: A
+    text: "I don't care who you have to work with. Swarm it. Zerg it. Mass distribute it"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-13T20:25:32Z"
+    context: Ordering a swarm in the Codex app.
+    tags: [swarm, max-width, platform]
+    sources:
+      - url: https://x.com/alexmichael/status/2132210331451785722
+        kind: clip
+
+  - id: XQC-0037
+    tier: A
+    text: "When I say ZERGING, you 10x the efforts, so that you know that I mean business on token smashing"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-13T21:26:16Z"
+    context: Teaching the agent in the Codex app his new code word.
+    tags: [lexicon, effort, platform]
+    sources:
+      - url: https://x.com/drahirt/status/2132225614715502898
+        kind: clip
+
+  - id: XQC-0038
+    tier: A
+    text: "Now then, work on this project and ZERG IT, GO"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-13T21:26:16Z"
+    context: The first order in the new code word, right after XQC-0037.
+    tags: [swarm, max-width]
+    sources:
+      - url: https://x.com/drahirt/status/2132225614715502898
+        kind: clip
+
+  - id: XQC-0039
+    tier: A
+    text: "When it's working there should be something in here that says that it's working… it's really a small feedback, but it means a lot"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-13T21:17:09Z"
+    context: Feedback on the Codex app, which did not show him that it was working.
+    tags: [responsiveness, platform]
+    sources:
+      - url: https://x.com/alexmichael/status/2132223323379568853
+        kind: clip
+
+  - id: XQC-0040
+    tier: A
+    text: "It's like if somebody just taught me that in a game you can move forward and backwards, and all I was doing was walking forward the whole time… like you taught me that you can ADS in a game that has a gun"
+    medium: stream-voice
+    addressed_to: guests
+    posted_utc: "2026-12-14T00:58:00Z"
+    context: After an hour-long call in which two guests coached his prompting.
+    tags: [onboarding, platform]
+    sources:
+      - url: https://x.com/alexmichael/status/2132278902831648856
+        kind: clip

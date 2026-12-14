@@ -18,13 +18,18 @@ new verses with sources, promotions, and nothing else.
    contiguous part of it is clean and carries the meaning, add that part with
    `excerpt: true` and a note. Never censor with asterisks, never reword.
 5. **Add.** Copy the text character for character. Give it the next free id
-   (`XQC-0033`, ...). Write a neutral, one-line context: what he was doing with
+   (`XQC-0041`, ...). Write a neutral, one-line context: what he was doing with
    the swarm. No claims about third parties.
 6. **Promote.** If a waiting line (`U-`) or a tier B verse now has a better
    source, move or upgrade it and note the move.
 7. **Build.** `python scripts/build_canon.py`. It must print `ok`.
 8. **Skill.** If a new verse maps to a new swarm behaviour, add a row to
    `skills/swarm-harness/SKILL.md`. Quote it as `` `text` [XQC-00NN] ``.
-9. **Log and push.** Add a dated section to `CHANGELOG.md` (added, promoted,
+9. **Platforms.** Agents change fast. Open the sources listed at the foot of
+   each page in `skills/swarm-harness/references/platforms/` and fix any
+   folder, command or limit that moved; update its "checked" date. If a
+   skills folder moved, fix `scripts/install.sh` and test it with a
+   throwaway home: `HOME=$(mktemp -d) scripts/install.sh all`.
+10. **Log and push.** Add a dated section to `CHANGELOG.md` (added, promoted,
    removed, with ids). Commit as `canon: YYYY-MM-DD daily update` and push.
    If nothing new was found, do not commit.

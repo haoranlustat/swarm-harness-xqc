@@ -8,7 +8,7 @@ Agent output in the terminals is illustrative.
 | Page | Output | What it shows |
 | --- | --- | --- |
 | `hero.html` | `../hero.png` | The swarm on stream, his caption, the title bar |
-| `principles.html` | `../principles.png` | The nine rules as one stream panel, each with what he said |
+| `principles.html` | `../principles.png` | The ten rules as one stream panel, each with what he said |
 | `failure-to-rule.html` | `../failure-to-rule.png` | Four clips from the streams and the rule each became |
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
 

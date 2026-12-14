@@ -72,26 +72,6 @@ entries:
         kind: fan-repo
     promote_when: A clip or VOD timestamp shows the exact words.
 
-  - id: U-0006
-    tier: C
-    text: "exclusively rageprompting and swarming"
-    context: An article says he posted that he would build his next game this way, around day four.
-    tags: [doctrine]
-    sources:
-      - url: https://virtualuncle.com/xqc-vibe-coding-roblox-claude/
-        kind: article
-    promote_when: His post is found.
-
-  - id: U-0007
-    tier: C
-    text: "It's slow, it's clunky, it's unresponsive."
-    context: His verdict on GPT-6.3 Astra, as quoted by an article citing a clip account.
-    tags: [responsiveness]
-    sources:
-      - url: https://virtualuncle.com/xqc-vibe-coding-roblox-claude/
-        kind: article
-    promote_when: The clip is found.
-
   - id: U-0008
     tier: C
     text: "YOU NEED TO EXECUTE THE CODE. THATS YOUR JOB. MY JOB IS TO WRITE SLOP PROMPTS. DO YOUR JOB. ILL DO MY JOB"
