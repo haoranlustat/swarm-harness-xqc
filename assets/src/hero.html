@@ -12,8 +12,8 @@
   .shade { position: absolute; inset: 0;
            background: linear-gradient(180deg, rgba(8, 9, 10, 0) 28%, rgba(8, 9, 10, 0.78) 62%, rgba(8, 9, 10, 0.95) 100%); }
   .capw { left: 0; right: 0; top: 312px; text-align: center; }
-  .capw .cc { font-size: 40px; padding: 9px 20px 11px; }
-  .capw .cc .id { font-size: 12px; vertical-align: 6px; }
+  .capw .cc { font-size: 52px; padding: 10px 22px 12px; }
+  .capw .cc .id { font-size: 13px; vertical-align: 9px; }
   .l3w { left: 40px; bottom: 40px; }
   .l3w .live { margin-bottom: 12px; }
 </style>
@@ -38,7 +38,7 @@
     { who: "agent 06", dept: "qa" }, { who: "agent 07", dept: "ui" }, { who: "agent 08", dept: "npc" },
   ];
   document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
-  document.getElementById("cap").innerHTML = S.cc("AND SWARM IT", "XQC-0004");
+  document.getElementById("cap").innerHTML = S.cc("SWARM IT", "XQC-0004");
   window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>

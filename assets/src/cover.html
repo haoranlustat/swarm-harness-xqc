@@ -16,8 +16,8 @@
   .video .grid { position: absolute; inset: 0; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
   .video .pane-b, .video .pane-h { font-size: 12.5px; }
   .capw { position: absolute; left: 0; right: 0; top: 352px; text-align: center; }
-  .capw .cc { font-size: 50px; padding: 10px 22px 12px; }
-  .capw .cc .id { font-size: 15px; vertical-align: 7px; }
+  .capw .cc { font-size: 64px; padding: 12px 26px 14px; background: rgba(0, 0, 0, 0.9); }
+  .capw .cc .id { font-size: 16px; vertical-align: 12px; }
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@
     { who: "agent 06", dept: "qa" }, { who: "agent 07", dept: "ui" }, { who: "agent 08", dept: "npc" },
   ];
   document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
-  document.getElementById("cap").innerHTML = S.cc("AND SWARM IT", "XQC-0004");
+  document.getElementById("cap").innerHTML = S.cc("SWARM IT", "XQC-0004");
   window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>

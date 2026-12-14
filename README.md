@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/hero.png" alt="A frame from a live stream: a grid of coding-agent terminals with the live caption AND SWARM IT, and a title bar reading Swarm Harness, inspired by xQc: a Claude Code skill for running a swarm of coding agents." width="100%">
+  <img src="assets/hero.png" alt="A frame from a live stream: a grid of coding-agent terminals with the live caption SWARM IT, and a title bar reading Swarm Harness, inspired by xQc: a Claude Code skill for running a swarm of coding agents." width="100%">
 </p>
 <p align="center"><sub>Repo is created by Claude Code's Swarm, aka, ultracode!</sub></p>
 
 # Swarm Harness inspired by xQc
 
-Say `AND SWARM IT` [XQC-0004] and your coding agent splits the work across a
+Say `SWARM IT` [XQC-0004] and your coding agent splits the work across a
 swarm of parallel agents.
 
 It's a skill for Claude Code (Codex and other agents can use it too), built
@@ -28,7 +28,7 @@ Talk to your agent the way he did:
 
 | You say | It does |
 | --- | --- |
-| `AND SWARM IT` [XQC-0004] | Splits the job into departments, one agent each |
+| `SWARM IT` [XQC-0004] | Splits the job into departments, one agent each |
 | `start mass swarming` [XQC-0006] | Goes as wide as the job allows, up to the cap |
 | `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012] | Stops every agent |
 | `just prove that you're not lying` [XQC-0019] | Shows the diffs and test output |

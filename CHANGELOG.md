@@ -9,6 +9,9 @@
   rules as a single stream panel, and four clips instead of six. The loop
   image and the chat-command nicknames are gone. The busier edition is in
   the history at commit `06355af`.
+- The README and the captions say `SWARM IT` [XQC-0004]. He tacked the line
+  onto the end of a prompt, so the AND only made sense there. The skill
+  still answers to both.
 
 ## 2026-12-14 - Stream-frame illustrations
 
