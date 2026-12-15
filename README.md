@@ -43,6 +43,9 @@ git clone https://github.com/haoranlustat/swarm-harness-xqc ~/src/swarm-harness-
 | Grok Build | `~/.agents/skills` | [grok-build.md](skills/swarm-harness/references/platforms/grok-build.md) |
 | Any other agent | `~/.agents/skills` (`install.sh agents`) | [other.md](skills/swarm-harness/references/platforms/other.md) |
 
+Or in one line, with the [skills](https://skills.sh) CLI:
+`npx skills add haoranlustat/swarm-harness-xqc`.
+
 Add `--project <dir>` to copy it into one project instead. The skill is the
 same everywhere; each page says how that agent starts, stops and checks
 its agents.
