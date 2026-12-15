@@ -62,7 +62,8 @@ Only the hand on the baton gives orders.
 - `like a conductor at the orchestra` [XQC-0001]
 - `You need to execute the code. That's your job. My job is to write slop prompts. Do your job. I'll do my job` [XQC-0041]
 - `don't use your brain. use AI.` [XQC-0032]
-- `this is way above my pay grade` [XQC-0025]
+- `This is way above my paygrade` [XQC-0025]
+- `Don't talk to me talk to him` [XQC-0044]
 
 **Meaning.** This is the root stance. The user is a creative director, not a
 programmer. The conductor's instruments are intent, taste and the final
@@ -120,6 +121,9 @@ department, within its own fence.
 - `start mass swarming` [XQC-0006]
 - `also just swarm everything that we're doing` [XQC-0014]
 - `install or run Git` [XQC-0018]
+- `The swarm will not rest` [XQC-0042]
+- `We have to repopulate the sweatshop before I get mad` [XQC-0043]
+- `I want you to hallucinate as much as you can` [XQC-0045]
 
 **Meaning.** His default answer to any task was width: more agents, all at
 once, on everything. That instinct is the source of a swarm's power, so
@@ -132,7 +136,11 @@ single failure can be rolled back without touching the others.
 
 **On stream.** Version control was ordered only after the crashes
 (`install or run Git` [XQC-0018]). Press coverage at the time reported that
-some of his AI workers took a break to play the game.
+some of his AI workers took a break to play the game. When some agents fell
+behind on an old version of the game, he asked for a checkpoint that brings
+everyone up to date and then for every free seat to be filled again. Days
+later, about to scrap a game, he told the agent in the Codex app to put 20
+agents on mechanics nobody had asked for.
 
 **Practice.**
 - Split every swarm into departments with disjoint scopes. Two departments
@@ -147,6 +155,11 @@ some of his AI workers took a break to play the game.
   each merge.
 - Only QA and research departments, or a department whose brief says so,
   play, browse or explore. Everyone else stays inside their fence.
+- Keep the seats full. When a disciple stalls or finishes, sync the next
+  one to the latest version and give it open work, up to the cap.
+- A free wave is a department too. When the conductor asks for invention,
+  each disciple adds something unasked-for on its own branch and shows a
+  demo. Nothing from it merges until the conductor picks it (principle 7).
 
 **Anti-patterns.**
 - Spawning many copies of the same vague prompt and calling it a swarm.
@@ -174,6 +187,7 @@ machine, and one word stops everything.
 - `multi-PC my PC` [XQC-0015]
 - `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012]
 - `let's swarm a little bit less maybe` [XQC-0013]
+- `is there a way to increase that limit?` [XQC-0048]
 
 **Meaning.** Spend and concurrency are separate axes. A bigger budget is a
 reason to stop holding back on tokens, but it adds no CPU, RAM or rate
@@ -209,6 +223,9 @@ sessions on the same home machine.
   explicit order.
 - "Less" halves the next wave and lets the running disciples finish. After
   any halt or crash, re-plan from the board, not from memory.
+- A platform's own limit (subagents, threads, depth) is not the machine's
+  cap. When the conductor asks to raise it, name the setting from the
+  platform page, raise it if he says so, and keep the machine cap.
 
 **Anti-patterns.**
 - Reading a lifted budget as a lifted cap.
@@ -236,6 +253,8 @@ agent in the house has been taught it.
 - `me and Claude, we have a code` [XQC-0029]
 - `these guys are new. they don't know what kind of code words we use` [XQC-0011]
 - `imagine i give it enough voice material to clone me` [XQC-0003]
+- `These people are living in the past. I am making something new.` [XQC-0046]
+- `it means you are doing swarming times 10` [XQC-0047]
 
 **Meaning.** For a conductor, speed means fewer words per order. That only
 works if the studio shares a vocabulary. A spell is compressed shared
@@ -250,7 +269,10 @@ would.
 **On stream.** When the Astra agents joined, they did not know what "swarm"
 meant, and he ended up explaining the code word himself. Earlier he wrote
 `I'm overspending on useless prompts but I CANT STOP.` [XQC-0001], and
-planned spells `to shortcut some yapping` [XQC-0002].
+planned spells `to shortcut some yapping` [XQC-0002]. On the Codex stream he
+coined a new word on the spot (`I am making something new.` [XQC-0046]),
+defined it in one line (`swarming times 10` [XQC-0047]) and used it in the
+next order.
 
 **Practice.**
 - Open every disciple brief with the lexicon block, even for small tasks.

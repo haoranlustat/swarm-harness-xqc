@@ -4,7 +4,7 @@
 
 Verbatim words of xQc from the December 2026 swarm streams, copied exactly as the source prints them. Clean edition: lines with profanity are left out, never censored or reworded. Verses marked (excerpt) are an exact, contiguous part of a longer line.
 
-**41 verses** - 5 tier S, 14 tier A, 22 tier B (3 excerpts)
+**48 verses** - 5 tier S, 20 tier A, 23 tier B (4 excerpts)
 
 | Tier | Meaning |
 | --- | --- |
@@ -28,6 +28,10 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0034 | S | zerging, its swarming, but 10x value | chat | Typed in his Twitch chat at the start of the Codex stream. His new word for swarming harder. | [chat-archive](https://x.com/xQcChatMessages/status/2132186460518564348) |
 | XQC-0036 | A | I don't care who you have to work with. Swarm it. Zerg it. Mass distribute it | Astra | Ordering a swarm in the Codex app. | [clip](https://x.com/alexmichael/status/2132210331451785722) |
 | XQC-0038 | A | Now then, work on this project and ZERG IT, GO | Astra | The first order in the new code word, right after XQC-0037. | [clip](https://x.com/drahirt/status/2132225614715502898) |
+| XQC-0042 | A | The swarm will not rest | Claude | Laying out Project Hive Mind, five or ten games cooked at once with check-ins at each studio. Same moment as XQC-0007. | [clip](https://x.com/drahirt/status/2131534152738435185) |
+| XQC-0043 | A | We have to repopulate the sweatshop before I get mad (excerpt) | Claude | Some agents were working on an old version of the game. He asked for a checkpoint that brings everyone up to date, then for every free slot to be filled with agents again. | [clip](https://x.com/alexmichael/status/2131588269578018903) |
+| XQC-0045 | A | I want you to hallucinate as much as you can… after that you're fired anyway | Astra | About to scrap a game, he told the agent in the Codex app to put 20 agents on new mechanics and events nobody had asked for. | [clip](https://x.com/alexmichael/status/2132354593938088431) |
+| XQC-0047 | B | it means you are doing swarming times 10 | Astra | His definition of the new code word, between XQC-0046 and XQC-0037. | [recap](https://x.com/dummerspast39/status/2132433260416319858) |
 
 ## Proof, tests and verdicts
 
@@ -43,13 +47,15 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | --- | --- | --- | --- | --- | --- |
 | XQC-0008 | A | You pretty much have to fire yourself and give your job to her, and I need you to do a smooth transition | Claude | Told Claude to hand its lead role over to GPT-6.3 Astra (running in Codex). | [clip](https://x.com/alexmichael/status/2131624984351211747) [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0011 | B | these guys are new. they don't know what kind of code words we use | Claude | Telling Claude to explain to the new Astra agents what "swarm" means. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
-| XQC-0025 | B | this is way above my pay grade | Astra | Astra, newly promoted to run the whole project, asked him to walk her through what Claude does on a typical day. He told her to ask Claude. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0025 | A | This is way above my paygrade | Astra | Astra, newly promoted to run the whole project, asked him to walk her through what Claude does on a typical day. He told her to ask Claude. | [clip](https://x.com/drahirt/status/2131628868721369456) [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0026 | B | NO NOT YOU | Astra | He was talking to Claude and Astra answered on voice chat instead. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0029 | B | me and Claude, we have a code | Astra | Having to explain "swarm" to Astra himself. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0031 | B | switching over to Astra was a big, big problem | chat | As the outro music started. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0035 | A | It's slow, it's clunky, it's unresponsive… Claude, way better with multitasking | chat | Comparing Astra with Claude, about an hour after he made Astra the lead. | [clip](https://x.com/alexmichael/status/2131642903982416061) |
 | XQC-0037 | A | When I say ZERGING, you 10x the efforts, so that you know that I mean business on token smashing | Astra | Teaching the agent in the Codex app his new code word. | [clip](https://x.com/drahirt/status/2132225614715502898) |
 | XQC-0040 | A | It's like if somebody just taught me that in a game you can move forward and backwards, and all I was doing was walking forward the whole time… like you taught me that you can ADS in a game that has a gun | guests | After an hour-long call in which two guests coached his prompting. | [clip](https://x.com/alexmichael/status/2132278902831648856) |
+| XQC-0044 | A | Don't talk to me talk to him | Astra | Astra, in voice mode, asked how Claude ran the project. He sent her to Claude. Same moment as XQC-0025. | [clip](https://x.com/drahirt/status/2131628868721369456) |
+| XQC-0046 | A | These people are living in the past. I am making something new. | Astra | Introducing his new code word to the agent in the Codex app, right before XQC-0037. Swarm, he said first, is a buzzword. | [clip](https://x.com/RexhaRexhaRexha/status/2132223863606124653) |
 
 ## Machines and load
 
@@ -60,12 +66,13 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0016 | B | ALL OF THEM? | Claude | Finding out the agents were running Blender on his own computer. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0017 | B | almost like a cloud | Claude | Asking whether the heavy work could run on someone else's computer and just send the results back. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0018 | B | install or run Git (excerpt) | Claude | Ordering version control for the swarm after the crashes, because he had heard it was better for the load. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0048 | B | is there a way to increase that limit? | chat | Starting his Unreal Engine 5 game in the Codex app, after chat pointed out that the default limit is five subagents. | [recap](https://x.com/dummerspast39/status/2132433260416319858) |
 
 ## Tokens and spend
 
 | Id | Tier | Verse | To | Context | Source |
 | --- | --- | --- | --- | --- | --- |
-| XQC-0007 | A | Forget about the tokens, I already loaded it. The limit is now $100,000. | Claude | Raising the spend ceiling so the swarm would stop holding back. The plan was 5 to 10 games built at once, each reporting back like a small studio. | [clip](https://x.com/0xAIlabs/status/2131821120638632287) |
+| XQC-0007 | A | Forget about the tokens, I already loaded it. The limit is now $100,000. | Claude | Raising the spend ceiling so the swarm would stop holding back. The plan was 5 to 10 games built at once, each reporting back like a small studio. | [clip](https://x.com/0xAIlabs/status/2131821120638632287) [clip](https://x.com/drahirt/status/2131534152738435185) |
 | XQC-0021 | B | I'm not trying to look broke | Claude | Chat teased that medium reasoning effort was for people on a budget; he told Claude to turn the effort up. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0030 | B | 8K down and nothing really was finished | chat | End-of-stream tally of credits spent. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 

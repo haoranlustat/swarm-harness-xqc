@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-12-15 - Canon update: ZERG IT, the sweatshop, and stream cards
+
+Run by hand after the scheduled run of 2026-12-15 could not push. Its
+findings were checked again here against the posts and the clip audio.
+
+- Added, tier A (posts carrying the clip):
+  - `The swarm will not rest` [XQC-0042], to Claude, Dec 11.
+  - `We have to repopulate the sweatshop before I get mad` [XQC-0043],
+    to Claude, Dec 12. Excerpt: the post goes on with profanity.
+  - `Don't talk to me talk to him` [XQC-0044], to Astra, Dec 12.
+  - `I want you to hallucinate as much as you can… after that you're fired anyway`
+    [XQC-0045], to the agent in the Codex app, Dec 14.
+  - `These people are living in the past. I am making something new.`
+    [XQC-0046], to the agent in the Codex app, Dec 13: the moment he coined
+    ZERG IT.
+- Added, tier B (a text recap of day 4):
+  - `it means you are doing swarming times 10` [XQC-0047], his definition
+    of zerging. It can be heard in two clip posts, but neither transcribes
+    it.
+  - `is there a way to increase that limit?` [XQC-0048], on the default
+    subagent limit.
+- Promoted XQC-0025 from tier B to A: a post carrying the clip turned up.
+  Its text now follows that post, `This is way above my paygrade`
+  [XQC-0025]; the recap's wording is kept as a variant.
+- XQC-0007 gets an earlier clip post as a second source, and XQC-0037 a
+  second transcription as a variant.
+- The skill answers to XQC-0043, XQC-0044, XQC-0045 and XQC-0048; principles
+  1 to 4 quote the new verses, and principle 2 adds two practices (keep the
+  seats full; a free wave of unasked-for ideas merges nothing until the
+  conductor picks).
+- Apocrypha: the prompt translator @poteto offered him on the prompting call
+  (her prompt, not his words), and three new fan repos built around that
+  call.
+- README: four stream cards, each a frame from a clip with his line from it
+  (`assets/clip-*.jpg`, built from `assets/src/clip.html`).
+- Sources: seven new official videos, a new clip account, two open leads
+  (his translator idea, and a clip transcription to promote XQC-0047).
+- Not done this run: the platform pages (checked 2026-12-14).
+
 ## 2026-12-14 - The slop-prompts card
 
 - The README now opens with his line `My job is to write slop prompts.`

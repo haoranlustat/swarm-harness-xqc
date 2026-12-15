@@ -11,10 +11,17 @@ The daily update checks these, newest first.
 ## Official VODs (to verify and upgrade tier B lines)
 
 Channel: [xQcOW on YouTube](https://www.youtube.com/channel/UCmDTrq0LNgPodDOFZiSbsww),
-newest first as of 2026-12-14.
+newest first as of 2026-12-15.
 
 | Video | Description |
 | --- | --- |
+| [XFMJYOPk3eM](https://www.youtube.com/watch?v=XFMJYOPk3eM) | Motion capture for his game, with a broom |
+| [cDvkGrQkSs4](https://www.youtube.com/watch?v=cDvkGrQkSs4) | Compilation of vibe coding moments |
+| [twwkhX8TaxM](https://www.youtube.com/watch?v=twwkhX8TaxM) | Playtesting his vibe-coded games |
+| [70QWf607Aig](https://www.youtube.com/watch?v=70QWf607Aig) | Codex stream, the token allowance |
+| [vel3iLiGhyc](https://www.youtube.com/watch?v=vel3iLiGhyc) | Questions to the guests about AI and jobs |
+| [C3nuKQN_JUE](https://www.youtube.com/watch?v=C3nuKQN_JUE) | The prompting call with guests |
+| [zee-bwv6Lh4](https://www.youtube.com/watch?v=zee-bwv6Lh4) | Horror game attempt in Unreal Engine 5 |
 | [sK_0avt6bOQ](https://www.youtube.com/watch?v=sK_0avt6bOQ) | Unreal Engine 5 stream |
 | [8H6lWUq6MPY](https://www.youtube.com/watch?v=8H6lWUq6MPY) | Roblox game, release stream |
 | [KHNKF9l-BaY](https://www.youtube.com/watch?v=KHNKF9l-BaY) | Roblox game, troubleshooting session |
@@ -36,6 +43,7 @@ newest first as of 2026-12-14.
 - X: [@alexmichael](https://x.com/alexmichael)
 - X: [@PogCrumbs](https://x.com/PogCrumbs)
 - X: [@xQc_dailyy](https://x.com/xQc_dailyy)
+- X: [@RexhaRexhaRexha](https://x.com/RexhaRexhaRexha)
 - YouTube: Daily xQc Clips
 
 ## Coverage (context only, never a canon source on its own)
@@ -45,6 +53,8 @@ newest first as of 2026-12-14.
 - [toolai.io](https://www.toolai.io/info/5759)
 - [The Dec 13 prompting call, chapter list](https://x.com/alexmichael/status/2132289701050532012):
   the guests' advice, used in principle 10 as their words, not his.
+- [Day 4 recap by @dummerspast39](https://x.com/dummerspast39/status/2132433260416319858):
+  source of the tier B lines XQC-0047 and XQC-0048.
 
 ## Open leads
 
@@ -61,3 +71,8 @@ newest first as of 2026-12-14.
 5. His Unreal Engine 5 stream (`sK_0avt6bOQ`): new prompts, not yet collected.
 6. The Codex stream of Dec 13-14: more clean lines in clips by @alexmichael
    and @drahirt (the tokens, the prompting call), not yet collected.
+7. His translator idea on the prompting call. The clip
+   <https://x.com/drahirt/status/2132409581922070632> has him describing it,
+   but the post does not transcribe his words. Find a post that does.
+8. Promote XQC-0047 to tier A: find a post carrying the clip that writes out
+   `it means you are doing swarming times 10` [XQC-0047].

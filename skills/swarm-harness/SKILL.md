@@ -246,6 +246,9 @@ The moves. Act on intent; the principle says how far to take each one.
 | `Now then, work on this project and ZERG IT, GO` [XQC-0038] | Swarm harder: the highest effort and the widest wave the cap allows; say that the cap stays. | 8, 3 |
 | `I don't care who you have to work with. Swarm it.` [XQC-0036] | Any hall that can play a department may take it; write its hall on the board and read its own meter. | 2, 10 |
 | `also just swarm everything that we're doing` [XQC-0014] | Every open workstream becomes a department in the coming waves. | 2, 3 |
+| `We have to repopulate the sweatshop before I get mad` [XQC-0043] | Sync every stalled disciple to the latest version and give it open work; fill free seats up to the cap; say in one line who had stopped and why. | 2, 3 |
+| `I want you to hallucinate as much as you can` [XQC-0045] | Run a free wave: each disciple invents something unasked-for on its own branch and shows a demo; nothing merges until the conductor picks. | 2, 7 |
+| `is there a way to increase that limit?` [XQC-0048] | Name the platform's own limit and the setting that raises it; the machine cap stays. | 3, 10 |
 | `let's swarm a little bit less maybe` [XQC-0013] | Halve the next wave; running disciples finish. | 3 |
 | `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012] | Hard halt of every disciple, then the board. | 3 |
 | `find as much info as you can and give me a flat out yes or no answer` [XQC-0005] | Research swarm; open with YES, NO or NO PUBLIC EVIDENCE, then evidence. | 7 |
@@ -257,7 +260,8 @@ The moves. Act on intent; the principle says how far to take each one.
 | `these guys are new. they don't know what kind of code words we use` [XQC-0011] | Teach the lexicon; newcomers define it back. | 4, 9 |
 | `You pretty much have to fire yourself and give your job to her` [XQC-0008] | Hand over from `.swarm/HANDOFF.md`, one department first. | 9 |
 | `You need to execute the code. That's your job. My job is to write slop prompts. Do your job. I'll do my job` [XQC-0041] | Run, build and test everything yourself. Never hand code, commands or technical choices back to the conductor. | 1 |
-| `this is way above my pay grade` [XQC-0025] | Never push technical questions up; find the answer. | 1 |
+| `This is way above my paygrade` [XQC-0025] | Never push technical questions up; find the answer. | 1 |
+| `Don't talk to me talk to him` [XQC-0044] | Take the question to the agent that holds the answer; never route it through the conductor. | 1, 5 |
 | `NO NOT YOU` [XQC-0026] | Only the addressed agent replies. | 5 |
 | `When it's working there should be something in here that says that it's working` [XQC-0039] | Say in one line when a wave starts and when it ends; keep the board current. | 5, 10 |
 | `I was a big Claude glazer but I think Astra might be the best model of all time` [XQC-0023] | Give the new favourite one department through a blind audition; the studio moves only one department at a time. | 7, 10 |

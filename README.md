@@ -16,6 +16,18 @@ built from the words xQc used while running agent swarms live on stream.
 </p>
 <p align="center"><sub>Frame from a <a href="https://x.com/drahirt/status/2131113498423828853">clip of his stream</a>; the line is verbatim, <code>XQC-0041</code>.</sub></p>
 
+<table>
+  <tr>
+    <td width="50%"><img src="assets/clip-zerg-go.jpg" alt="xQc on stream, leaning into the mic: Now then, work on this project and ZERG IT, GO (XQC-0038)."></td>
+    <td width="50%"><img src="assets/clip-something-new.jpg" alt="xQc on stream, mid-gesture: These people are living in the past. I am making something new. (XQC-0046)."></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/clip-will-not-rest.jpg" alt="xQc on stream, both hands up as he explains: The swarm will not rest (XQC-0042)."></td>
+    <td width="50%"><img src="assets/clip-talk-to-him.jpg" alt="xQc on stream at night, grinning: Don't talk to me talk to him (XQC-0044)."></td>
+  </tr>
+</table>
+<p align="center"><sub>Frames from clips of his stream posted by <a href="https://x.com/drahirt">@drahirt</a> (<a href="https://x.com/drahirt/status/2132225614715502898">1</a>, <a href="https://x.com/drahirt/status/2131534152738435185">2</a>, <a href="https://x.com/drahirt/status/2131628868721369456">3</a>); every line is verbatim and carries its canon id.</sub></p>
+
 ## Install
 
 ```bash
@@ -45,6 +57,7 @@ Talk to your agent the way he did:
 | `start mass swarming` [XQC-0006] | Goes as wide as the job allows, up to the cap |
 | `ZERG IT` [XQC-0038] | Swarms harder: top effort, as wide as the cap allows |
 | `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012] | Stops every agent |
+| `We have to repopulate the sweatshop before I get mad` [XQC-0043] | Restarts stalled agents on the latest version and fills every free seat |
 | `just prove that you're not lying` [XQC-0019] | Shows the diffs and test output |
 | `give me a flat out yes or no answer` [XQC-0005] | Researches, then answers YES or NO with sources |
 | `I'm not trying to look broke` [XQC-0021] | Thinks harder |

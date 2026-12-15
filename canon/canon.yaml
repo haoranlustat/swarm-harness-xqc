@@ -118,6 +118,8 @@ entries:
     sources:
       - url: https://x.com/0xAIlabs/status/2131821120638632287
         kind: clip
+      - url: https://x.com/drahirt/status/2131534152738435185
+        kind: clip
 
   - id: XQC-0008
     tier: A
@@ -345,16 +347,22 @@ entries:
         kind: recap
 
   - id: XQC-0025
-    tier: B
-    text: "this is way above my pay grade"
+    tier: A
+    text: "This is way above my paygrade"
     medium: stream-voice
     addressed_to: Astra
-    posted_utc: "2026-12-12T11:49:28Z"
+    posted_utc: "2026-12-12T05:55:00Z"
     context: Astra, newly promoted to run the whole project, asked him to walk her through what Claude does on a typical day. He told her to ask Claude.
     tags: [escalate]
     sources:
+      - url: https://x.com/drahirt/status/2131628868721369456
+        kind: clip
       - url: https://x.com/dummerspast39/status/2131718074302640347
         kind: recap
+    variants:
+      - text: "this is way above my pay grade"
+        source: https://x.com/dummerspast39/status/2131718074302640347
+    notes: Promoted from tier B on 2026-12-15, when a post carrying the clip was found. The text follows that post; the recap's transcription is kept as a variant.
 
   - id: XQC-0026
     tier: B
@@ -508,6 +516,9 @@ entries:
     sources:
       - url: https://x.com/drahirt/status/2132225614715502898
         kind: clip
+    variants:
+      - text: "When I say ZERG it, you 10X the efforts!"
+        source: https://x.com/RexhaRexhaRexha/status/2132223863606124653
 
   - id: XQC-0038
     tier: A
@@ -563,3 +574,94 @@ entries:
       - text: "You need to execute the code. That's your job. My job is to write slop prompts. Do your job."
         source: https://x.com/Jarrad_sol/status/2131692063611896107
     notes: Promoted from U-0008. The post's caption names no speaker; the clip does. The caption sets the line in caps without apostrophes; the verse keeps its words and writes them in sentence case (DOCTRINE, article 2), as his prompt box in the clip shows the first four sentences (second variant). The clip ends before the box shows the fifth, which is in the caption and the audio. The prompt opens with lines phrased with profanity, which the clean edition leaves out.
+
+  # ---------------------------------------------------------------- added 2026-12-15
+  # Clip posts from Dec 11-14 found on the first scheduled run, and the
+  # moment he coined ZERG IT.
+
+  - id: XQC-0042
+    tier: A
+    text: "The swarm will not rest"
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-11T23:38:38Z"
+    context: Laying out Project Hive Mind, five or ten games cooked at once with check-ins at each studio. Same moment as XQC-0007.
+    tags: [swarm, budget]
+    sources:
+      - url: https://x.com/drahirt/status/2131534152738435185
+        kind: clip
+
+  - id: XQC-0043
+    tier: A
+    text: "We have to repopulate the sweatshop before I get mad"
+    excerpt: true
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T03:13:41Z"
+    context: Some agents were working on an old version of the game. He asked for a checkpoint that brings everyone up to date, then for every free slot to be filled with agents again.
+    tags: [restart, swarm]
+    sources:
+      - url: https://x.com/alexmichael/status/2131588269578018903
+        kind: clip
+    notes: Excerpt. The post goes on to the Git order of XQC-0018, phrased with profanity; no part of it is stitched on here. Close to U-0001 in meaning, but in other words, so U-0001 stays in the waiting room.
+
+  - id: XQC-0044
+    tier: A
+    text: "Don't talk to me talk to him"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-12T05:55:00Z"
+    context: Astra, in voice mode, asked how Claude ran the project. He sent her to Claude. Same moment as XQC-0025.
+    tags: [escalate, handoff, routing]
+    sources:
+      - url: https://x.com/drahirt/status/2131628868721369456
+        kind: clip
+
+  - id: XQC-0045
+    tier: A
+    text: "I want you to hallucinate as much as you can… after that you're fired anyway"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-14T05:58:47Z"
+    context: About to scrap a game, he told the agent in the Codex app to put 20 agents on new mechanics and events nobody had asked for.
+    tags: [swarm, pivot]
+    sources:
+      - url: https://x.com/alexmichael/status/2132354593938088431
+        kind: clip
+
+  - id: XQC-0046
+    tier: A
+    text: "These people are living in the past. I am making something new."
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-13T21:19:18Z"
+    context: Introducing his new code word to the agent in the Codex app, right before XQC-0037. Swarm, he said first, is a buzzword.
+    tags: [lexicon, platform]
+    sources:
+      - url: https://x.com/RexhaRexhaRexha/status/2132223863606124653
+        kind: clip
+
+  - id: XQC-0047
+    tier: B
+    text: "it means you are doing swarming times 10"
+    medium: stream-voice
+    addressed_to: Astra
+    posted_utc: "2026-12-14T11:11:22Z"
+    context: His definition of the new code word, between XQC-0046 and XQC-0037.
+    tags: [lexicon, max-width]
+    sources:
+      - url: https://x.com/dummerspast39/status/2132433260416319858
+        kind: recap
+    notes: The words can be heard in the clips carried by the XQC-0046 and XQC-0037 posts, but neither post transcribes them, so the verse stays at tier B until one does.
+
+  - id: XQC-0048
+    tier: B
+    text: "is there a way to increase that limit?"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-14T11:11:22Z"
+    context: Starting his Unreal Engine 5 game in the Codex app, after chat pointed out that the default limit is five subagents.
+    tags: [resources, platform]
+    sources:
+      - url: https://x.com/dummerspast39/status/2132433260416319858
+        kind: recap

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - stream card (3:4)</title>
+<link rel="stylesheet" href="stream.css">
+<style>
+  .canvas { position: relative; width: 1080px; height: 1440px; background: var(--bg); overflow: hidden; }
+  .photo { position: absolute; left: 0; top: 0; width: 1080px; height: 790px; object-fit: cover;
+           filter: saturate(0.86) contrast(1.06) brightness(var(--lift, 0.97)); }
+  .fade { position: absolute; left: 0; top: 0; width: 1080px; height: 792px;
+          background: linear-gradient(to bottom, rgba(14,15,17,0) 52%, rgba(14,15,17,0.6) 78%, rgba(14,15,17,0.94) 94%, var(--bg) 100%),
+                      radial-gradient(110% 80% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.32) 100%); }
+  .text { position: absolute; left: 72px; right: 64px; top: 720px; bottom: 150px; display: flex; flex-direction: column; justify-content: center; }
+  .who { display: flex; align-items: center; gap: 14px; font: 500 20px/1 var(--mono); color: var(--muted); letter-spacing: 0.02em; margin-bottom: 30px; }
+  .who .live { height: 30px; font-size: 17px; padding: 0 11px; }
+  .subs { font: 650 60px/1.2 var(--ui); color: var(--text); letter-spacing: -0.012em; }
+  .subs .punch { font: 800 italic 140px/0.95 var(--cond); color: var(--amber); text-transform: uppercase; letter-spacing: 0.005em; margin: 8px 0 4px; }
+  .foot { position: absolute; left: 72px; right: 64px; bottom: 64px; display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--line);
+          font: 500 18px/1 var(--mono); color: var(--dim); letter-spacing: 0.06em; }
+  .foot .id { font: inherit; color: inherit; margin: 0; letter-spacing: inherit; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <img class="photo" alt="">
+  <div class="fade"></div>
+  <div class="text">
+    <div class="who"><span class="live">LIVE</span><span class="when"></span></div>
+    <div class="subs"></div>
+  </div>
+  <div class="foot"><span class="id"></span><span class="clip"></span></div>
+</div>
+<script>
+// One card per verse. Lines join with single spaces into the verse text,
+// exactly; the line marked with "*" is the punchline.
+const CARDS = {
+  "zerg-go": {
+    id: "XQC-0038", photo: "photos/zerg-go.jpg", when: "xQc, on stream, Dec 13", clip: "clip: @drahirt",
+    lines: ["Now then, work on this", "project and", "*ZERG IT, GO"],
+  },
+  "something-new": {
+    id: "XQC-0046", photo: "photos/something-new.jpg", when: "xQc, on stream, Dec 13", clip: "clip: @drahirt",
+    lines: ["These people are", "living in the past.", "I am making", "*something new."],
+  },
+  "will-not-rest": {
+    id: "XQC-0042", photo: "photos/will-not-rest.jpg", when: "xQc, on stream, Dec 11", clip: "clip: @drahirt",
+    lines: ["The swarm", "*will not rest"],
+  },
+  "talk-to-him": {
+    id: "XQC-0044", photo: "photos/talk-to-him.jpg", when: "xQc, on stream, Dec 12", clip: "clip: @drahirt", lift: 1.12,
+    lines: ["Don't talk to me", "*talk to him"],
+  },
+};
+const key = new URLSearchParams(location.search).get("c");
+const card = CARDS[key];
+if (!card) {
+  window.renderDone = "unknown card: " + key;
+} else {
+  const img = document.querySelector(".photo");
+  img.src = card.photo;
+  if (card.lift) img.style.setProperty("--lift", card.lift);
+  document.querySelector(".when").textContent = card.when;
+  document.querySelector(".id").textContent = card.id;
+  document.querySelector(".clip").textContent = card.clip;
+  const subs = document.querySelector(".subs");
+  subs.dataset.id = card.id;
+  for (const line of card.lines) {
+    const div = document.createElement("div");
+    if (line.startsWith("*")) { div.className = "punch"; div.textContent = line.slice(1); }
+    else div.textContent = line;
+    subs.appendChild(div);
+  }
+  img.decode().then(() => { window.renderDone = "ok"; }, () => { window.renderDone = "photo failed: " + card.photo; });
+}
+</script>
+</body>
+</html>

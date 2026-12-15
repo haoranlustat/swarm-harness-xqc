@@ -13,6 +13,7 @@ Agent output in the terminals is illustrative.
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
 | `slop-wide.html` | `../slop-wide.jpg` | His line `My job is to write slop prompts.` [XQC-0041] next to a frame from his stream |
 | `slop-tall.html` | `../slop-tall.jpg` | The same card at 3:4, for social posts |
+| `clip.html?c=<card>` | `../clip-<card>.jpg` | Stream cards at 3:4: a frame from a clip and his line from it. The cards and their lines are listed in the page. |
 
 Shared code: `stream.css` (colours, type, panes, captions) and `stream.js`
 (terminal panes and captions).
@@ -26,7 +27,12 @@ Rules for the pages:
 - No likeness of any real person, with one exception: a frame of him from
   a public clip of his stream, credited. `slop-photo.jpg` is a frame from
   the "AND SWARM IT" clip (https://x.com/drahirt/status/2131113498423828853),
-  cropped above the platform logo.
+  cropped above the platform logo. The stream cards use frames from clips
+  posted by @drahirt, each cropped above the platform logo:
+  `photos/zerg-go.jpg` and `photos/something-new.jpg` from
+  https://x.com/drahirt/status/2132225614715502898, `photos/will-not-rest.jpg`
+  from https://x.com/drahirt/status/2131534152738435185 and
+  `photos/talk-to-him.jpg` from https://x.com/drahirt/status/2131628868721369456.
 
 Earlier editions are in the history: the printed score at commit `ea0f3fa`,
 and a busier stream edition with a chat column at `06355af`.

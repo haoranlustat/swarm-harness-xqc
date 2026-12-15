@@ -14,6 +14,18 @@ runtime verification), followed by about thirty game-design terms to give
 the swarm (coyote time, input buffering, pity timer, diegetic UI and so on).
 Read the original; it is not reproduced here.
 
+## Lauren Tan (@poteto), the prompt translator - 2026-12-13
+
+<https://x.com/drahirt/status/2132409581922070632>
+
+On the prompting call during his Codex stream, he had the idea of a
+translator that would turn his rough prompts into the words a game developer
+would use. She answered with a prompt she already had: talk for five
+minutes about what you want to build, and it rewrites the prompt in a game
+developer's terms while keeping the idea intact. Her words and her prompt,
+not his. His side of the exchange is in the clip, but no post transcribes it
+yet (see the open leads in `sources/SOURCES.md`).
+
 ## Fan skill repos
 
 All of these write prompts in his voice. Where they quote him, the quote is
@@ -31,6 +43,9 @@ only as good as the source they cite. Listed as of 2026-12-14.
 | [Dewie3/xqc-swarm-mode](https://github.com/Dewie3/xqc-swarm-mode) | Swarm mode skill for Codex and Claude Code. |
 | [9a9a9a9a9a/xqcify](https://github.com/9a9a9a9a9a/xqcify) | Rewrites any prompt into his voice-dictated style. |
 | [xqc.academy](https://xqc.academy/) | Fan learning site; its banner says lesson text is written in his style. |
+| [VedSoni-dev/XQCtranslator](https://github.com/VedSoni-dev/XQCtranslator) | An open version of the translator idea from the prompting call (added 2026-12-15). |
+| [4ur3l/prompting-playbook](https://github.com/4ur3l/prompting-playbook) | Notes from the prompting call, as tips and reusable prompts (added 2026-12-15). |
+| [mingleiw/rage-pstack](https://github.com/mingleiw/rage-pstack) | A fork of @poteto's skill pack with a rageprompt skill (added 2026-12-15). |
 
 ## Want something added here?
 

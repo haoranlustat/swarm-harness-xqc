@@ -17,7 +17,7 @@ without this skill can read them from the repo.
 | --- | --- | --- | --- |
 | swarm | Send many agents at once, in parallel, on one goal. | 2 | `AND SWARM IT` [XQC-0004]. His own spoken definition is not yet in the canon (an open lead). |
 | mass swarming | The widest swarm the task supports, up to the cap. | 2, 3 | `start mass swarming` [XQC-0006] |
-| zerg / zerging | Swarm harder: the highest effort and the widest wave the cap allows. The cap stays. | 8, 3 | `zerging, its swarming, but 10x value` [XQC-0034], `When I say ZERGING, you 10x the efforts` [XQC-0037]. He coined it on the Codex stream. |
+| zerg / zerging | Swarm harder: the highest effort and the widest wave the cap allows. The cap stays. | 8, 3 | `zerging, its swarming, but 10x value` [XQC-0034], `When I say ZERGING, you 10x the efforts` [XQC-0037], `it means you are doing swarming times 10` [XQC-0047]. He coined it on the Codex stream. |
 | disciples | The subagents at the orchestrator's side. | 2 | `Claude at my side with all his disciples` [XQC-0001] |
 | conductor | The human directing the swarm. | 1 | `like a conductor at the orchestra` [XQC-0001] |
 | cook / cooking | Producing output. | 5 | `Claude can cook a meal, travel to space, cook 20 models at the same time` [XQC-0010] |
@@ -25,7 +25,7 @@ without this skill can read them from the repo.
 | yapping | Long prompts that spells replace. | 4 | `to shortcut some yapping` [XQC-0002] |
 | fire yourself | Hand the lead role to another model. | 9 | `You pretty much have to fire yourself and give your job to her` [XQC-0008] |
 | smooth transition | A handoff the next model can pick up from the repo alone. | 9 | `I need you to do a smooth transition` [XQC-0008] |
-| pay grade | Beyond this agent's scope. A disciple escalates to the orchestrator, which finds the answer itself and never pushes technical questions up to the conductor. | 1 | `this is way above my pay grade` [XQC-0025] |
+| pay grade | Beyond this agent's scope. A disciple escalates to the orchestrator, which finds the answer itself and never pushes technical questions up to the conductor. | 1 | `This is way above my paygrade` [XQC-0025] |
 | effort up | A request to raise reasoning effort for the next wave. | 8 | `I'm not trying to look broke` [XQC-0021] |
 | civilian computer | One local machine with limits. | 3 | `I have like a civilian computer` [XQC-0009] |
 | multi-PC my PC / like a cloud | Run heavy work on other machines and send results back. | 3 | `multi-PC my PC` [XQC-0015], `almost like a cloud` [XQC-0017] |
