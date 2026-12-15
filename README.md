@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero.png" alt="A frame from a live stream: a grid of coding-agent terminals with the live caption SWARM IT, and a title bar reading Swarm Harness, inspired by xQc: an agent skill for running a swarm of coding agents, for Claude Code, Codex, Antigravity and Grok Build." width="100%">
+  <img src="assets/hero.gif" alt="A live stream: the caption SWARM IT appears, the lead agent hands out departments and a grid of coding-agent terminals starts working; and a title bar reading Swarm Harness, inspired by xQc: an agent skill for running a swarm of coding agents, for Claude Code, Codex, Antigravity and Grok Build." width="100%">
 </p>
 <p align="center"><sub>Repo is created by Claude Code's Swarm, aka, ultracode!</sub></p>
 

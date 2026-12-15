@@ -7,12 +7,13 @@ Agent output in the terminals is illustrative.
 
 | Page | Output | What it shows |
 | --- | --- | --- |
-| `hero.html` | `../hero.png` | The swarm on stream, his caption, the title bar |
+| `hero.html` | `../hero.png`, `../hero.gif` | The swarm on stream, his caption, the title bar. `gif.cjs` records the animated version from the page's timeline. |
 | `principles.html` | `../principles.png` | The ten rules as one stream panel, each with what he said |
 | `failure-to-rule.html` | `../failure-to-rule.png` | Four clips from the streams and the rule each became |
 | `cover.html` | `../cover.png` | A 3:4 cover for social posts |
 | `slop-wide.html` | `../slop-wide.jpg` | His line `My job is to write slop prompts.` [XQC-0041] next to a frame from his stream |
 | `slop-tall.html` | `../slop-tall.jpg` | The same card at 3:4, for social posts |
+| `social.html` | `../social.jpg` | The repo's link preview (Settings, Social preview) |
 | `clip.html?c=<card>` | `../clip-<card>.jpg` | Stream cards at 3:4: a frame from a clip and his line from it. The cards and their lines are listed in the page. |
 
 Shared code: `stream.css` (colours, type, panes, captions) and `stream.js`
@@ -45,6 +46,7 @@ npm install
 npx playwright install chromium   # if no Chromium is installed yet
 node render.cjs                   # writes ../*.png at 2x
 python3 quantize.py ../*.png      # needs Pillow; the .jpg cards need no quantizing
+node gif.cjs                      # writes ../hero.gif (needs ffmpeg)
 ```
 
 `node render.cjs --scale 1 --out preview hero` renders one page at 1x for a

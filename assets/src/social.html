@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - social preview (2:1)</title>
+<link rel="stylesheet" href="stream.css">
+<style>
+  .canvas { position: relative; width: 1280px; height: 640px; background: var(--bg); overflow: hidden; }
+  .photo { position: absolute; left: 0; top: 0; width: 640px; height: 640px; object-fit: cover; object-position: 72% 0;
+           filter: saturate(0.86) contrast(1.06) brightness(0.97); }
+  .fade { position: absolute; left: 0; top: 0; width: 650px; height: 640px;
+          background: linear-gradient(to right, rgba(14,15,17,0) 70%, rgba(14,15,17,0.85) 92%, var(--bg) 100%),
+                      radial-gradient(120% 90% at 40% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.35) 100%); }
+  .text { position: absolute; left: 660px; right: 56px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+  .who { display: flex; align-items: center; gap: 12px; font: 500 15px/1 var(--mono); color: var(--muted); letter-spacing: 0.02em; }
+  .who .live { height: 24px; font-size: 13px; }
+  .said { display: flex; align-items: flex-start; gap: 12px; margin: 14px 0 26px; }
+  .said .punch { font: 800 italic 128px/0.92 var(--cond); color: var(--amber); letter-spacing: 0.005em; }
+  .said .vid { margin-top: 12px; font: 500 14px/1 var(--mono); color: var(--dim); letter-spacing: 0.06em; }
+  .name { font: 800 48px/1 var(--ui); color: var(--text); letter-spacing: -0.02em; white-space: nowrap; }
+  .name .by { font: 500 18px/1 var(--mono); color: var(--muted); letter-spacing: 0; margin-left: 12px; vertical-align: 6px; }
+  .what { margin-top: 16px; font: 550 27px/1.3 var(--ui); color: var(--text-2); letter-spacing: -0.01em; }
+  .plat { margin-top: 18px; font: 600 17px/1 var(--mono); color: var(--amber); letter-spacing: 0.04em; }
+  .url { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); font: 500 15px/1 var(--mono); color: var(--dim); letter-spacing: 0.04em; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <img class="photo" src="slop-photo.jpg" alt="">
+  <div class="fade"></div>
+  <div class="text">
+    <div class="who"><span class="live">LIVE</span>xQc, on stream</div>
+    <div class="said"><span class="punch">SWARM IT</span><span class="vid">XQC-0004</span></div>
+    <div class="name">Swarm Harness<span class="by">inspired by xQc</span></div>
+    <div class="what">One prompt, a swarm of coding agents working in parallel.</div>
+    <div class="plat">Claude Code &middot; Codex &middot; Antigravity &middot; Grok Build</div>
+    <div class="url">github.com/haoranlustat/swarm-harness-xqc</div>
+  </div>
+</div>
+<script>window.renderDone = document.fonts.ready.then(() => "ok");</script>
+</body>
+</html>

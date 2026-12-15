@@ -39,8 +39,36 @@
     { who: "agent 03", dept: "graphics" }, { who: "agent 04", dept: "gameplay" }, { who: "agent 05", dept: "loot" },
     { who: "agent 06", dept: "qa" }, { who: "agent 07", dept: "ui" }, { who: "agent 08", dept: "npc" },
   ];
-  document.getElementById("grid").innerHTML = panes.map(S.pane).join("");
-  document.getElementById("cap").innerHTML = S.cc("SWARM IT", "XQC-0004");
+  // Timeline for hero.gif: the caption lands, the lead hands out the
+  // departments, then each agent starts and works. setT(END) is the still.
+  const END = 8.4;
+  const rand = S.rng(4);
+  const lines = (p) => S.LOG[p.log || p.dept];
+  const leadAt = (j) => 1.0 + 0.24 * j;
+  const starts = panes.map((p, i) => (i === 0 ? 0.9 : i <= 6 ? leadAt(i) + 0.08 : [3.1, 3.35][i - 7]));
+  const times = panes.map((p, i) => {
+    if (i === 0) return lines(p).map((_, j) => leadAt(j));
+    const n = lines(p).length, gaps = Array.from({ length: n }, () => 0.5 + rand());
+    const span = END - 0.5 - (starts[i] + 0.25), sum = gaps.reduce((a, b) => a + b, 0);
+    let acc = 0;
+    return gaps.map((g) => { const at = starts[i] + 0.25 + (acc / sum) * span; acc += g; return at; });
+  });
+  const SPIN = ["✻", "✢", "✳", "✶", "✻", "✽"];
+  window.setT = (t) => {
+    document.getElementById("grid").innerHTML = panes.map((p, i) => {
+      if (t < starts[i]) return S.pane({ ...p, st: "wait", lines: [] });
+      const shown = lines(p).filter((_, j) => times[i][j] <= t);
+      const last = shown.length - 1;
+      if (t < END && last >= 0 && shown[last].includes("✻")) shown[last] = shown[last].replace("✻", SPIN[Math.floor(t * 8) % SPIN.length]);
+      return S.pane({ ...p, lines: shown });
+    }).join("");
+    const cap = document.getElementById("cap");
+    cap.innerHTML = t < 0.3 ? "" : S.cc(t < 0.65 ? "SWARM" : "SWARM IT", "XQC-0004");
+    const pop = Math.min(1, Math.max(0, (t - 0.3) / 0.15));
+    cap.style.transform = t >= END ? "" : `scale(${0.92 + 0.08 * pop})`;
+  };
+  window.END = END;
+  setT(END);
   window.renderDone = document.fonts.ready.then(() => "ok");
 </script>
 </body>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-15 - Animated hero and link preview
+
+- The README opens with `assets/hero.gif`: the caption `SWARM IT` [XQC-0004]
+  lands, the lead hands out departments, and the agents start working. It is
+  recorded from a timeline in `assets/src/hero.html` by `assets/src/gif.cjs`;
+  its last frame is the still `hero.png`, unchanged.
+- `assets/social.jpg`, a 2:1 link preview for the repo, built from
+  `assets/src/social.html`.
+
 ## 2026-12-15 - Canon update: ZERG IT, the sweatshop, and stream cards
 
 Run by hand after the scheduled run of 2026-12-15 could not push. Its
