@@ -91,5 +91,4 @@ added every two days; to add one yourself, see
 ## License
 
 MIT for everything written here. Quotes belong to xQc, clips to their
-creators. Fan-made and unofficial: not affiliated with xQc, Anthropic or
-OpenAI.
+creators.
