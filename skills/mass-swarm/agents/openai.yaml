@@ -1,0 +1,5 @@
+interface:
+  display_name: "Mass Swarm"
+  short_description: "Open every department the task splits into"
+policy:
+  allow_implicit_invocation: false

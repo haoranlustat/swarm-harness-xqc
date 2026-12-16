@@ -19,6 +19,16 @@ read your platform's page in `references/platforms/` (step 0). Read a principle'
 section in `references/principles.md` (story, practice, anti-patterns) when
 its step is in doubt.
 
+## The pack
+
+This skill runs the whole loop. Around it, the pack has one small skill per
+move, named after what he said (`/swarm-it`, `/zerg-it`, `/pause-it`,
+`/prove-it`, `/talk-to-him` and the rest), which run only when the conductor
+types them, and one skill per principle (`principle-the-baton` to
+`principle-one-score-many-halls`). When the conductor types a move, follow
+that skill; when they say it in plain words, the phrase table below maps it.
+Either way it is the same move, played by this loop.
+
 ## Ground rules
 
 - **Only the canon speaks for xQc.** Quote him only with exact text from

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Yes or No"
+  short_description: "Research, then a one-word verdict"
+policy:
+  allow_implicit_invocation: false

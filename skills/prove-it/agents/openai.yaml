@@ -1,0 +1,5 @@
+interface:
+  display_name: "Prove It"
+  short_description: "Show the raw evidence for every claim"
+policy:
+  allow_implicit_invocation: false

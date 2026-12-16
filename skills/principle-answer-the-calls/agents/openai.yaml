@@ -1,0 +1,3 @@
+interface:
+  display_name: "Principle 5: Answer the Calls"
+  short_description: "Cook in the background, listen in the foreground"

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm Harness - plugin icon</title>
+<link rel="stylesheet" href="stream.css">
+<style>
+  .canvas { position: relative; width: 512px; height: 512px; background: var(--bg); overflow: hidden; }
+  .grid { position: absolute; inset: 40px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 12px; }
+  .cell { border-radius: 10px; background: #17181b; border: 2px solid #2a2d33; }
+  .cell.on { border-color: var(--green); }
+  .word { position: absolute; left: 0; right: 0; top: 150px; text-align: center; font: 800 italic 168px/0.9 var(--cond); color: var(--amber);
+          letter-spacing: 0.005em; text-shadow: 0 6px 0 #0e0f11, 0 -6px 0 #0e0f11, 6px 0 0 #0e0f11, -6px 0 0 #0e0f11; }
+  .dot { position: absolute; right: 52px; top: 52px; width: 26px; height: 26px; border-radius: 50%; background: var(--live); }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid">
+    <div class="cell on"></div><div class="cell on"></div><div class="cell"></div>
+    <div class="cell on"></div><div class="cell on"></div><div class="cell on"></div>
+    <div class="cell"></div><div class="cell on"></div><div class="cell on"></div>
+  </div>
+  <div class="word">SWARM<br>IT</div>
+  <div class="dot"></div>
+</div>
+<script>window.renderDone = document.fonts.ready.then(() => "ok");</script>
+</body>
+</html>

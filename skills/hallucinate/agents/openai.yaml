@@ -1,0 +1,5 @@
+interface:
+  display_name: "Hallucinate"
+  short_description: "A free wave of ideas nobody asked for"
+policy:
+  allow_implicit_invocation: false

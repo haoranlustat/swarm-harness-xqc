@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm It"
+  short_description: "Run the task as one wave of parallel agents"
+policy:
+  allow_implicit_invocation: false

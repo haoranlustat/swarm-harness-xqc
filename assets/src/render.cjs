@@ -8,7 +8,7 @@ const fs = require("fs");
 const { chromium } = require("playwright");
 
 const CLIPS = ["clip-zerg-go", "clip-something-new", "clip-will-not-rest", "clip-talk-to-him"];
-const PAGES = ["hero", "principles", "failure-to-rule", "cover", "slop-wide", "slop-tall", "social", ...CLIPS];
+const PAGES = ["hero", "principles", "failure-to-rule", "cover", "slop-wide", "slop-tall", "social", "icon", ...CLIPS];
 const PHOTO_PAGES = new Set(["slop-wide", "slop-tall", "social", ...CLIPS]);
 
 (async () => {

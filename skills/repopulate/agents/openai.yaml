@@ -1,0 +1,5 @@
+interface:
+  display_name: "Repopulate"
+  short_description: "Restart stalled agents and fill every seat"
+policy:
+  allow_implicit_invocation: false

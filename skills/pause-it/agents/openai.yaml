@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pause It"
+  short_description: "Stop every agent now"
+policy:
+  allow_implicit_invocation: false

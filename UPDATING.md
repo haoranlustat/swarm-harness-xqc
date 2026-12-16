@@ -24,7 +24,9 @@ new verses with sources, promotions, and nothing else.
    source, move or upgrade it and note the move.
 7. **Build.** `python scripts/build_canon.py`. It must print `ok`.
 8. **Skill.** If a new verse maps to a new swarm behaviour, add a row to
-   `skills/swarm-harness/SKILL.md`. Quote it as `` `text` [XQC-00NN] ``.
+   `skills/swarm-harness/SKILL.md`. Quote it as `` `text` [XQC-00NN] ``. If
+   it is a move the conductor would type as a command, it can also become a
+   small skill of its own (see `CONTRIBUTING.md`).
 9. **Platforms.** Agents change fast. Open the sources listed at the foot of
    each page in `skills/swarm-harness/references/platforms/` and fix any
    folder, command or limit that moved; update its "checked" date. If a

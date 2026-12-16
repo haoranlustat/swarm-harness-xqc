@@ -1,19 +1,34 @@
 # Agents
 
-This repo ships one skill: `skills/swarm-harness/SKILL.md`. It works in
-Claude Code, Codex, Antigravity, Grok Build and other coding agents; each
-one has its own page in `skills/swarm-harness/references/platforms/`, and
-`scripts/install.sh` puts the skill where each agent looks for it.
+This repo is a pack of agent skills in `skills/`, one folder each:
 
-If your agent does not load skills, read `SKILL.md`, then your platform's
-page, when the user asks for a swarm ("swarm it", "start mass swarming",
-"PAUSE IT", and the other phrases listed there), and follow them. Before
-the first wave, read the ten checks in `SKILL.md`; read a principle's full
-section in `references/principles.md` (The Conductor's Method) when its step
-is in doubt.
+- `swarm-harness/`: the main skill. It runs the whole loop (The Conductor's
+  Method) and holds the references: one page per platform in
+  `references/platforms/`, the full principles, the lexicon, the protocol
+  and a copy of the canon.
+- One small skill per move, named after what xQc said (`swarm-it`,
+  `zerg-it`, `pause-it`, `prove-it`, ...). They run only when the user types
+  them (`disable-model-invocation: true`, and
+  `policy.allow_implicit_invocation: false` in `agents/openai.yaml` for
+  Codex). Each opens with his line, quoted with its canon id.
+- `swarm-help/`: which skill fits.
+- `principle-*/`: one skill per principle, generated from
+  `swarm-harness/references/principles.md`. Edit that file, never these.
+
+It works in Claude Code (also as a plugin, `.claude-plugin/`), Codex,
+Antigravity, Grok Build and other agents; `scripts/install.sh` puts the
+skills where each agent looks for them.
+
+If your agent does not load skills, read `skills/swarm-harness/SKILL.md`,
+then your platform's page, when the user asks for a swarm ("swarm it",
+"zerg it", "PAUSE IT", and the other phrases listed there), and follow them.
+
+`python scripts/build_canon.py` validates everything and regenerates the
+canon pages, the principle skills and the skill tables in `README.md` and
+`skills/swarm-help/SKILL.md`. CI runs it with `--check`. A new move needs a
+folder in `skills/` and an entry in `COMMANDS` in `scripts/pack.py`.
 
 Illustrations for the README live in `assets/`, with their sources in
-`assets/src/`; they are not part of the skill.
+`assets/src/`; they are not part of the skills.
 
-When editing the canon, follow `DOCTRINE.md` and `UPDATING.md`, then run
-`python scripts/build_canon.py`.
+When editing the canon, follow `DOCTRINE.md` and `UPDATING.md`.

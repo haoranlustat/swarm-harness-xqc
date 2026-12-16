@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm Ledger"
+  short_description: "Spend against what was finished"
+policy:
+  allow_implicit_invocation: false

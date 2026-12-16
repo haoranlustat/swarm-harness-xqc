@@ -1,0 +1,5 @@
+interface:
+  display_name: "Blind Test"
+  short_description: "Judge competing versions with names hidden"
+policy:
+  allow_implicit_invocation: false

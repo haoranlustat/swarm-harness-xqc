@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-16 - A pack of skills
+
+Laid out like other popular skill packs: one main skill, small skills you
+type, and one skill per principle.
+
+- `swarm-harness` still runs the whole loop. Around it, fifteen moves named
+  after what he said, each a small skill that runs when you type it:
+  `/swarm-it`, `/mass-swarm`, `/zerg-it`, `/swarm-less`, `/pause-it`,
+  `/repopulate`, `/hallucinate`, `/prove-it`, `/yes-or-no`, `/blind-test`,
+  `/do-your-job`, `/talk-to-him`, `/make-spell`, `/swarm-ledger`,
+  `/smooth-transition`. And `/swarm-help` for which one fits.
+- Ten principle skills, `principle-the-baton` to
+  `principle-one-score-many-halls`, generated from `principles.md`.
+- A Claude Code plugin: `/plugin marketplace add haoranlustat/swarm-harness-xqc`,
+  then `/plugin install swarm-harness@swarm-harness-xqc`.
+- Every skill has `agents/openai.yaml`, so Codex shows it and runs the moves
+  only when typed.
+- `scripts/install.sh` installs all the skills. The build generates the
+  principle skills and the skill tables, and checks that every skill has the
+  same shape (`scripts/pack.py`).
+- The README is laid out the same way: install per agent, get started, the
+  skills, the principles.
+
 ## 2026-12-15 - Animated hero and link preview
 
 - The README opens with `assets/hero.gif`: the caption `SWARM IT` [XQC-0004]

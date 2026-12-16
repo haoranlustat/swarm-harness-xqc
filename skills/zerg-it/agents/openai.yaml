@@ -1,0 +1,5 @@
+interface:
+  display_name: "Zerg It"
+  short_description: "Swarm harder: top effort, widest wave"
+policy:
+  allow_implicit_invocation: false

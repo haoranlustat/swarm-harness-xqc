@@ -1,0 +1,13 @@
+{
+  "name": "swarm-harness",
+  "version": "1.0.0",
+  "description": "Run any task as a swarm of parallel coding agents. Commands named after what xQc said on stream: /swarm-it, /zerg-it, /pause-it, /prove-it and more, plus one skill per principle.",
+  "author": {
+    "name": "haoranlustat",
+    "url": "https://github.com/haoranlustat"
+  },
+  "homepage": "https://github.com/haoranlustat/swarm-harness-xqc",
+  "repository": "https://github.com/haoranlustat/swarm-harness-xqc",
+  "license": "MIT",
+  "keywords": ["swarm", "subagents", "parallel-agents", "multi-agent", "xqc", "skills"]
+}

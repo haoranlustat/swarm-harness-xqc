@@ -16,6 +16,9 @@ Checks:
     censored forms included
   - the skill loads on every supported platform: valid frontmatter within
     the strictest platform's limits, and a page for every platform
+  - the pack (scripts/pack.py): every skill in skills/ has the same shape,
+    the principle skills match principles.md, and the skill tables in the
+    README and in swarm-help match the skills
 """
 
 from __future__ import annotations
@@ -28,6 +31,8 @@ from collections import defaultdict
 from pathlib import Path
 
 import yaml
+
+import pack
 
 ROOT = Path(__file__).resolve().parent.parent
 CANON = ROOT / "canon" / "canon.yaml"
@@ -341,9 +346,12 @@ def main() -> int:
     canon_by_id = {e["id"]: e for e in canon_entries if "id" in e}
     check_inline_quotes(canon_by_id, errors)
     check_skill(errors)
+    pack_files = pack.generate(errors)
+    n_skills = pack.check_pack(pack_files, errors)
 
     rendered = render(canon_entries, unverified_doc) if not errors else ""
-    check_clean(errors, [("rendered canon", rendered)])
+    check_clean(errors, [("rendered canon", rendered)]
+                + [(str(p.relative_to(ROOT)), t) for p, t in pack_files.items()])
 
     if errors:
         for err in errors:
@@ -351,20 +359,29 @@ def main() -> int:
         return 1
 
     if args.check:
-        stale = [o for o in OUTPUTS
-                 if not o.exists() or o.read_text(encoding="utf-8") != rendered]
+        wanted = {o: rendered for o in OUTPUTS} | pack_files
+        stale = [o for o, text in wanted.items()
+                 if not o.exists() or o.read_text(encoding="utf-8") != text]
         if stale:
             for o in stale:
                 print(f"ERROR {o.relative_to(ROOT)} is stale: run python scripts/build_canon.py",
                       file=sys.stderr)
             return 1
-        print(f"ok: {len(canon_entries)} canon verses, clean, generated pages up to date")
+        print(f"ok: {len(canon_entries)} canon verses, {n_skills} skills, clean, "
+              "generated pages up to date")
         return 0
 
     for o in OUTPUTS:
         o.write_text(rendered, encoding="utf-8")
         print(f"wrote {o.relative_to(ROOT)}")
-    print(f"ok: {len(canon_entries)} canon verses, clean")
+    changed = 0
+    for path, text in pack_files.items():
+        if not path.exists() or path.read_text(encoding="utf-8") != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            changed += 1
+    print(f"wrote {changed} pack files")
+    print(f"ok: {len(canon_entries)} canon verses, {n_skills} skills, clean")
     return 0
 
 

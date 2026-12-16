@@ -1,0 +1,5 @@
+interface:
+  display_name: "Swarm Help"
+  short_description: "Which swarm skill fits, and what to type"
+policy:
+  allow_implicit_invocation: false

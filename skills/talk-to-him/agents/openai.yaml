@@ -1,0 +1,5 @@
+interface:
+  display_name: "Talk to Him"
+  short_description: "Take the question to the agent that knows"
+policy:
+  allow_implicit_invocation: false

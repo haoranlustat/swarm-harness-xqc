@@ -14,6 +14,7 @@ Agent output in the terminals is illustrative.
 | `slop-wide.html` | `../slop-wide.jpg` | His line `My job is to write slop prompts.` [XQC-0041] next to a frame from his stream |
 | `slop-tall.html` | `../slop-tall.jpg` | The same card at 3:4, for social posts |
 | `social.html` | `../social.jpg` | The repo's link preview (Settings, Social preview) |
+| `icon.html` | `../icon.png` | The plugin icon |
 | `clip.html?c=<card>` | `../clip-<card>.jpg` | Stream cards at 3:4: a frame from a clip and his line from it. The cards and their lines are listed in the page. |
 
 Shared code: `stream.css` (colours, type, panes, captions) and `stream.js`

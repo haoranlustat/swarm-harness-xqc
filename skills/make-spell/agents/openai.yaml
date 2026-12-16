@@ -1,0 +1,5 @@
+interface:
+  display_name: "Make a Spell"
+  short_description: "Turn a repeated order into one word"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Smooth Transition"
+  short_description: "Hand the lead to another model"
+policy:
+  allow_implicit_invocation: false

@@ -14,6 +14,14 @@
 What counts as canon: [`DOCTRINE.md`](DOCTRINE.md). How the regular update
 works: [`UPDATING.md`](UPDATING.md).
 
+## Add a move
+
+Copy a small skill such as `skills/zerg-it/` (its `SKILL.md` and
+`agents/openai.yaml`), rename it, open it with his line quoted with its
+canon id, add its name to `COMMANDS` in `scripts/pack.py`, and run
+`python scripts/build_canon.py`. The tables in the README and in
+`swarm-help` update themselves.
+
 ## Change a rule
 
 Welcome. Keep the commentary ours, and ground every new claim in a canon line
