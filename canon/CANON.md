@@ -4,7 +4,7 @@
 
 Verbatim words of xQc from the December 2026 swarm streams, copied exactly as the source prints them. Clean edition: lines with profanity are left out, never censored or reworded. Verses marked (excerpt) are an exact, contiguous part of a longer line.
 
-**48 verses** - 5 tier S, 20 tier A, 23 tier B (4 excerpts)
+**49 verses** - 5 tier S, 21 tier A, 23 tier B (4 excerpts)
 
 | Tier | Meaning |
 | --- | --- |
@@ -32,6 +32,7 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0043 | A | We have to repopulate the sweatshop before I get mad (excerpt) | Claude | Some agents were working on an old version of the game. He asked for a checkpoint that brings everyone up to date, then for every free slot to be filled with agents again. | [clip](https://x.com/alexmichael/status/2131588269578018903) |
 | XQC-0045 | A | I want you to hallucinate as much as you can… after that you're fired anyway | Astra | About to scrap a game, he told the agent in the Codex app to put 20 agents on new mechanics and events nobody had asked for. | [clip](https://x.com/alexmichael/status/2132354593938088431) |
 | XQC-0047 | B | it means you are doing swarming times 10 | Astra | His definition of the new code word, between XQC-0046 and XQC-0037. | [recap](https://x.com/dummerspast39/status/2132433260416319858) |
+| XQC-0049 | A | Tibo loaded the tokens up, maxed out, juiced the tokens up crazy… since we're juicing up, can we crank it up a notch | chat | On the Codex stream, announcing to chat that his token allowance had been raised to the maximum, then asking to scale the work up to match. | [clip](https://x.com/alexmichael/status/2132228299363397712) |
 
 ## Proof, tests and verdicts
 

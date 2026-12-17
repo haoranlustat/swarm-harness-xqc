@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-17 - Canon update: the token allowance
+
+- Added, tier A (a post carrying the clip):
+  - `Tibo loaded the tokens up, maxed out, juiced the tokens up crazy… since we're juicing up, can we crank it up a notch`
+    [XQC-0049], to chat on the Codex stream, Dec 13. Checked against the
+    clip audio.
+- Promoted: none. No post was found that transcribes XQC-0047 or the
+  waiting-room lines, or that carries a clip for a tier B verse.
+- Removed: none.
+- Sources: eight new official videos (Dec 15-17), lead 6 narrowed, and a new
+  lead for the streams of Dec 15-17.
+- Checked without a new verse: the clip posts about his motion capture and
+  ping pong game, and recaps of his Dec 15-17 streams (paraphrases only).
+  His own posts on X and the chat bot could not be listed without a login.
+- Not done this run: the platform pages (checked 2026-12-14).
+
 ## 2026-12-16 - A pack of skills
 
 Laid out like other popular skill packs: one main skill, small skills you

@@ -665,3 +665,16 @@ entries:
     sources:
       - url: https://x.com/dummerspast39/status/2132433260416319858
         kind: recap
+
+  - id: XQC-0049
+    tier: A
+    text: "Tibo loaded the tokens up, maxed out, juiced the tokens up crazy… since we're juicing up, can we crank it up a notch"
+    medium: stream-voice
+    addressed_to: chat
+    posted_utc: "2026-12-13T21:36:56Z"
+    context: On the Codex stream, announcing to chat that his token allowance had been raised to the maximum, then asking to scale the work up to match.
+    tags: [budget, max-width]
+    sources:
+      - url: https://x.com/alexmichael/status/2132228299363397712
+        kind: clip
+    notes: The post joins two spoken parts with an ellipsis; the verse follows the post as printed. The second part may be meant for the agent rather than chat.

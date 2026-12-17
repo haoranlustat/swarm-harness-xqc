@@ -11,10 +11,18 @@ The daily update checks these, newest first.
 ## Official VODs (to verify and upgrade tier B lines)
 
 Channel: [xQcOW on YouTube](https://www.youtube.com/channel/UCmDTrq0LNgPodDOFZiSbsww),
-newest first as of 2026-12-15.
+newest first as of 2026-12-17.
 
 | Video | Description |
 | --- | --- |
+| [3e-X-m9Hqm0](https://www.youtube.com/watch?v=3e-X-m9Hqm0) | Preparing his games for a Steam release |
+| [VYtajZU1Dyo](https://www.youtube.com/watch?v=VYtajZU1Dyo) | A vibe-coded game the title calls addictive |
+| [B9m5DKtjirI](https://www.youtube.com/watch?v=B9m5DKtjirI) | His AI horror game, later session |
+| [U2OC2o0ecRI](https://www.youtube.com/watch?v=U2OC2o0ecRI) | A horror game inspired by an office drama |
+| [de6EZdLnBkU](https://www.youtube.com/watch?v=de6EZdLnBkU) | Making anime with AI |
+| [tOCnVsW4Qd4](https://www.youtube.com/watch?v=tOCnVsW4Qd4) | Playing his AI ping pong game |
+| [xn62VNS-IsM](https://www.youtube.com/watch?v=xn62VNS-IsM) | Getting serious about his vibe-coded games |
+| [eXBpNRZct2c](https://www.youtube.com/watch?v=eXBpNRZct2c) | Game development progress |
 | [XFMJYOPk3eM](https://www.youtube.com/watch?v=XFMJYOPk3eM) | Motion capture for his game, with a broom |
 | [cDvkGrQkSs4](https://www.youtube.com/watch?v=cDvkGrQkSs4) | Compilation of vibe coding moments |
 | [twwkhX8TaxM](https://www.youtube.com/watch?v=twwkhX8TaxM) | Playtesting his vibe-coded games |
@@ -70,9 +78,13 @@ newest first as of 2026-12-15.
    promote them to A.
 5. His Unreal Engine 5 stream (`sK_0avt6bOQ`): new prompts, not yet collected.
 6. The Codex stream of Dec 13-14: more clean lines in clips by @alexmichael
-   and @drahirt (the tokens, the prompting call), not yet collected.
+   and @drahirt (the prompting call), not yet collected. The tokens clip is
+   now XQC-0049.
 7. His translator idea on the prompting call. The clip
    <https://x.com/drahirt/status/2132409581922070632> has him describing it,
    but the post does not transcribe his words. Find a post that does.
 8. Promote XQC-0047 to tier A: find a post carrying the clip that writes out
    `it means you are doing swarming times 10` [XQC-0047].
+9. The streams of Dec 15-17 (the ping pong game and its motion capture, the
+   horror games, the Steam preparation): no clip post found yet that
+   transcribes a clean line he said to the agents.
