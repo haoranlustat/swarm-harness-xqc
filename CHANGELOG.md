@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-18 - The zerg age
+
+- The README now says, under its opening line, that his word since Dec 13 is
+  ZERG IT, quoting `When I say ZERGING, you 10x the efforts` [XQC-0037], and
+  points to `/zerg-it`. Nothing else changes: SWARM IT stays the headline.
+
 ## 2026-12-17 - Canon update: the token allowance
 
 - Added, tier A (a post carrying the clip):

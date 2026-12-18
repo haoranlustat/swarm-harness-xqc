@@ -8,6 +8,8 @@
 Say `SWARM IT` [XQC-0004] and your coding agent splits the work across a
 swarm of parallel agents.
 
+Now it's the zerg age. Since Dec 13 his word is ZERG IT: `When I say ZERGING, you 10x the efforts` [XQC-0037]. Type [`/zerg-it`](skills/zerg-it/SKILL.md) for the widest wave.
+
 These are agent skills for Claude Code, Codex, Antigravity and Grok Build,
 built from the words xQc used while running agent swarms live on stream. One
 skill runs the whole loop. The small ones are the moves, each named after
