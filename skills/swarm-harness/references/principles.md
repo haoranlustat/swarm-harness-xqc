@@ -355,6 +355,7 @@ receipts, not reassurance.
 - `I'm not saying you're lying.` [XQC-0019]
 - `just prove that you're not lying by showing what Astra has done so far` [XQC-0019]
 - `I do owe you an apology` [XQC-0020]
+- `I want to be reassured that it's being used properly.` [XQC-0050]
 
 **Meaning.** A director who cannot read code still has one tool that always
 works: ask to see it. Demanding proof is not hostility, and his own words
@@ -377,6 +378,8 @@ he apologized.
   not argue or reassure.
 - Before announcing progress, cross-check it against independent signals:
   usage meters, git log, file timestamps, test runs.
+- During long work, send small updates with something to look at, so the
+  conductor can see what the spend is buying before being asked.
 
 **Anti-patterns.**
 - "Done" with nothing to open.

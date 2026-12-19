@@ -4,7 +4,7 @@
 
 Verbatim words of xQc from the December 2026 swarm streams, copied exactly as the source prints them. Clean edition: lines with profanity are left out, never censored or reworded. Verses marked (excerpt) are an exact, contiguous part of a longer line.
 
-**49 verses** - 5 tier S, 21 tier A, 23 tier B (4 excerpts)
+**50 verses** - 5 tier S, 22 tier A, 23 tier B (4 excerpts)
 
 | Tier | Meaning |
 | --- | --- |
@@ -41,6 +41,7 @@ Verbatim words of xQc from the December 2026 swarm streams, copied exactly as th
 | XQC-0019 | B | I'm not saying you're lying. just prove that you're not lying by showing what Astra has done so far | Claude | Claude reported 9 Astra agents working and 2 finished, but Codex usage still showed 100% left. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0020 | B | I do owe you an apology. I wasn't familiar with your game | Claude | After Claude showed the proof he asked for in XQC-0019. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
 | XQC-0022 | B | I said I liked it. I lied just to see and test you | Claude | During a blind test of loot boxes (Astra vs a 3D generator). Claude reminded him that the volcano box he liked was made by the other AI. | [recap](https://x.com/dummerspast39/status/2131718074302640347) |
+| XQC-0050 | A | You're melting water as we speak. I want to be reassured that it's being used properly. | Claude | After an hour of agent work with nothing to look at, he asked for small updates that show what the tokens are buying. | [clip](https://x.com/alexmichael/status/2131574286829965567) |
 
 ## Handoff, onboarding and routing
 

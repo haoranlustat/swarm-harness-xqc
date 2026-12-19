@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-19 - Canon update: show what the tokens buy
+
+- Added, tier A (a post carrying the clip):
+  - `You're melting water as we speak. I want to be reassured that it's being used properly.`
+    [XQC-0050], to Claude, Dec 12. Checked against the clip audio. Principle
+    6 quotes it and adds a practice (small updates during long work, so the
+    conductor sees what the spend buys), and the skill answers to it.
+- Promoted: none. No post was found that transcribes XQC-0047 or the
+  waiting-room lines, or that carries a clip for a tier B verse.
+- Removed: none.
+- Sources: six new official videos (Dec 18-19), lead 9 widened to the
+  streams of Dec 15-19.
+- Checked without a new verse: clip posts by @alexmichael from Dec 12-14
+  (one transcribes only a line with profanity, the others carry captions,
+  not his words) and recaps of the Dec 17-19 streams (paraphrases only).
+  His own posts on X and the chat bot could not be listed without a login.
+- Not done this run: the platform pages (checked 2026-12-14).
+
 ## 2026-12-18 - The zerg age
 
 - The README now says, under its opening line, that his word since Dec 13 is

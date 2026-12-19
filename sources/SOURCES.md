@@ -11,10 +11,16 @@ The daily update checks these, newest first.
 ## Official VODs (to verify and upgrade tier B lines)
 
 Channel: [xQcOW on YouTube](https://www.youtube.com/channel/UCmDTrq0LNgPodDOFZiSbsww),
-newest first as of 2026-12-17.
+newest first as of 2026-12-19.
 
 | Video | Description |
 | --- | --- |
+| [WExBE9BEEzc](https://www.youtube.com/watch?v=WExBE9BEEzc) | Five AI studios building the same Unreal Engine 5 game |
+| [p-Ip7giwtv8](https://www.youtube.com/watch?v=p-Ip7giwtv8) | Playing his vibe-coded horror game |
+| [JkJC8FTo0NQ](https://www.youtube.com/watch?v=JkJC8FTo0NQ) | Three games built at the same time |
+| [ygZFjsGT8KQ](https://www.youtube.com/watch?v=ygZFjsGT8KQ) | Compilation of vibe coding moments, part 2 |
+| [_PocU4hYF2Q](https://www.youtube.com/watch?v=_PocU4hYF2Q) | His longest prompt to ChatGPT so far |
+| [2VO8gYKCPCs](https://www.youtube.com/watch?v=2VO8gYKCPCs) | The look of his vibe-coded horror game |
 | [3e-X-m9Hqm0](https://www.youtube.com/watch?v=3e-X-m9Hqm0) | Preparing his games for a Steam release |
 | [VYtajZU1Dyo](https://www.youtube.com/watch?v=VYtajZU1Dyo) | A vibe-coded game the title calls addictive |
 | [B9m5DKtjirI](https://www.youtube.com/watch?v=B9m5DKtjirI) | His AI horror game, later session |
@@ -85,6 +91,7 @@ newest first as of 2026-12-17.
    but the post does not transcribe his words. Find a post that does.
 8. Promote XQC-0047 to tier A: find a post carrying the clip that writes out
    `it means you are doing swarming times 10` [XQC-0047].
-9. The streams of Dec 15-17 (the ping pong game and its motion capture, the
-   horror games, the Steam preparation): no clip post found yet that
-   transcribes a clean line he said to the agents.
+9. The streams of Dec 15-19 (the ping pong game and its motion capture, the
+   horror games, the Steam preparation, five studios on one game, three games
+   at once): no clip post found yet that transcribes a clean line he said to
+   the agents.

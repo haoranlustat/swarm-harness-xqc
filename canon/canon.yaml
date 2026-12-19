@@ -678,3 +678,15 @@ entries:
       - url: https://x.com/alexmichael/status/2132228299363397712
         kind: clip
     notes: The post joins two spoken parts with an ellipsis; the verse follows the post as printed. The second part may be meant for the agent rather than chat.
+
+  - id: XQC-0050
+    tier: A
+    text: "You're melting water as we speak. I want to be reassured that it's being used properly."
+    medium: stream-voice
+    addressed_to: Claude
+    posted_utc: "2026-12-12T02:18:07Z"
+    context: After an hour of agent work with nothing to look at, he asked for small updates that show what the tokens are buying.
+    tags: [proof, spend, responsiveness]
+    sources:
+      - url: https://x.com/alexmichael/status/2131574286829965567
+        kind: clip

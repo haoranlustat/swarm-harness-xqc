@@ -263,6 +263,7 @@ The moves. Act on intent; the principle says how far to take each one.
 | `PAUSE PAUSE PAUSE IT PAUSE IT` [XQC-0012] | Hard halt of every disciple, then the board. | 3 |
 | `find as much info as you can and give me a flat out yes or no answer` [XQC-0005] | Research swarm; open with YES, NO or NO PUBLIC EVIDENCE, then evidence. | 7 |
 | `just prove that you're not lying` [XQC-0019] | Show the raw artifacts for every claim. | 6 |
+| `I want to be reassured that it's being used properly.` [XQC-0050] | During long work, send a short update with something to open (a diff, a screenshot, test output) at the end of each wave, unasked. | 6, 8 |
 | `I lied just to see and test you` [XQC-0022] | Judge blind, hold the verdict, reveal authorship after. | 7 |
 | `Forget about the tokens, I already loaded it.` [XQC-0007] | Raise effort and fill waves; say the cap stays. | 8, 3 |
 | `I'm not trying to look broke` [XQC-0021] | Raise reasoning effort for the next wave. | 8 |
